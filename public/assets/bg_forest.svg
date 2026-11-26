@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" fill="none">
+  <defs>
+    <linearGradient id="forestSky" x1="540" y1="0" x2="540" y2="1920" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#022C22"/>
+      <stop offset="0.6" stop-color="#064E3B"/>
+      <stop offset="1" stop-color="#065F46"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#forestSky)"/>
+  <!-- Moonlight beam -->
+  <polygon points="440,0 640,0 820,1440 260,1440" fill="#A7F3D0" opacity="0.09"/>
+  <!-- Trees -->
+  <rect x="70" y="420" width="90" height="1040" fill="#064E3B"/>
+  <polygon points="115,160 -20,620 250,620" fill="#047857"/>
+  <polygon points="115,340 -10,780 240,780" fill="#059669"/>
+  <rect x="920" y="420" width="90" height="1040" fill="#064E3B"/>
+  <polygon points="965,160 830,620 1100,620" fill="#047857"/>
+  <polygon points="965,340 840,780 1090,780" fill="#059669"/>
+  <!-- Fireflies -->
+  <circle cx="310" cy="540" r="8" fill="#FEF08A" opacity="0.8"/>
+  <circle cx="760" cy="480" r="6" fill="#FEF08A" opacity="0.7"/>
+  <circle cx="520" cy="690" r="7" fill="#A7F3D0" opacity="0.8"/>
+  <!-- Mossy clearing floor -->
+  <rect x="0" y="1420" width="1080" height="500" fill="#022C22"/>
+  <ellipse cx="540" cy="1440" rx="460" ry="60" fill="#065F46"/>
+</svg>

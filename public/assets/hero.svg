@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" fill="none">
+  <!-- Ground shadow -->
+  <ellipse cx="200" cy="432" rx="95" ry="18" fill="#0B0F19" opacity="0.45"/>
+  <!-- Flowing crimson cape -->
+  <path d="M135 170 L85 375 L165 350 L235 360 L295 380 L265 170 Z" fill="#B91C1C"/>
+  <path d="M135 170 L105 368 L165 350 L185 180 Z" fill="#991B1B"/>
+  <!-- Legs & boots -->
+  <rect x="155" y="305" width="32" height="82" rx="10" fill="#334155"/>
+  <rect x="213" y="305" width="32" height="82" rx="10" fill="#334155"/>
+  <path d="M148 378 H194 V416 C194 422 188 426 182 426 H148 C140 426 135 420 135 412 V392 C135 384 140 378 148 378 Z" fill="#475569"/>
+  <path d="M206 378 H252 C260 378 265 384 265 392 V412 C265 420 260 426 252 426 H218 C212 426 206 422 206 416 V378 Z" fill="#475569"/>
+  <!-- Tunic & chestplate -->
+  <rect x="135" y="165" width="130" height="150" rx="28" fill="#64748B"/>
+  <rect x="147" y="177" width="106" height="118" rx="20" fill="#94A3B8"/>
+  <!-- Chest emblem -->
+  <polygon points="200,196 222,226 200,256 178,226" fill="#F59E0B"/>
+  <polygon points="200,204 214,226 200,248 186,226" fill="#FDE68A"/>
+  <!-- Belt -->
+  <rect x="135" y="282" width="130" height="24" rx="6" fill="#78350F"/>
+  <rect x="184" y="278" width="32" height="32" rx="6" fill="#F59E0B"/>
+  <rect x="192" y="286" width="16" height="16" rx="3" fill="#78350F"/>
+  <!-- Sword (right hand side) -->
+  <g transform="translate(278, 90) rotate(14)">
+    <rect x="12" y="0" width="20" height="150" rx="6" fill="#E2E8F0"/>
+    <polygon points="22,-22 32,4 12,4" fill="#F8FAFC"/>
+    <rect x="20" y="4" width="4" height="140" fill="#94A3B8"/>
+    <rect x="-4" y="148" width="52" height="14" rx="7" fill="#F59E0B"/>
+    <rect x="14" y="162" width="16" height="38" rx="5" fill="#78350F"/>
+    <circle cx="22" cy="206" r="11" fill="#F59E0B"/>
+  </g>
+  <!-- Shield (left hand side) -->
+  <path d="M72 200 H156 V274 C156 312 114 336 114 336 C114 336 72 312 72 274 Z" fill="#1D4ED8" stroke="#F59E0B" stroke-width="10"/>
+  <path d="M114 214 L132 252 L114 294 L96 252 Z" fill="#60A5FA"/>
+  <!-- Helmet & plume -->
+  <path d="M188 28 C215 12 246 28 242 64 C222 52 200 54 182 64 Z" fill="#DC2626"/>
+  <rect x="142" y="54" width="116" height="114" rx="44" fill="#94A3B8"/>
+  <path d="M142 106 H258 V136 C258 156 238 168 200 168 C162 168 142 156 142 136 Z" fill="#475569"/>
+  <!-- Visor glow eyes -->
+  <rect x="158" y="96" width="84" height="28" rx="10" fill="#0F172A"/>
+  <circle cx="182" cy="110" r="7" fill="#38BDF8"/>
+  <circle cx="218" cy="110" r="7" fill="#38BDF8"/>
+</svg>

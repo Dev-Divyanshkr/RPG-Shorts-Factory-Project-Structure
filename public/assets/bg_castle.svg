@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" fill="none">
+  <defs>
+    <linearGradient id="castleSky" x1="540" y1="0" x2="540" y2="1920" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1E0B18"/>
+      <stop offset="0.55" stop-color="#450A0A"/>
+      <stop offset="1" stop-color="#7C2D12"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#castleSky)"/>
+  <!-- Blood moon -->
+  <circle cx="800" cy="360" r="150" fill="#FCA5A5" opacity="0.2"/>
+  <circle cx="800" cy="360" r="110" fill="#EF4444" opacity="0.75"/>
+  <!-- Distant fortress silhouettes -->
+  <path d="M0 1280 V880 H110 V760 H210 V880 H360 V680 H440 V600 H500 V680 H600 V880 H770 V740 H880 V880 H1080 V1280 Z" fill="#1F0B10"/>
+  <!-- Castle bridge / floor -->
+  <rect x="0" y="1400" width="1080" height="520" fill="#18181B"/>
+  <rect x="0" y="1400" width="1080" height="24" fill="#F97316" opacity="0.6"/>
+  <!-- Lava glow -->
+  <ellipse cx="540" cy="1400" rx="520" ry="90" fill="#FB923C" opacity="0.25"/>
+</svg>

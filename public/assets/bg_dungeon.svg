@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" fill="none">
+  <defs>
+    <linearGradient id="dungeonBg" x1="540" y1="0" x2="540" y2="1920" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#090D16"/>
+      <stop offset="0.55" stop-color="#1E1B4B"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+    <radialGradient id="torchGlowL" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(210 680) scale(240)">
+      <stop offset="0" stop-color="#F97316" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#F97316" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="torchGlowR" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(870 680) scale(240)">
+      <stop offset="0" stop-color="#F97316" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#F97316" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#dungeonBg)"/>
+  <!-- Stone bricks pattern -->
+  <g fill="#1E293B" opacity="0.45">
+    <rect x="40" y="160" width="220" height="90" rx="8"/>
+    <rect x="290" y="160" width="260" height="90" rx="8"/>
+    <rect x="580" y="160" width="220" height="90" rx="8"/>
+    <rect x="830" y="160" width="210" height="90" rx="8"/>
+    <rect x="120" y="270" width="260" height="90" rx="8"/>
+    <rect x="410" y="270" width="240" height="90" rx="8"/>
+    <rect x="680" y="270" width="270" height="90" rx="8"/>
+  </g>
+  <!-- Vault Archway -->
+  <path d="M180 1420 V760 C180 480 340 340 540 340 C740 340 900 480 900 760 V1420 Z" fill="#0B1120" stroke="#334155" stroke-width="26"/>
+  <path d="M240 1420 V780 C240 540 370 420 540 420 C710 420 840 540 840 780 V1420 Z" fill="#050814"/>
+  <!-- Torch glows -->
+  <circle cx="210" cy="680" r="240" fill="url(#torchGlowL)"/>
+  <circle cx="870" cy="680" r="240" fill="url(#torchGlowR)"/>
+  <!-- Torches -->
+  <rect x="196" y="700" width="28" height="110" rx="6" fill="#78350F"/>
+  <path d="M210 618 C184 652 178 682 210 704 C242 682 236 652 210 618 Z" fill="#F97316"/>
+  <path d="M210 644 C196 664 196 684 210 698 C224 684 224 664 210 644 Z" fill="#FDE047"/>
+  <rect x="856" y="700" width="28" height="110" rx="6" fill="#78350F"/>
+  <path d="M870 618 C844 652 838 682 870 704 C902 682 896 652 870 618 Z" fill="#F97316"/>
+  <path d="M870 644 C856 664 856 684 870 698 C884 684 884 664 870 644 Z" fill="#FDE047"/>
+  <!-- Dungeon floor -->
+  <polygon points="0,1420 1080,1420 1080,1920 0,1920" fill="#111827"/>
+  <line x1="0" y1="1420" x2="1080" y2="1420" stroke="#334155" stroke-width="8"/>
+  <polygon points="220,1420 0,1920 260,1920 380,1420" fill="#1E293B" opacity="0.45"/>
+  <polygon points="860,1420 1080,1920 820,1920 700,1420" fill="#1E293B" opacity="0.45"/>
+</svg>

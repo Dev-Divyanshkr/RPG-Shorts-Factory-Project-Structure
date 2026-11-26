@@ -1,0 +1,16 @@
+[project]
+name = "rpg-shorts-factory"
+version = "1.0.0"
+description = "Story generation, Edge-TTS synthesis, and social publishing scripts for rpg-shorts-factory"
+requires-python = ">=3.11"
+dependencies = [
+    "edge-tts>=7.0.0",
+    "google-api-python-client>=2.150.0",
+    "google-auth-oauthlib>=1.2.1",
+    "google-genai>=1.0.0",
+    "mutagen>=1.47.0",
+    "pydantic>=2.9.0",
+    "python-dotenv>=1.0.1",
+    "requests>=2.32.3",
+    "tzdata>=2025.1",
+]

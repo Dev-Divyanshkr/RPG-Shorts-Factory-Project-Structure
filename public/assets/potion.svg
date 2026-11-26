@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 360" fill="none">
+  <ellipse cx="160" cy="332" rx="82" ry="14" fill="#0B0F19" opacity="0.45"/>
+  <!-- Outer magic aura -->
+  <circle cx="160" cy="212" r="106" fill="#F43F5E" opacity="0.16"/>
+  <!-- Cork -->
+  <rect x="132" y="34" width="56" height="40" rx="10" fill="#B45309"/>
+  <!-- Bottle neck -->
+  <rect x="122" y="66" width="76" height="44" rx="12" fill="#BAE6FD" opacity="0.85"/>
+  <rect x="114" y="62" width="92" height="16" rx="8" fill="#E0F2FE"/>
+  <!-- Glass flask body -->
+  <circle cx="160" cy="212" r="96" fill="#E0F2FE" opacity="0.35" stroke="#BAE6FD" stroke-width="10"/>
+  <!-- Ruby potion liquid -->
+  <path d="M74 202 C102 184 134 220 164 202 C194 184 224 214 246 202 A86 86 0 1 1 74 202 Z" fill="#F43F5E"/>
+  <path d="M84 224 A78 78 0 0 0 236 224 C210 236 184 212 158 228 C132 244 106 218 84 224 Z" fill="#E11D48"/>
+  <!-- Bubbles & shine -->
+  <circle cx="132" cy="244" r="10" fill="#FDA4AF"/>
+  <circle cx="188" cy="264" r="7" fill="#FDA4AF"/>
+  <circle cx="172" cy="226" r="5" fill="#FFE4E6"/>
+  <path d="M104 166 Q92 198 98 232" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.7"/>
+  <!-- Sparkles -->
+  <polygon points="256,88 263,106 281,113 263,120 256,138 249,120 231,113 249,106" fill="#FDE047"/>
+  <polygon points="62,116 67,128 79,133 67,138 62,150 57,138 45,133 57,128" fill="#FDE047"/>
+</svg>

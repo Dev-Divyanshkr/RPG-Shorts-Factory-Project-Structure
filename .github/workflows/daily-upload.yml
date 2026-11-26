@@ -1,0 +1,98 @@
+name: Daily 6 AM Episode Upload
+
+on:
+  schedule:
+    # 00:00 UTC = 05:30 AM IST (+05:30), so render & upload finish before 6:00 AM IST
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "Optional episode number override (blank = next pending)"
+        required: false
+        default: ""
+      privacy:
+        description: "YouTube visibility (public, unlisted, private)"
+        required: false
+        default: "public"
+      dry_run:
+        description: "Dry run without uploading or modifying series_bible.json"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  produce-and-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          uv sync
+
+      - name: Install Chromium system libraries for Remotion
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 \
+            libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 \
+            libgbm1 libasound2t64 libpango-1.0-0 libcairo2
+          npx remotion browser ensure
+
+      - name: Generate, render, and upload next pending episode
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.8-flash
+          EDGE_TTS_VOICE: en-US-AndrewNeural
+          EDGE_TTS_RATE: "+5%"
+          YOUTUBE_CLIENT_SECRETS_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRETS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          YOUTUBE_TIMEZONE: Asia/Kolkata
+        run: |
+          EXTRA_ARGS=""
+          if [ -n "${{ github.event.inputs.episode }}" ]; then
+            EXTRA_ARGS="$EXTRA_ARGS --episode ${{ github.event.inputs.episode }}"
+          fi
+          PRIVACY="${{ github.event.inputs.privacy || 'public' }}"
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            EXTRA_ARGS="$EXTRA_ARGS --dry-run"
+          fi
+          uv run python -u scripts/auto_episode.py --privacy "$PRIVACY" $EXTRA_ARGS
+
+      - name: Commit updated series_bible.json
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: |
+          git config user.name "rpg-shorts-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add series_bible.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: mark episode uploaded"
+            git push
+          fi
+
+      - name: Upload rendered video artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-episode
+          path: out/ep_*.mp4
+          if-no-files-found: ignore
+          retention-days: 7
