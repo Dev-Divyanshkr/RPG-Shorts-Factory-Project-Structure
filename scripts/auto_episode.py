@@ -1,4 +1,4 @@
-"""Unattended daily runner: generate next pending episode, render 16:9 video, upload to YouTube."""
+"""Unattended daily runner: generate next pending episode (9:16 YouTube Short, <=3 min), render, upload to YouTube."""
 
 from __future__ import annotations
 

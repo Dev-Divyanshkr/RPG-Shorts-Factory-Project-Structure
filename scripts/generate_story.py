@@ -1,4 +1,4 @@
-"""Generate 16:9 paper-doll LitRPG story.json via Gemini, AndrewNeural Edge-TTS, and procedural WAV audio."""
+"""Generate 9:16 YouTube Shorts (<=3 min) paper-doll LitRPG story.json via Gemini, AndrewNeural Edge-TTS, and procedural WAV audio."""
 
 from __future__ import annotations
 
@@ -29,8 +29,10 @@ STORY_PATH = PROJECT_ROOT / "src" / "story.json"
 BIBLE_PATH = PROJECT_ROOT / "series_bible.json"
 
 FPS = 30
-WIDTH = 1280
-HEIGHT = 720
+WIDTH = 1080
+HEIGHT = 1920
+MAX_DURATION_SEC = 178.0
+MAX_FRAMES = int(MAX_DURATION_SEC * FPS)
 DEFAULT_VOICE = "en-US-AndrewNeural"
 DEFAULT_RATE = "+5%"
 DEFAULT_BG_VOLUME = 0.12
@@ -314,7 +316,7 @@ def load_episode_from_bible(episode_num: int) -> dict:
 def generate_plan_with_gemini(
     topic: str, model_name: str, episode_data: dict | None = None
 ) -> StoryPlanSchema:
-    """Call Gemini with structured JSON output for 3.5-4 min 16:9 paper-doll LitRPG."""
+    """Call Gemini with structured JSON output for <=3 min 9:16 YouTube Shorts paper-doll LitRPG."""
     api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
         raise RuntimeError(
@@ -323,10 +325,10 @@ def generate_plan_with_gemini(
 
     client = genai.Client(api_key=api_key)
     if episode_data:
-        target_sec = episode_data.get("target_duration_sec", 230)
+        target_sec = min(168, int(episode_data.get("target_duration_sec", 160)))
         prompt = f"""
-Write a full Episode {episode_data['episode']} script ("{episode_data['title']}") for the 16:9 deadpan LitRPG animated series "The Graveyard Healer".
-Target spoken runtime: ~{target_sec} seconds (~3.5-4 minutes, 28-40 concise scenes, ~520-620 total words).
+Write Episode {episode_data['episode']} ("{episode_data['title']}") for the 9:16 vertical YouTube Shorts LitRPG series "The Graveyard Healer".
+CRITICAL LENGTH LIMIT: Target ~{target_sec} seconds (20-26 concise scenes, ~360-420 total words). The final video MUST stay strictly under 3 minutes (180 seconds) for YouTube Shorts.
 
 Episode continuity data:
 - Cold-open Hook: {episode_data['hook']}
@@ -340,12 +342,12 @@ Style rules:
 - Use themes: canyon, dungeon, graveyard, arena, capital, blackout (use blackout on dramatic boss-eye moments).
 - Use visual beats (1-3 per scene, ~2s each): walk_waddle, lunge, knockback, camera_zoom, stat_popup, idle_bob.
 - Use backpackCount (0-6) when carrying party bags, lootBeam=true on DING! drops, bossHud on boss fights, levelTag ("Lv5") on level-ups, and blackoutEyesColor on blackout frames.
-- End the final scene abruptly on the cliffhanger + "Subscribe."
+- Include #Shorts in the YouTube description/tags and end the final scene abruptly on the cliffhanger + "Subscribe."
 """.strip()
     else:
         prompt = f"""
-Write a 6-scene 16:9 deadpan LitRPG animated video in first-person ("I...") about: "{topic}".
-Use stick-figure poses (neutral, smug, angry, scared, sick, knocked_out), props (healer_staff, necromancer_hood, headband, crown, sword, dagger, glowing_purple_eye, glowing_aura), backpackCount, lootBeam, and micro-SFX (whoosh, hit, ding, levelup, bell, roar).
+Write a 6-scene 9:16 YouTube Shorts deadpan LitRPG animated video (strictly under 3 minutes) in first-person ("I...") about: "{topic}".
+Use stick-figure poses (neutral, smug, angry, scared, sick, knocked_out), props (healer_staff, necromancer_hood, headband, crown, sword, dagger, glowing_purple_eye, glowing_aura), backpackCount, lootBeam, and micro-SFX (whoosh, hit, ding, levelup, bell, roar). Include #Shorts in YouTube metadata.
 """.strip()
 
     response = client.models.generate_content(
@@ -567,6 +569,29 @@ def align_micro_beats(
     return aligned
 
 
+def enforce_shorts_duration_cap(
+    scenes: list[dict[str, object]], max_frames: int = MAX_FRAMES
+) -> list[dict[str, object]]:
+    """Guarantee total video duration never exceeds the 3-minute YouTube Shorts limit."""
+    total = sum(int(s["durationInFrames"]) for s in scenes)
+    if total <= max_frames:
+        return scenes
+
+    # Drop penultimate middle scenes first so hook (index 0) and cliffhanger (last) stay intact
+    while sum(int(s["durationInFrames"]) for s in scenes) > max_frames and len(scenes) > 2:
+        removed = scenes.pop(-2)
+        print(
+            f"Trimmed {removed.get('id')} to stay under {MAX_DURATION_SEC:.0f}s Shorts cap.",
+            flush=True,
+        )
+
+    total = sum(int(s["durationInFrames"]) for s in scenes)
+    if total > max_frames and scenes:
+        excess = total - max_frames
+        scenes[-1]["durationInFrames"] = max(30, int(scenes[-1]["durationInFrames"]) - excess)
+    return scenes
+
+
 async def sync_existing_story(
     voice: str, rate: str, skip_tts: bool, regen_sfx: bool
 ) -> dict[str, object]:
@@ -582,7 +607,8 @@ async def sync_existing_story(
     story_payload["bgMusic"] = sfx["bg"]
     story_payload["bgMusicVolume"] = DEFAULT_BG_VOLUME
 
-    for idx, scene in enumerate(story_payload.get("scenes", []), start=1):
+    scenes = story_payload.get("scenes", [])
+    for idx, scene in enumerate(scenes, start=1):
         scene_id = scene.get("id") or f"scene_{idx}"
         scene["id"] = scene_id
         narration = str(scene.get("narration", ""))
@@ -600,6 +626,7 @@ async def sync_existing_story(
         scene["captions"] = build_captions(narration, duration_frames)
         scene["beats"] = align_micro_beats(scene.get("beats"), duration_frames)
 
+    story_payload["scenes"] = enforce_shorts_duration_cap(scenes, max_frames=int(MAX_DURATION_SEC * fps))
     STORY_PATH.write_text(json.dumps(story_payload, indent=2), encoding="utf-8")
     return story_payload
 
@@ -768,6 +795,14 @@ async def generate_story(
             }
         )
 
+    scenes_out = enforce_shorts_duration_cap(scenes_out, max_frames=MAX_FRAMES)
+
+    yt_meta = plan.youtube.model_dump()
+    if "#Shorts" not in yt_meta.get("title", "") and "#Shorts" not in yt_meta.get("description", ""):
+        yt_meta["description"] = f"{yt_meta.get('description', '')}\n\n#Shorts".strip()
+    if "shorts" not in [t.lower() for t in yt_meta.get("tags", [])]:
+        yt_meta.setdefault("tags", []).append("shorts")
+
     story_payload = {
         "title": plan.title,
         "fps": FPS,
@@ -775,7 +810,7 @@ async def generate_story(
         "height": HEIGHT,
         "bgMusic": sfx["bg"],
         "bgMusicVolume": DEFAULT_BG_VOLUME,
-        "youtube": plan.youtube.model_dump(),
+        "youtube": yt_meta,
         "instagram": plan.instagram.model_dump(),
         "scenes": scenes_out,
     }
@@ -789,7 +824,7 @@ def main() -> None:
     load_dotenv(PROJECT_ROOT / ".env")
 
     parser = argparse.ArgumentParser(
-        description="Generate 16:9 LitRPG story.json with AndrewNeural Edge-TTS and procedural WAV SFX."
+        description="Generate 9:16 YouTube Shorts (<=3 min) LitRPG story.json with AndrewNeural Edge-TTS and procedural WAV SFX."
     )
     parser.add_argument("--topic", default="The Graveyard Healer - Ep 1")
     parser.add_argument("--episode", type=int, default=None, help="Episode number from series_bible.json")

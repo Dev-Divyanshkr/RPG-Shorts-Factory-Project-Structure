@@ -614,28 +614,26 @@ const StageBackdrop: React.FC<{
     const eyeFill = blackoutEyesColor === "gold" ? "#FEF08A" : "#C084FC";
     const glowFill = blackoutEyesColor === "gold" ? "rgba(250,204,21,0.22)" : "rgba(168,85,247,0.26)";
     return (
-      <svg viewBox="0 0 1280 720" style={{ width: "100%", height: "100%" }}>
-        <rect width="1280" height="720" fill="#050507" />
-        <ellipse cx="480" cy="340" rx="145" ry="68" fill={glowFill} />
-        <ellipse cx="800" cy="340" rx="145" ry="68" fill={glowFill} />
-        <ellipse cx="480" cy="340" rx="82" ry="30" fill={eyeFill} />
-        <ellipse cx="800" cy="340" rx="82" ry="30" fill={eyeFill} />
+      <svg viewBox="0 0 1080 1920" style={{ width: "100%", height: "100%" }}>
+        <rect width="1080" height="1920" fill="#050507" />
+        <ellipse cx="360" cy="860" rx="155" ry="72" fill={glowFill} />
+        <ellipse cx="720" cy="860" rx="155" ry="72" fill={glowFill} />
+        <ellipse cx="360" cy="860" rx="86" ry="32" fill={eyeFill} />
+        <ellipse cx="720" cy="860" rx="86" ry="32" fill={eyeFill} />
       </svg>
     );
   }
 
   if (theme === "dungeon") {
     return (
-      <svg viewBox="0 0 1280 720" style={{ width: "100%", height: "100%" }}>
-        <rect width="1280" height="720" fill="#16202C" />
-        {/* Vertical beams */}
-        {[80, 210, 340, 500, 680, 860, 1020, 1170].map((x) => (
-          <rect key={x} x={x} y={0} width={38} height={630} fill="#253141" stroke={OUTLINE} strokeWidth={3} />
+      <svg viewBox="0 0 1080 1920" style={{ width: "100%", height: "100%" }}>
+        <rect width="1080" height="1920" fill="#16202C" />
+        {[45, 195, 345, 515, 685, 855, 995].map((x) => (
+          <rect key={x} x={x} y={0} width={40} height={1380} fill="#253141" stroke={OUTLINE} strokeWidth={4} />
         ))}
-        {/* Horizontal wood planks */}
-        <rect x={0} y={135} width={1280} height={34} fill="#5C3D28" stroke={OUTLINE} strokeWidth={4} />
-        <rect x={0} y={325} width={1280} height={34} fill="#5C3D28" stroke={OUTLINE} strokeWidth={4} />
-        <rect x={0} y={596} width={1280} height={124} fill="#1E293B" stroke={OUTLINE} strokeWidth={4} />
+        <rect x={0} y={480} width={1080} height={42} fill="#5C3D28" stroke={OUTLINE} strokeWidth={4} />
+        <rect x={0} y={920} width={1080} height={42} fill="#5C3D28" stroke={OUTLINE} strokeWidth={4} />
+        <rect x={0} y={1380} width={1080} height={540} fill="#1E293B" stroke={OUTLINE} strokeWidth={5} />
       </svg>
     );
   }
@@ -648,24 +646,20 @@ const StageBackdrop: React.FC<{
   const floor = isGraveyard ? "#1E293B" : theme === "capital" ? "#27272A" : "#8B542C";
 
   return (
-    <svg viewBox="0 0 1280 720" style={{ width: "100%", height: "100%" }}>
+    <svg viewBox="0 0 1080 1920" style={{ width: "100%", height: "100%" }}>
       <defs>
         <linearGradient id={`bg-${theme}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor={skyTop} />
           <stop offset="1" stopColor={skyBot} />
         </linearGradient>
       </defs>
-      <rect width="1280" height="720" fill={`url(#bg-${theme})`} />
-      {/* Center mountain */}
-      <polygon points="350,600 630,275 880,600" fill={midCliff} />
-      {/* Left & Right Canyon Cliffs */}
-      <polygon points="0,85 160,35 280,145 365,598 0,598" fill={cliff} stroke={OUTLINE} strokeWidth={5} />
-      <polygon points="1280,95 1100,40 970,175 910,598 1280,598" fill={cliff} stroke={OUTLINE} strokeWidth={5} />
-      {/* Hanging bells / cliff markers */}
-      <path d="M 145 200 L 165 200 L 172 225 L 138 225 Z" fill="#D97706" stroke={OUTLINE} strokeWidth={3} />
-      <path d="M 1105 265 L 1125 265 L 1132 290 L 1098 290 Z" fill="#D97706" stroke={OUTLINE} strokeWidth={3} />
-      {/* Ground */}
-      <rect x={0} y={596} width={1280} height={124} fill={floor} stroke={OUTLINE} strokeWidth={5} />
+      <rect width="1080" height="1920" fill={`url(#bg-${theme})`} />
+      <polygon points="160,1380 540,740 920,1380" fill={midCliff} />
+      <polygon points="0,340 140,260 260,540 320,1380 0,1380" fill={cliff} stroke={OUTLINE} strokeWidth={5} />
+      <polygon points="1080,360 940,275 820,560 760,1380 1080,1380" fill={cliff} stroke={OUTLINE} strokeWidth={5} />
+      <path d="M 110 620 L 136 620 L 144 652 L 102 652 Z" fill="#D97706" stroke={OUTLINE} strokeWidth={3} />
+      <path d="M 944 760 L 970 760 L 978 792 L 936 792 Z" fill="#D97706" stroke={OUTLINE} strokeWidth={3} />
+      <rect x={0} y={1380} width={1080} height={540} fill={floor} stroke={OUTLINE} strokeWidth={5} />
     </svg>
   );
 };
@@ -780,10 +774,10 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
         <div
           style={{
             position: "absolute",
-            top: 34,
-            left: 44,
+            top: 105,
+            left: 48,
             color: "#4ADE80",
-            fontSize: 44,
+            fontSize: 48,
             fontWeight: 900,
             WebkitTextStroke: "3px #111111",
             textShadow: "0 4px 0 #111111",
@@ -799,19 +793,19 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
         <div
           style={{
             position: "absolute",
-            top: 26,
-            right: 40,
-            width: 510,
+            top: 98,
+            right: 44,
+            width: 520,
             zIndex: 30,
           }}
         >
           <div
             style={{
               color: "#FFFFFF",
-              fontSize: 22,
+              fontSize: 24,
               fontWeight: 900,
               textAlign: "center",
-              marginBottom: 6,
+              marginBottom: 8,
               WebkitTextStroke: "2px #111111",
               textShadow: "0 3px 0 #111111",
             }}
@@ -820,7 +814,7 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
           </div>
           <div
             style={{
-              height: 18,
+              height: 22,
               borderRadius: 999,
               backgroundColor: "#18181B",
               border: "3px solid #F87171",
@@ -843,9 +837,9 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
         <div
           style={{
             position: "absolute",
-            top: isBlackout ? 105 : 74,
-            left: 60,
-            right: 60,
+            top: isBlackout ? 430 : 250,
+            left: 48,
+            right: 48,
             display: "flex",
             justifyContent: "center",
             zIndex: 32,
@@ -859,8 +853,8 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
                 border: "3px solid #FACC15",
                 color: "#FACC15",
                 borderRadius: 12,
-                padding: "10px 26px",
-                fontSize: 34,
+                padding: "12px 28px",
+                fontSize: 38,
                 fontWeight: 900,
               }}
             >
@@ -871,7 +865,7 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
               style={{
                 transform: `scale(${interpolate(calloutPop, [0, 1], [0.75, 1])})`,
                 color: TONE_COLORS[activeBeat.calloutTone ?? "gold"],
-                fontSize: 58,
+                fontSize: 66,
                 fontWeight: 900,
                 textAlign: "center",
                 textTransform: "uppercase",
@@ -900,14 +894,14 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
             <div
               style={{
                 position: "absolute",
-                left: 88,
-                bottom: 98,
+                left: 48,
+                bottom: 505,
                 display: "flex",
                 gap: 0,
               }}
             >
               {crowd.map((member, idx) => (
-                <div key={idx} style={{ width: 150, height: 180, marginLeft: idx > 0 ? -36 : 0 }}>
+                <div key={idx} style={{ width: 155, height: 185, marginLeft: idx > 0 ? -38 : 0 }}>
                   <StickCharacter
                     pose={member.pose ?? "neutral"}
                     props={member.props ?? []}
@@ -925,25 +919,25 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
               style={{
                 position: "absolute",
                 top: 0,
-                bottom: 105,
-                left: "66%",
+                bottom: 520,
+                left: "68%",
                 transform: "translateX(-50%)",
-                width: 190,
+                width: 210,
                 background:
                   "linear-gradient(180deg, rgba(56,189,248,0.08) 0%, rgba(56,189,248,0.52) 60%, rgba(96,165,250,0.85) 100%)",
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
                 justifyContent: "flex-start",
-                paddingTop: 58,
-                gap: 44,
+                paddingTop: 280,
+                gap: 54,
                 zIndex: 14,
               }}
             >
               <span
                 style={{
                   color: "#FFFFFF",
-                  fontSize: 58,
+                  fontSize: 64,
                   fontWeight: 900,
                   WebkitTextStroke: "4px #111111",
                   textShadow: "0 5px 0 #111111",
@@ -961,10 +955,10 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
           <div
             style={{
               position: "absolute",
-              left: enemyKind || activeBeat?.lootBeam ? "32%" : crowd.length > 0 ? "58%" : "50%",
-              bottom: 92,
-              width: 260,
-              height: 315,
+              left: enemyKind || activeBeat?.lootBeam ? "30%" : crowd.length > 0 ? "62%" : "50%",
+              bottom: 500,
+              width: 310,
+              height: 375,
               transform: `translate(calc(-50% + ${heroX}px), ${heroY}px) rotate(${heroRot}deg)`,
             }}
           >
@@ -972,15 +966,15 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
               <div
                 style={{
                   position: "absolute",
-                  top: -54,
+                  top: -58,
                   left: "50%",
                   transform: "translateX(-50%)",
                   backgroundColor: "#18181B",
                   border: "3px solid #FACC15",
                   color: "#FACC15",
                   borderRadius: 10,
-                  padding: "4px 18px",
-                  fontSize: 28,
+                  padding: "6px 20px",
+                  fontSize: 32,
                   fontWeight: 900,
                   whiteSpace: "nowrap",
                 }}
@@ -1002,10 +996,10 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
             <div
               style={{
                 position: "absolute",
-                right: 170,
-                top: 225,
+                right: 90,
+                top: 690,
                 color: "#FFFFFF",
-                fontSize: 34,
+                fontSize: 40,
                 fontWeight: 900,
                 WebkitTextStroke: "3px #111111",
                 textShadow: "0 4px 0 #111111",
@@ -1020,10 +1014,10 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
             <div
               style={{
                 position: "absolute",
-                right: enemyKind === "colossus" ? 80 : 120,
-                bottom: 92,
-                width: enemyKind === "colossus" ? 370 : 310,
-                height: enemyKind === "colossus" ? 370 : 280,
+                right: enemyKind === "colossus" ? 30 : 60,
+                bottom: 500,
+                width: enemyKind === "colossus" ? 410 : 350,
+                height: enemyKind === "colossus" ? 410 : 320,
                 transform: `translateX(${enemyX}px)`,
               }}
             >
@@ -1033,14 +1027,14 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
         </div>
       ) : null}
 
-      {/* Bottom Clean Uppercase Outlined Captions */}
+      {/* Bottom Clean Uppercase Outlined Captions in Shorts Safe Zone */}
       {activeCaption ? (
         <div
           style={{
             position: "absolute",
-            bottom: 30,
-            left: 60,
-            right: 60,
+            bottom: 310,
+            left: 48,
+            right: 48,
             display: "flex",
             justifyContent: "center",
             zIndex: 35,
@@ -1055,13 +1049,13 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
             <span
               style={{
                 color: "#FFFFFF",
-                fontSize: 44,
+                fontSize: 54,
                 fontWeight: 900,
-                lineHeight: 1.12,
+                lineHeight: 1.14,
                 textTransform: "uppercase",
-                WebkitTextStroke: "3.5px #111111",
+                WebkitTextStroke: "4px #111111",
                 textShadow:
-                  "-3px -3px 0 #111111, 3px -3px 0 #111111, -3px 3px 0 #111111, 3px 3px 0 #111111, 0 5px 0 #111111",
+                  "-4px -4px 0 #111111, 4px -4px 0 #111111, -4px 4px 0 #111111, 4px 4px 0 #111111, 0 6px 0 #111111",
               }}
             >
               {activeCaption.text}

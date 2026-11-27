@@ -17,8 +17,8 @@ export const RemotionRoot: React.FC = () => {
       component={RpgScene}
       durationInFrames={totalDurationInFrames}
       fps={story.fps || 30}
-      width={story.width || 1280}
-      height={story.height || 720}
+      width={story.width || 1080}
+      height={story.height || 1920}
       defaultProps={{ story }}
     />
   );

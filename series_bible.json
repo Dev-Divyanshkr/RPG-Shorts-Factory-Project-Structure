@@ -2,80 +2,159 @@
   {
     "episode": 1,
     "title": "The Bag-Carrier's Secret",
-    "target_duration_sec": 235,
-    "hook": "I wiped out the Royal Guild's S-rank vanguard in three seconds. Everyone saw my healer's staff—except they didn't see the undead dragon behind me.",
+    "target_duration_sec": 167,
+    "hook": "I wiped out the Royal Guild's S-rank vanguard in three seconds. Everyone saw my healer's staff\u2014except they didn't see the undead dragon behind me.",
     "plot_beats": [
       "Rewind two weeks: I'm Level 1 with Combat Power 12, stuck hauling six supply crates behind Vance's S-rank party into Bone Canyon.",
       "While the elite squad brags at the front, Vance mocks my white tunic and hands me his extra pack too until we fall far behind.",
       "Canyon dire wolves ambush the rear; Vance kicks me down toward a dead Frost Wyvern as bait and seals the canyon pass.",
-      "Bleeding out beside the massive frozen dragon, I cast [Minor Heal] on its corpse—triggering [SYSTEM ERROR] and mutating the spell into S-rank [Soul Reversal].",
+      "Bleeding out beside the massive frozen dragon, I cast [Minor Heal] on its corpse\u2014triggering [SYSTEM ERROR] and mutating the spell into S-rank [Soul Reversal].",
       "A blue-violet loot beam drops DING! as my level jumps from 1 to 5 and the dead Frost Wyvern opens one glowing purple eye."
     ],
-    "visual_elements": ["hero_white_tunic", "head_crates_6", "party_crowd_4", "wolf", "wyvern", "loot_beam_core", "blackout_purple_eyes", "bell_sfx"],
-    "cliffhanger": "Deep in the canyon dark, two massive violet eyes ignite above me—and my status window pings: [S-Rank Frost Wyvern awaits command.] Subscribe.",
-    "stats_start": {"level": 1, "cp": 12, "kills": 0, "undead_army": 0, "skill": "Minor Heal"},
-    "stats_end": {"level": 5, "cp": 480, "kills": 0, "undead_army": 1, "skill": "[Soul Reversal]"},
+    "visual_elements": [
+      "hero_white_tunic",
+      "head_crates_6",
+      "party_crowd_4",
+      "wolf",
+      "wyvern",
+      "loot_beam_core",
+      "blackout_purple_eyes",
+      "bell_sfx"
+    ],
+    "cliffhanger": "Deep in the canyon dark, two massive violet eyes ignite above me\u2014and my status window pings: [S-Rank Frost Wyvern awaits command.] Subscribe.",
+    "stats_start": {
+      "level": 1,
+      "cp": 12,
+      "kills": 0,
+      "undead_army": 0,
+      "skill": "Minor Heal"
+    },
+    "stats_end": {
+      "level": 5,
+      "cp": 480,
+      "kills": 0,
+      "undead_army": 1,
+      "skill": "[Soul Reversal]"
+    },
     "status": "rendered"
   },
   {
     "episode": 2,
     "title": "First Command",
-    "target_duration_sec": 230,
-    "hook": "The Frost Wyvern's frozen jaws snap inches from my nose—then drop flat onto the canyon floor in a bow.",
+    "target_duration_sec": 162,
+    "hook": "The Frost Wyvern's frozen jaws snap inches from my nose\u2014then drop flat onto the canyon floor in a bow.",
     "plot_beats": [
       "I test a quiet whisper: 'Clear the canyon.' The undead dragon turns around and blasts three stalking Iron Wolves into ice shards.",
-      "Curious about [Soul Reversal], I touch the frozen wolf corpses—and three glowing shadow-wolves rise at my heels with DING! prompts.",
+      "Curious about [Soul Reversal], I touch the frozen wolf corpses\u2014and three glowing shadow-wolves rise at my heels with DING! prompts.",
       "A 20-foot Bone Colossus steps out of the canyon wall with a giant boss HP bar overhead, blocking the only way back.",
       "My three shadow-wolves clamp onto its stone ankles while the Frost Wyvern pins its chest; I tap its core with [Soul Reversal] and shatter it.",
       "Massive hidden boss XP shoots me to Level 9, dropping a glowing ring loot beam and unlocking [Shadow Vault] right as Guild rescue torches appear."
     ],
-    "visual_elements": ["wyvern", "wolf", "colossus", "boss_hp_bar", "loot_beam_ring", "levelup_pill_Lv9", "bell_sfx"],
-    "cliffhanger": "I hide every undead inside [Shadow Vault] with one second to spare—just as Guild scouts kick open the canyon gate. Subscribe.",
-    "stats_start": {"level": 5, "cp": 480, "kills": 0, "undead_army": 1, "skill": "[Soul Reversal]"},
-    "stats_end": {"level": 14, "cp": 2400, "kills": 4, "undead_army": 5, "skill": "[Soul Reversal] + [Shadow Vault]"},
+    "visual_elements": [
+      "wyvern",
+      "wolf",
+      "colossus",
+      "boss_hp_bar",
+      "loot_beam_ring",
+      "levelup_pill_Lv9",
+      "bell_sfx"
+    ],
+    "cliffhanger": "I hide every undead inside [Shadow Vault] with one second to spare\u2014just as Guild scouts kick open the canyon gate. Subscribe.",
+    "stats_start": {
+      "level": 5,
+      "cp": 480,
+      "kills": 0,
+      "undead_army": 1,
+      "skill": "[Soul Reversal]"
+    },
+    "stats_end": {
+      "level": 14,
+      "cp": 2400,
+      "kills": 4,
+      "undead_army": 5,
+      "skill": "[Soul Reversal] + [Shadow Vault]"
+    },
     "status": "pending"
   },
   {
     "episode": 3,
     "title": "Back on Bag Duty",
-    "target_duration_sec": 225,
+    "target_duration_sec": 157,
     "hook": "Scouts sweep torches across an empty canyon and find me calmly polishing a chipped healer's staff.",
     "plot_beats": [
       "Vance's S-rank team stares in annoyance, assuming I survived by hiding inside a rock crack for two days.",
       "Without a single apology, Vance stacks six heavier crates onto my head and orders me to march behind while the 'real fighters' lead.",
       "On the road back, two bronze-rank raiders try to steal our supply cart; I pretend to stumble and let a micro-pulse of necrotic aura trip them.",
       "Back at the Guild Hall, Vance drags me onto the public Appraisal Crystal stage to prove my Combat Power is still 12.",
-      "I keep my undead suppressed inside [Shadow Vault], touch the crystal—and watch its glass core turn pitch purple and split clean in half."
+      "I keep my undead suppressed inside [Shadow Vault], touch the crystal\u2014and watch its glass core turn pitch purple and split clean in half."
     ],
-    "visual_elements": ["head_crates_6", "party_crowd_4", "healer_staff", "loot_beam_core", "hit_sfx", "ding_sfx"],
+    "visual_elements": [
+      "head_crates_6",
+      "party_crowd_4",
+      "healer_staff",
+      "loot_beam_core",
+      "hit_sfx",
+      "ding_sfx"
+    ],
     "cliffhanger": "The entire Guild Hall goes dead silent as shards of a ten-thousand-gold Appraisal Crystal hit the marble floor. Subscribe.",
-    "stats_start": {"level": 14, "cp": 2400, "kills": 4, "undead_army": 5, "skill": "[Soul Reversal] + [Shadow Vault]"},
-    "stats_end": {"level": 14, "cp": 2400, "kills": 4, "undead_army": 5, "skill": "[Soul Reversal] + [Shadow Vault]"},
+    "stats_start": {
+      "level": 14,
+      "cp": 2400,
+      "kills": 4,
+      "undead_army": 5,
+      "skill": "[Soul Reversal] + [Shadow Vault]"
+    },
+    "stats_end": {
+      "level": 14,
+      "cp": 2400,
+      "kills": 4,
+      "undead_army": 5,
+      "skill": "[Soul Reversal] + [Shadow Vault]"
+    },
     "status": "pending"
   },
   {
     "episode": 4,
     "title": "The Broken Crystal",
-    "target_duration_sec": 225,
+    "target_duration_sec": 157,
     "hook": "Shards of a ten-thousand-gold Appraisal Crystal scatter across the marble floor while three hundred raiders stare at my hand.",
     "plot_beats": [
       "The Guild clerk checks the backup slate, which still reads 'Level 1 | CP: 12' thanks to my [Shadow Vault] aura lock.",
       "Vance blames faulty equipment, flicks a single copper coin at my boots for cleanup, and assigns me to haul trash past the Old Battlefield.",
       "Whistling calmly under four trash crates at midnight, I step onto the foggy cemetery road where forgotten knights lie buried.",
-      "My passive necrotic aura leaks a fraction of a percent—and fifty ancient gravestones ignite bright violet all at once.",
+      "My passive necrotic aura leaks a fraction of a percent\u2014and fifty ancient gravestones ignite bright violet all at once.",
       "I raise twelve armored Skeleton Knights in neat rows, watching my army counter tick upward while a dark figure watches from the wall."
     ],
-    "visual_elements": ["head_crates_4", "graveyard_bg", "skeleton", "sidenote_whistles", "levelup_pill_Lv15", "bell_sfx"],
-    "cliffhanger": "A poisoned dagger whistles past my ear from the cemetery wall—Vance just sent a Guild assassin to erase me for good. Subscribe.",
-    "stats_start": {"level": 14, "cp": 2400, "kills": 4, "undead_army": 5, "skill": "[Soul Reversal] + [Shadow Vault]"},
-    "stats_end": {"level": 18, "cp": 4200, "kills": 7, "undead_army": 20, "skill": "[Soul Reversal] + [Shadow Vault]"},
+    "visual_elements": [
+      "head_crates_4",
+      "graveyard_bg",
+      "skeleton",
+      "sidenote_whistles",
+      "levelup_pill_Lv15",
+      "bell_sfx"
+    ],
+    "cliffhanger": "A poisoned dagger whistles past my ear from the cemetery wall\u2014Vance just sent a Guild assassin to erase me for good. Subscribe.",
+    "stats_start": {
+      "level": 14,
+      "cp": 2400,
+      "kills": 4,
+      "undead_army": 5,
+      "skill": "[Soul Reversal] + [Shadow Vault]"
+    },
+    "stats_end": {
+      "level": 18,
+      "cp": 4200,
+      "kills": 7,
+      "undead_army": 20,
+      "skill": "[Soul Reversal] + [Shadow Vault]"
+    },
     "status": "pending"
   },
   {
     "episode": 5,
     "title": "Graveyard Shift",
-    "target_duration_sec": 230,
-    "hook": "A poisoned dagger stops half an inch from my throat—caught mid-air by two skeletal gauntlets.",
+    "target_duration_sec": 162,
+    "hook": "A poisoned dagger stops half an inch from my throat\u2014caught mid-air by two skeletal gauntlets.",
     "plot_beats": [
       "Twelve skeleton knights surround the trembling assassin while I calmly set my trash crates down.",
       "He confesses Vance pocketed my canyon rescue bounty AND stole the Frost Wyvern's dungeon core to forge himself a boss sword.",
@@ -83,52 +162,110 @@
       "I knock the assassin out, wipe his last ten minutes with newly unlocked [Soul Siphon], and pull up a dark hood over my healer tunic.",
       "Stepping into the alley fog, I unleash my undead wolves and skeleton knights to clear the entire Rift pack in under six seconds."
     ],
-    "visual_elements": ["graveyard_bg", "skeleton", "wolf", "necromancer_hood", "dagger", "ding_sfx", "roar_sfx"],
-    "cliffhanger": "A waking guard spots my silhouette vanishing into the mist—putting a bounty on 'The Hooded Reaper' by sunrise. Subscribe.",
-    "stats_start": {"level": 18, "cp": 4200, "kills": 7, "undead_army": 20, "skill": "[Soul Reversal] + [Shadow Vault]"},
-    "stats_end": {"level": 22, "cp": 6800, "kills": 15, "undead_army": 28, "skill": "[Soul Reversal] + [Soul Siphon]"},
+    "visual_elements": [
+      "graveyard_bg",
+      "skeleton",
+      "wolf",
+      "necromancer_hood",
+      "dagger",
+      "ding_sfx",
+      "roar_sfx"
+    ],
+    "cliffhanger": "A waking guard spots my silhouette vanishing into the mist\u2014putting a bounty on 'The Hooded Reaper' by sunrise. Subscribe.",
+    "stats_start": {
+      "level": 18,
+      "cp": 4200,
+      "kills": 7,
+      "undead_army": 20,
+      "skill": "[Soul Reversal] + [Shadow Vault]"
+    },
+    "stats_end": {
+      "level": 22,
+      "cp": 6800,
+      "kills": 15,
+      "undead_army": 28,
+      "skill": "[Soul Reversal] + [Soul Siphon]"
+    },
     "status": "pending"
   },
   {
     "episode": 6,
     "title": "Sparring Accident",
-    "target_duration_sec": 225,
+    "target_duration_sec": 157,
     "hook": "Wanted posters for 'The Hooded Reaper' cover the Guild noticeboard right beside my mop bucket.",
     "plot_beats": [
       "Vance spots a drop of wolf frost on my boot from last night and drags me into the training ring to 'teach the bag-carrier a lesson.'",
       "All twenty guild trainees laugh at the 'CP 12 vs S-rank' mismatch as Vance swings his greatsword full-force at my ribs.",
-      "I pretend to trip over my own supply pack, dodging the steel by a hair—and 'accidentally' tap his gauntlet with Minor Heal.",
+      "I pretend to trip over my own supply pack, dodging the steel by a hair\u2014and 'accidentally' tap his gauntlet with Minor Heal.",
       "Behind the white light, [Soul Siphon] drains his stamina bar in two seconds; Vance turns sickly green and drops flat onto the sand.",
-      "Everyone thinks he caught food poisoning—except Guild Director Thorne, who notices the invisible shockwave under my feet."
+      "Everyone thinks he caught food poisoning\u2014except Guild Director Thorne, who notices the invisible shockwave under my feet."
     ],
-    "visual_elements": ["arena_bg", "sword", "pose_sick", "pose_knocked_out", "party_crowd_4", "levelup_pill_Lv25"],
+    "visual_elements": [
+      "arena_bg",
+      "sword",
+      "pose_sick",
+      "pose_knocked_out",
+      "party_crowd_4",
+      "levelup_pill_Lv25"
+    ],
     "cliffhanger": "Director Thorne steps onto the mat, ignores Vance's groans, and hands me a gold-sealed Royal Tournament summons. Subscribe.",
-    "stats_start": {"level": 22, "cp": 6800, "kills": 15, "undead_army": 28, "skill": "[Soul Reversal] + [Soul Siphon]"},
-    "stats_end": {"level": 25, "cp": 8900, "kills": 15, "undead_army": 28, "skill": "[Soul Reversal] + [Soul Siphon]"},
+    "stats_start": {
+      "level": 22,
+      "cp": 6800,
+      "kills": 15,
+      "undead_army": 28,
+      "skill": "[Soul Reversal] + [Soul Siphon]"
+    },
+    "stats_end": {
+      "level": 25,
+      "cp": 8900,
+      "kills": 15,
+      "undead_army": 28,
+      "skill": "[Soul Reversal] + [Soul Siphon]"
+    },
     "status": "pending"
   },
   {
     "episode": 7,
     "title": "The Bait Entry",
-    "target_duration_sec": 225,
+    "target_duration_sec": 157,
     "hook": "'You're entered in the Royal Guild Tournament,' Director Thorne says quietly, staring straight at my healer's staff.",
     "plot_beats": [
       "Thorne reveals the shattered Appraisal Crystal recorded a hidden S-rank spike the moment I touched it.",
       "I play innocent, claiming I only want the bronze appearance bonus so I don't have to haul crates anymore.",
-      "Outside the office, Vance overhears and grins—signing my name into the lethal Monster Survival Bracket on purpose.",
+      "Outside the office, Vance overhears and grins\u2014signing my name into the lethal Monster Survival Bracket on purpose.",
       "That night in the slums, I clear a stray bone-rat nest with my skeletons to push my level to 27 before dawn.",
       "Morning arrives: ten thousand nobles fill the Royal Colosseum as my name flashes on the giant jumbotron."
     ],
-    "visual_elements": ["dungeon_bg", "arena_bg", "skeleton", "loot_beam_ring", "levelup_pill_Lv27", "whoosh_sfx"],
+    "visual_elements": [
+      "dungeon_bg",
+      "arena_bg",
+      "skeleton",
+      "loot_beam_ring",
+      "levelup_pill_Lv27",
+      "whoosh_sfx"
+    ],
     "cliffhanger": "Ten thousand spectators roar with laughter as 'Level 1 | Combat Power: 12' lights up above my head on Stage One. Subscribe.",
-    "stats_start": {"level": 25, "cp": 8900, "kills": 15, "undead_army": 28, "skill": "[Soul Reversal] + [Soul Siphon]"},
-    "stats_end": {"level": 27, "cp": 10800, "kills": 16, "undead_army": 28, "skill": "[Soul Reversal] + [Soul Siphon]"},
+    "stats_start": {
+      "level": 25,
+      "cp": 8900,
+      "kills": 15,
+      "undead_army": 28,
+      "skill": "[Soul Reversal] + [Soul Siphon]"
+    },
+    "stats_end": {
+      "level": 27,
+      "cp": 10800,
+      "kills": 16,
+      "undead_army": 28,
+      "skill": "[Soul Reversal] + [Soul Siphon]"
+    },
     "status": "pending"
   },
   {
     "episode": 8,
     "title": "Round One: Four Seconds",
-    "target_duration_sec": 230,
+    "target_duration_sec": 162,
     "hook": "Ten thousand nobles laugh at my 'Combat Power: 12' banner while a B-rank Bruiser marches out bare-handed to embarrass me.",
     "plot_beats": [
       "He boasts he'll finish me with one pinky before stepping off the stage for lunch.",
@@ -137,70 +274,147 @@
       "I act terrified at my own 'lucky trip' while the stadium goes pin-drop silent.",
       "Up in the VIP box, Vance crushes his wine cup and slides five gold bars to the arena beast-warden."
     ],
-    "visual_elements": ["arena_bg", "pose_knocked_out", "pose_sick", "sidenote_whistles", "callout_4_SECONDS", "bell_sfx"],
+    "visual_elements": [
+      "arena_bg",
+      "pose_knocked_out",
+      "pose_sick",
+      "sidenote_whistles",
+      "callout_4_SECONDS",
+      "bell_sfx"
+    ],
     "cliffhanger": "As I walk toward the exit tunnel, heavy iron monster gates slam open right under my boots. Subscribe.",
-    "stats_start": {"level": 27, "cp": 10800, "kills": 16, "undead_army": 28, "skill": "[Soul Reversal] + [Soul Siphon]"},
-    "stats_end": {"level": 30, "cp": 14200, "kills": 16, "undead_army": 28, "skill": "[Soul Reversal] + [Soul Siphon]"},
+    "stats_start": {
+      "level": 27,
+      "cp": 10800,
+      "kills": 16,
+      "undead_army": 28,
+      "skill": "[Soul Reversal] + [Soul Siphon]"
+    },
+    "stats_end": {
+      "level": 30,
+      "cp": 14200,
+      "kills": 16,
+      "undead_army": 28,
+      "skill": "[Soul Reversal] + [Soul Siphon]"
+    },
     "status": "pending"
   },
   {
     "episode": 9,
     "title": "Rigged Wolf Cage",
-    "target_duration_sec": 235,
+    "target_duration_sec": 167,
     "hook": "Steel floor grates snap open beneath me and four starving A-rank Alpha Wolves burst out toward my throat.",
     "plot_beats": [
-      "The examiners shout 'Cage malfunction!' as the barrier locks—an obvious hit job arranged by Vance.",
+      "The examiners shout 'Cage malfunction!' as the barrier locks\u2014an obvious hit job arranged by Vance.",
       "I drop my satchel calmly, duck behind a rising dust cloud, and release four skeleton knights from [Shadow Vault].",
       "The wolves' boss bars shred in seconds; I land the final taps with my staff so the replay crystal shows me fighting solo.",
       "Four blue loot beams drop DING! inside the dust as I quietly absorb the wolves' souls into my army.",
-      "The smoke clears—I'm standing cleanly over four unconscious beasts, brushing dust off my tunic."
+      "The smoke clears\u2014I'm standing cleanly over four unconscious beasts, brushing dust off my tunic."
     ],
-    "visual_elements": ["arena_bg", "wolf", "skeleton", "boss_hp_bar", "loot_beam_ring", "levelup_pill_Lv34", "hit_sfx"],
-    "cliffhanger": "The Chief Examiner rewinds the slow-motion replay crystal—and freezes on a single frame of my glowing purple eye. Subscribe.",
-    "stats_start": {"level": 30, "cp": 14200, "kills": 16, "undead_army": 28, "skill": "[Soul Reversal] + [Soul Siphon]"},
-    "stats_end": {"level": 34, "cp": 19500, "kills": 20, "undead_army": 32, "skill": "[Soul Reversal] + [Soul Siphon]"},
+    "visual_elements": [
+      "arena_bg",
+      "wolf",
+      "skeleton",
+      "boss_hp_bar",
+      "loot_beam_ring",
+      "levelup_pill_Lv34",
+      "hit_sfx"
+    ],
+    "cliffhanger": "The Chief Examiner rewinds the slow-motion replay crystal\u2014and freezes on a single frame of my glowing purple eye. Subscribe.",
+    "stats_start": {
+      "level": 30,
+      "cp": 14200,
+      "kills": 16,
+      "undead_army": 28,
+      "skill": "[Soul Reversal] + [Soul Siphon]"
+    },
+    "stats_end": {
+      "level": 34,
+      "cp": 19500,
+      "kills": 20,
+      "undead_army": 32,
+      "skill": "[Soul Reversal] + [Soul Siphon]"
+    },
     "status": "pending"
   },
   {
     "episode": 10,
     "title": "The Replay Frame",
-    "target_duration_sec": 230,
+    "target_duration_sec": 162,
     "hook": "Every jumbotron in the Royal Colosseum locks onto a frozen close-up of my glowing purple eye.",
     "plot_beats": [
       "Vance leaps over the balcony railing, screaming that the bag-carrier is an illegal necromancer.",
       "High Priestess Lyra volunteers to cast Sacred Light Purge on stage, expecting me to burn to ash on live broadcast.",
       "I don't dodge; I invert my necrotic circuit into [Light Inversion] the instant her golden beam hits my chest.",
-      "The reflected beam blasts straight back across the arena—cracking Lyra's holy shield and knocking her flat.",
+      "The reflected beam blasts straight back across the arena\u2014cracking Lyra's holy shield and knocking her flat.",
       "The entire stadium erupts as a golden system banner drops across my screen: [Hidden Quest: Expose Your Party Live.]"
     ],
-    "visual_elements": ["arena_bg", "glowing_purple_eye", "callout_SHIELD_CRACKED", "pose_knocked_out", "ding_sfx", "levelup_pill_Lv38"],
-    "cliffhanger": "To avoid a riot, the King slams his scepter: 1-versus-3 grudge match right now—me against Vance's entire S-rank squad. Subscribe.",
-    "stats_start": {"level": 34, "cp": 19500, "kills": 20, "undead_army": 32, "skill": "[Soul Reversal] + [Soul Siphon]"},
-    "stats_end": {"level": 38, "cp": 26000, "kills": 20, "undead_army": 32, "skill": "[Soul Reversal] + [Light Inversion]"},
+    "visual_elements": [
+      "arena_bg",
+      "glowing_purple_eye",
+      "callout_SHIELD_CRACKED",
+      "pose_knocked_out",
+      "ding_sfx",
+      "levelup_pill_Lv38"
+    ],
+    "cliffhanger": "To avoid a riot, the King slams his scepter: 1-versus-3 grudge match right now\u2014me against Vance's entire S-rank squad. Subscribe.",
+    "stats_start": {
+      "level": 34,
+      "cp": 19500,
+      "kills": 20,
+      "undead_army": 32,
+      "skill": "[Soul Reversal] + [Soul Siphon]"
+    },
+    "stats_end": {
+      "level": 38,
+      "cp": 26000,
+      "kills": 20,
+      "undead_army": 32,
+      "skill": "[Soul Reversal] + [Light Inversion]"
+    },
     "status": "pending"
   },
   {
     "episode": 11,
     "title": "One vs. Three",
-    "target_duration_sec": 230,
+    "target_duration_sec": 162,
     "hook": "Vance's entire S-rank squad steps onto the sand opposite me while ten thousand spectators chant for blood.",
     "plot_beats": [
       "Iron Tanker Borg charges first with his enchanted tower shield, bragging he'll snap my stick-thin ribs in one slam.",
-      "I tap the edge of his shield with one finger and channel [Soul Siphon]—SHIELD: CRACKED flashes across the sky.",
+      "I tap the edge of his shield with one finger and channel [Soul Siphon]\u2014SHIELD: CRACKED flashes across the sky.",
       "One deadpan push sends the 300-pound tanker skidding flat on his back across the arena wall.",
       "Lyra panics, pulls out a forbidden red Demon Scroll, and spikes her team's stats beyond tournament rules.",
       "Meanwhile, Vance draws a glowing frost-blue greatsword forged from a familiar canyon boss."
     ],
-    "visual_elements": ["arena_bg", "party_crowd_3", "sword", "callout_SHIELD_CRACKED", "pose_knocked_out", "hit_sfx"],
+    "visual_elements": [
+      "arena_bg",
+      "party_crowd_3",
+      "sword",
+      "callout_SHIELD_CRACKED",
+      "pose_knocked_out",
+      "hit_sfx"
+    ],
     "cliffhanger": "Vance swings the stolen Frost Wyvern Core sword, melting half the arena stands in crimson-blue fire. Subscribe.",
-    "stats_start": {"level": 38, "cp": 26000, "kills": 20, "undead_army": 32, "skill": "[Soul Reversal] + [Light Inversion]"},
-    "stats_end": {"level": 42, "cp": 34000, "kills": 20, "undead_army": 32, "skill": "[Soul Reversal] + [Light Inversion]"},
+    "stats_start": {
+      "level": 38,
+      "cp": 26000,
+      "kills": 20,
+      "undead_army": 32,
+      "skill": "[Soul Reversal] + [Light Inversion]"
+    },
+    "stats_end": {
+      "level": 42,
+      "cp": 34000,
+      "kills": 20,
+      "undead_army": 32,
+      "skill": "[Soul Reversal] + [Light Inversion]"
+    },
     "status": "pending"
   },
   {
     "episode": 12,
     "title": "The Stolen Dragon Core",
-    "target_duration_sec": 235,
+    "target_duration_sec": 167,
     "hook": "Frost-fire rips across the arena marble as Vance laughs, swinging the very Wyvern Core he abandoned me to die beside.",
     "plot_beats": [
       "Examiners scream for evacuation as the unstable S-rank core threatens to detonate the stadium.",
@@ -209,52 +423,110 @@
       "I turn to Vance and whisper: 'Someone wants his heart back.'",
       "Opening the full gate of [Shadow Vault], I summon the 80-foot Frost Wyvern straight onto the arena floor."
     ],
-    "visual_elements": ["arena_bg", "necromancer_hood", "wyvern", "boss_hp_bar", "roar_sfx", "levelup_pill_Lv47"],
+    "visual_elements": [
+      "arena_bg",
+      "necromancer_hood",
+      "wyvern",
+      "boss_hp_bar",
+      "roar_sfx",
+      "levelup_pill_Lv47"
+    ],
     "cliffhanger": "Ten thousand jaws drop as the colossal undead dragon lowers its skull inches from Vance's trembling sword. Subscribe.",
-    "stats_start": {"level": 42, "cp": 34000, "kills": 20, "undead_army": 32, "skill": "[Soul Reversal] + [Light Inversion]"},
-    "stats_end": {"level": 47, "cp": 45000, "kills": 20, "undead_army": 32, "skill": "[Soul Reversal] + [Light Inversion]"},
+    "stats_start": {
+      "level": 42,
+      "cp": 34000,
+      "kills": 20,
+      "undead_army": 32,
+      "skill": "[Soul Reversal] + [Light Inversion]"
+    },
+    "stats_end": {
+      "level": 47,
+      "cp": 45000,
+      "kills": 20,
+      "undead_army": 32,
+      "skill": "[Soul Reversal] + [Light Inversion]"
+    },
     "status": "pending"
   },
   {
     "episode": 13,
     "title": "Return to Owner",
-    "target_duration_sec": 230,
+    "target_duration_sec": 162,
     "hook": "The Frost Wyvern pins Vance flat beneath a single claw while ten thousand nobles watch in stunned silence.",
     "plot_beats": [
       "I stroll across the sand, pull the stolen Wyvern Core cleanly out of Vance's sword, and drop the Bone Canyon mission log on his chest.",
       "The examiners verify the theft live; Royal Guards cuff Vance and Lyra in heavy mana-chains.",
-      "Instead of handing the core to the Guild, I crush it in my hand—letting pure S-rank dragon essence flood my stats.",
+      "Instead of handing the core to the Guild, I crush it in my hand\u2014letting pure S-rank dragon essence flood my stats.",
       "My level shatters the Level 50 wall in a storm of violet sparks.",
       "A giant glowing beam drops from the sky DING! as my class window glitches into an S-rank evolution."
     ],
-    "visual_elements": ["arena_bg", "wyvern", "loot_beam_core", "levelup_pill_Lv54", "ding_sfx", "levelup_sfx"],
-    "cliffhanger": "A golden prompt locks across my vision: [Class Evolution Complete — You are now the Undead Sovereign.] Subscribe.",
-    "stats_start": {"level": 47, "cp": 45000, "kills": 20, "undead_army": 32, "skill": "[Soul Reversal] + [Light Inversion]"},
-    "stats_end": {"level": 54, "cp": 68000, "kills": 20, "undead_army": 32, "skill": "[Undead Sovereign]"},
+    "visual_elements": [
+      "arena_bg",
+      "wyvern",
+      "loot_beam_core",
+      "levelup_pill_Lv54",
+      "ding_sfx",
+      "levelup_sfx"
+    ],
+    "cliffhanger": "A golden prompt locks across my vision: [Class Evolution Complete \u2014 You are now the Undead Sovereign.] Subscribe.",
+    "stats_start": {
+      "level": 47,
+      "cp": 45000,
+      "kills": 20,
+      "undead_army": 32,
+      "skill": "[Soul Reversal] + [Light Inversion]"
+    },
+    "stats_end": {
+      "level": 54,
+      "cp": 68000,
+      "kills": 20,
+      "undead_army": 32,
+      "skill": "[Undead Sovereign]"
+    },
     "status": "pending"
   },
   {
     "episode": 14,
     "title": "Three Seconds (Flash-Forward Payoff)",
-    "target_duration_sec": 235,
-    "hook": "A black sovereign crown materializes over my hood—and the Royal Guild's S-rank Vanguard mistakes me for an invading boss.",
+    "target_duration_sec": 167,
+    "hook": "A black sovereign crown materializes over my hood\u2014and the Royal Guild's S-rank Vanguard mistakes me for an invading boss.",
     "plot_beats": [
       "Thirty elite S-rank knights charge the ring at once with spears raised, ignoring Director Thorne's shouts to stand down.",
       "I raise my healer's staff one inch; my 32 undead triple in size under [Undead Sovereign]'s legion aura.",
-      "This is the exact moment from Episode 1's opening—my Frost Wyvern sweeps the entire vanguard flat in three seconds.",
+      "This is the exact moment from Episode 1's opening\u2014my Frost Wyvern sweeps the entire vanguard flat in three seconds.",
       "Everyone stares at my humble staff in terror, realizing the dragon behind me answers only to a quiet whisper.",
       "The King walks down from the royal box himself, stopping six feet in front of my glowing purple eye."
     ],
-    "visual_elements": ["arena_bg", "crown", "necromancer_hood", "wyvern", "party_crowd_5", "pose_knocked_out", "hit_sfx"],
-    "cliffhanger": "The King offers me the Grand Marshal medal—and I ask only for my back-pay from Bone Canyon. Subscribe.",
-    "stats_start": {"level": 54, "cp": 68000, "kills": 20, "undead_army": 32, "skill": "[Undead Sovereign]"},
-    "stats_end": {"level": 59, "cp": 95000, "kills": 20, "undead_army": 36, "skill": "[Undead Sovereign]"},
+    "visual_elements": [
+      "arena_bg",
+      "crown",
+      "necromancer_hood",
+      "wyvern",
+      "party_crowd_5",
+      "pose_knocked_out",
+      "hit_sfx"
+    ],
+    "cliffhanger": "The King offers me the Grand Marshal medal\u2014and I ask only for my back-pay from Bone Canyon. Subscribe.",
+    "stats_start": {
+      "level": 54,
+      "cp": 68000,
+      "kills": 20,
+      "undead_army": 32,
+      "skill": "[Undead Sovereign]"
+    },
+    "stats_end": {
+      "level": 59,
+      "cp": 95000,
+      "kills": 20,
+      "undead_army": 36,
+      "skill": "[Undead Sovereign]"
+    },
     "status": "pending"
   },
   {
     "episode": 15,
     "title": "Back-Pay & Blood Skies",
-    "target_duration_sec": 225,
+    "target_duration_sec": 157,
     "hook": "A giant loot beam drops fifty thousand gold coins at my feet DING! as the King personally pays my bag-carrier wages.",
     "plot_beats": [
       "Director Thorne begs me to stay in the capital as an emergency S-rank reserve.",
@@ -263,16 +535,35 @@
       "A miles-wide crimson rift rips open directly above the Royal Palace, raining burning demon spears.",
       "Demon General Malgar steps onto a floating obsidian ship and announces humanity's extinction in one hour."
     ],
-    "visual_elements": ["capital_bg", "loot_beam_ring", "crown", "bell_sfx", "roar_sfx", "blackout_gold_eyes"],
-    "cliffhanger": "Three S-rank champions fly up to intercept Malgar—and fall out of the sky unconscious two seconds later. Subscribe.",
-    "stats_start": {"level": 59, "cp": 95000, "kills": 20, "undead_army": 36, "skill": "[Undead Sovereign]"},
-    "stats_end": {"level": 61, "cp": 112000, "kills": 20, "undead_army": 36, "skill": "[Undead Sovereign]"},
+    "visual_elements": [
+      "capital_bg",
+      "loot_beam_ring",
+      "crown",
+      "bell_sfx",
+      "roar_sfx",
+      "blackout_gold_eyes"
+    ],
+    "cliffhanger": "Three S-rank champions fly up to intercept Malgar\u2014and fall out of the sky unconscious two seconds later. Subscribe.",
+    "stats_start": {
+      "level": 59,
+      "cp": 95000,
+      "kills": 20,
+      "undead_army": 36,
+      "skill": "[Undead Sovereign]"
+    },
+    "stats_end": {
+      "level": 61,
+      "cp": 112000,
+      "kills": 20,
+      "undead_army": 36,
+      "skill": "[Undead Sovereign]"
+    },
     "status": "pending"
   },
   {
     "episode": 16,
     "title": "Sovereign Domain",
-    "target_duration_sec": 230,
+    "target_duration_sec": 162,
     "hook": "Three knocked-out S-rank champions slam into the cobblestones while Demon General Malgar laughs from his warship.",
     "plot_beats": [
       "Citizens sprint for shelter as Malgar's vanguard drops onto the outer wall.",
@@ -281,52 +572,110 @@
       "Violet cracks race through six city districts straight into the ancient royal catacombs.",
       "Seconds later, five hundred fallen Royal Knights climb out of the earth in obsidian bone armor."
     ],
-    "visual_elements": ["capital_bg", "graveyard_bg", "skeleton", "healer_staff", "levelup_pill_Lv65", "bell_sfx"],
-    "cliffhanger": "Malgar stops laughing as my 536 undead march toward him—so he whistles 2,000 Demon Hounds out of the sky-rift. Subscribe.",
-    "stats_start": {"level": 61, "cp": 112000, "kills": 20, "undead_army": 36, "skill": "[Undead Sovereign]"},
-    "stats_end": {"level": 65, "cp": 145000, "kills": 20, "undead_army": 536, "skill": "[Undead Sovereign] + [Sovereign Domain]"},
+    "visual_elements": [
+      "capital_bg",
+      "graveyard_bg",
+      "skeleton",
+      "healer_staff",
+      "levelup_pill_Lv65",
+      "bell_sfx"
+    ],
+    "cliffhanger": "Malgar stops laughing as my 536 undead march toward him\u2014so he whistles 2,000 Demon Hounds out of the sky-rift. Subscribe.",
+    "stats_start": {
+      "level": 61,
+      "cp": 112000,
+      "kills": 20,
+      "undead_army": 36,
+      "skill": "[Undead Sovereign]"
+    },
+    "stats_end": {
+      "level": 65,
+      "cp": 145000,
+      "kills": 20,
+      "undead_army": 536,
+      "skill": "[Undead Sovereign] + [Sovereign Domain]"
+    },
     "status": "pending"
   },
   {
     "episode": 17,
     "title": "Dead Math",
-    "target_duration_sec": 235,
+    "target_duration_sec": 167,
     "hook": "Two thousand flaming Demon Hounds plummet toward my skeleton shield wall like black meteor rain.",
     "plot_beats": [
       "The remaining Guild leaders close their eyes, sure my 536 undead will be shredded in seconds.",
       "I trigger [Death Resonance]: every demon killed on my line rises five seconds later under my purple banner.",
-      "The first wave crashes into our spears—and three hundred Demon Hounds immediately switch sides and bite their own pack.",
+      "The first wave crashes into our spears\u2014and three hundred Demon Hounds immediately switch sides and bite their own pack.",
       "Within twenty seconds, Malgar's swarm collapses while my army counter climbs past 1,400.",
       "Furious at the broken math, General Malgar leaps off his warship with a crimson Soul-Cleaver."
     ],
-    "visual_elements": ["capital_bg", "wolf", "skeleton", "boss_hp_bar", "levelup_pill_Lv74", "hit_sfx", "ding_sfx"],
+    "visual_elements": [
+      "capital_bg",
+      "wolf",
+      "skeleton",
+      "boss_hp_bar",
+      "levelup_pill_Lv74",
+      "hit_sfx",
+      "ding_sfx"
+    ],
     "cliffhanger": "Malgar teleports behind my Frost Wyvern in red lightning and swings straight at my unguarded neck. Subscribe.",
-    "stats_start": {"level": 65, "cp": 145000, "kills": 20, "undead_army": 536, "skill": "[Undead Sovereign] + [Sovereign Domain]"},
-    "stats_end": {"level": 74, "cp": 250000, "kills": 920, "undead_army": 1436, "skill": "[Undead Sovereign] + [Death Resonance]"},
+    "stats_start": {
+      "level": 65,
+      "cp": 145000,
+      "kills": 20,
+      "undead_army": 536,
+      "skill": "[Undead Sovereign] + [Sovereign Domain]"
+    },
+    "stats_end": {
+      "level": 74,
+      "cp": 250000,
+      "kills": 920,
+      "undead_army": 1436,
+      "skill": "[Undead Sovereign] + [Death Resonance]"
+    },
     "status": "pending"
   },
   {
     "episode": 18,
     "title": "Healer's Paradox",
-    "target_duration_sec": 230,
-    "hook": "Malgar's Soul-Cleaver slices my dark hood in half—only for me to catch the flat of his burning blade bare-handed.",
+    "target_duration_sec": 162,
+    "hook": "Malgar's Soul-Cleaver slices my dark hood in half\u2014only for me to catch the flat of his burning blade bare-handed.",
     "plot_beats": [
       "He grins, bragging that his demonic regeneration heals every cut faster than any weapon can kill him.",
-      "I nod politely: 'Good, I'm a healer too'—and press [Soul Reversal] straight into his chest.",
+      "I nod politely: 'Good, I'm a healer too'\u2014and press [Soul Reversal] straight into his chest.",
       "His hyper-regeneration inverts into rapid necrotic rot, turning his face sickly green as his boss HP bar drops.",
       "Malgar collapses to one knee while my Frost Wyvern finishes the strike, dropping a glowing demon key DING!",
       "I tap Malgar's shadow, adding a full S-rank Demon General as my newest silent marshal."
     ],
-    "visual_elements": ["capital_bg", "demon_king", "boss_hp_bar", "pose_sick", "loot_beam_core", "levelup_pill_Lv80"],
+    "visual_elements": [
+      "capital_bg",
+      "demon_king",
+      "boss_hp_bar",
+      "pose_sick",
+      "loot_beam_core",
+      "levelup_pill_Lv80"
+    ],
     "cliffhanger": "As Undead Malgar kneels in black armor, a colossal golden eye opens inside the crimson sky-rift above us. Subscribe.",
-    "stats_start": {"level": 74, "cp": 250000, "kills": 920, "undead_army": 1436, "skill": "[Undead Sovereign] + [Death Resonance]"},
-    "stats_end": {"level": 80, "cp": 360000, "kills": 1400, "undead_army": 1917, "skill": "[Undead Sovereign] + [Death Resonance]"},
+    "stats_start": {
+      "level": 74,
+      "cp": 250000,
+      "kills": 920,
+      "undead_army": 1436,
+      "skill": "[Undead Sovereign] + [Death Resonance]"
+    },
+    "stats_end": {
+      "level": 80,
+      "cp": 360000,
+      "kills": 1400,
+      "undead_army": 1917,
+      "skill": "[Undead Sovereign] + [Death Resonance]"
+    },
     "status": "pending"
   },
   {
     "episode": 19,
     "title": "The Demon King Descends",
-    "target_duration_sec": 230,
+    "target_duration_sec": 162,
     "hook": "Gravity triples across the capital as Demon King Vaelor steps through the sky-rift, snapping palace spires in half.",
     "plot_beats": [
       "Every living hero collapses to the stones under Vaelor's suffocating presence.",
@@ -335,34 +684,73 @@
       "I step forward alone in front of the falling sun while my staff glows bright violet.",
       "Opening [Abyssal Gate], I pull 483 elite shadow-knights out of deep storage to form a bone dome."
     ],
-    "visual_elements": ["capital_bg", "demon_king", "skeleton", "boss_hp_bar", "roar_sfx", "bell_sfx"],
+    "visual_elements": [
+      "capital_bg",
+      "demon_king",
+      "skeleton",
+      "boss_hp_bar",
+      "roar_sfx",
+      "bell_sfx"
+    ],
     "cliffhanger": "My 2,400 undead lock shields overhead as the falling black sun slams into our bone dome. Subscribe.",
-    "stats_start": {"level": 80, "cp": 360000, "kills": 1400, "undead_army": 1917, "skill": "[Undead Sovereign] + [Death Resonance]"},
-    "stats_end": {"level": 83, "cp": 440000, "kills": 1400, "undead_army": 2400, "skill": "[Undead Sovereign] + [Abyssal Gate]"},
+    "stats_start": {
+      "level": 80,
+      "cp": 360000,
+      "kills": 1400,
+      "undead_army": 1917,
+      "skill": "[Undead Sovereign] + [Death Resonance]"
+    },
+    "stats_end": {
+      "level": 83,
+      "cp": 440000,
+      "kills": 1400,
+      "undead_army": 2400,
+      "skill": "[Undead Sovereign] + [Abyssal Gate]"
+    },
     "status": "pending"
   },
   {
     "episode": 20,
     "title": "Catching a Black Sun",
-    "target_duration_sec": 235,
+    "target_duration_sec": 167,
     "hook": "The black sun illuminates my crown as 2,400 undead brace beneath the cracking sky.",
     "plot_beats": [
       "My Frost Wyvern and Undead Malgar channel their combined barriers to deflect the blast upward into the clouds.",
       "Using Malgar's shadow-blink, I teleport straight behind the stunned Demon King.",
-      "I swing my humble wooden healer's staff—and draw a single drop of golden demon blood across Vaelor's cheek.",
+      "I swing my humble wooden healer's staff\u2014and draw a single drop of golden demon blood across Vaelor's cheek.",
       "The stadium survivors below stare in disbelief as Vaelor freezes.",
-      "Slowly, Vaelor wipes his cheek, smiles coldly—and six obsidian wings rip out of his back."
+      "Slowly, Vaelor wipes his cheek, smiles coldly\u2014and six obsidian wings rip out of his back."
     ],
-    "visual_elements": ["capital_bg", "demon_king", "wyvern", "crown", "levelup_pill_Lv86", "hit_sfx", "roar_sfx"],
+    "visual_elements": [
+      "capital_bg",
+      "demon_king",
+      "wyvern",
+      "crown",
+      "levelup_pill_Lv86",
+      "hit_sfx",
+      "roar_sfx"
+    ],
     "cliffhanger": "Vaelor's boss bar glitches past 100% into '???' as Phase Two begins. Subscribe.",
-    "stats_start": {"level": 83, "cp": 440000, "kills": 1400, "undead_army": 2400, "skill": "[Undead Sovereign] + [Abyssal Gate]"},
-    "stats_end": {"level": 86, "cp": 530000, "kills": 1850, "undead_army": 2750, "skill": "[Undead Sovereign] + [Abyssal Gate]"},
+    "stats_start": {
+      "level": 83,
+      "cp": 440000,
+      "kills": 1400,
+      "undead_army": 2400,
+      "skill": "[Undead Sovereign] + [Abyssal Gate]"
+    },
+    "stats_end": {
+      "level": 86,
+      "cp": 530000,
+      "kills": 1850,
+      "undead_army": 2750,
+      "skill": "[Undead Sovereign] + [Abyssal Gate]"
+    },
     "status": "pending"
   },
   {
     "episode": 21,
     "title": "Phase Two: 1 HP",
-    "target_duration_sec": 230,
+    "target_duration_sec": 162,
     "hook": "Six obsidian wings blot out the sky as Vaelor blitzes past my vanguard and knocks my Frost Wyvern across three rooftops.",
     "plot_beats": [
       "An abyssal lance pins me straight through the shoulder to the palace spire, dropping my HP to a razor-thin 1.",
@@ -371,16 +759,35 @@
       "A hidden resonance activates: [Sovereign Oath] links my healing aura to every living defender in the city.",
       "My chipped healer badge cracks on my chest and fuses with Vaelor's blood into a glowing gold-violet sigil."
     ],
-    "visual_elements": ["capital_bg", "demon_king", "pose_scared", "callout_HP_1", "levelup_pill_Lv89", "ding_sfx"],
-    "cliffhanger": "Gold-violet shockwaves burst from my chest—and every knocked-out S-rank hero stands back up at full health. Subscribe.",
-    "stats_start": {"level": 86, "cp": 530000, "kills": 1850, "undead_army": 2750, "skill": "[Undead Sovereign] + [Abyssal Gate]"},
-    "stats_end": {"level": 89, "cp": 640000, "kills": 2100, "undead_army": 2750, "skill": "[Undead Sovereign] + [Sovereign Oath]"},
+    "visual_elements": [
+      "capital_bg",
+      "demon_king",
+      "pose_scared",
+      "callout_HP_1",
+      "levelup_pill_Lv89",
+      "ding_sfx"
+    ],
+    "cliffhanger": "Gold-violet shockwaves burst from my chest\u2014and every knocked-out S-rank hero stands back up at full health. Subscribe.",
+    "stats_start": {
+      "level": 86,
+      "cp": 530000,
+      "kills": 1850,
+      "undead_army": 2750,
+      "skill": "[Undead Sovereign] + [Abyssal Gate]"
+    },
+    "stats_end": {
+      "level": 89,
+      "cp": 640000,
+      "kills": 2100,
+      "undead_army": 2750,
+      "skill": "[Undead Sovereign] + [Sovereign Oath]"
+    },
     "status": "pending"
   },
   {
     "episode": 22,
     "title": "The Living and the Dead",
-    "target_duration_sec": 230,
+    "target_duration_sec": 162,
     "hook": "Every living hero in the capital rises at full HP while all 2,750 of my undead surge back into tight formation.",
     "plot_beats": [
       "My Frost Wyvern and Undead Malgar lock Vaelor's six wings while the rallied knights shatter his lower armor.",
@@ -389,16 +796,35 @@
       "My staff transforms into a blazing scythe of [Pale Starlight].",
       "Enraged, Vaelor compresses his entire demonic mana pool into one sky-splitting crimson beam."
     ],
-    "visual_elements": ["capital_bg", "demon_king", "wyvern", "skeleton", "party_crowd_5", "levelup_pill_Lv93"],
-    "cliffhanger": "Vaelor's crimson beam swallows the skyline—and I walk straight into it with my scythe raised. Subscribe.",
-    "stats_start": {"level": 89, "cp": 640000, "kills": 2100, "undead_army": 2750, "skill": "[Undead Sovereign] + [Sovereign Oath]"},
-    "stats_end": {"level": 93, "cp": 820000, "kills": 2450, "undead_army": 3000, "skill": "[Undead Sovereign] + [Pale Starlight]"},
+    "visual_elements": [
+      "capital_bg",
+      "demon_king",
+      "wyvern",
+      "skeleton",
+      "party_crowd_5",
+      "levelup_pill_Lv93"
+    ],
+    "cliffhanger": "Vaelor's crimson beam swallows the skyline\u2014and I walk straight into it with my scythe raised. Subscribe.",
+    "stats_start": {
+      "level": 89,
+      "cp": 640000,
+      "kills": 2100,
+      "undead_army": 2750,
+      "skill": "[Undead Sovereign] + [Sovereign Oath]"
+    },
+    "stats_end": {
+      "level": 93,
+      "cp": 820000,
+      "kills": 2450,
+      "undead_army": 3000,
+      "skill": "[Undead Sovereign] + [Pale Starlight]"
+    },
     "status": "pending"
   },
   {
     "episode": 23,
     "title": "Walk Through Fire",
-    "target_duration_sec": 225,
+    "target_duration_sec": 157,
     "hook": "Vaelor's crimson beam splits down the middle around my [Pale Starlight] blade while I keep walking forward at a calm stroll.",
     "plot_beats": [
       "The Demon King steps back in disbelief as every step closes the gap between us.",
@@ -407,35 +833,73 @@
       "I whisper deadpan: 'Time for your checkup.'",
       "Maximum-rank [Soul Reversal] detonates inside his divine core."
     ],
-    "visual_elements": ["capital_bg", "demon_king", "glowing_purple_eye", "callout_SOUL_REVERSAL", "levelup_pill_Lv96", "hit_sfx"],
+    "visual_elements": [
+      "capital_bg",
+      "demon_king",
+      "glowing_purple_eye",
+      "callout_SOUL_REVERSAL",
+      "levelup_pill_Lv96",
+      "hit_sfx"
+    ],
     "cliffhanger": "Vaelor's immortal core flips inside out, exploding into blinding purple starlight across the sky. Subscribe.",
-    "stats_start": {"level": 93, "cp": 820000, "kills": 2450, "undead_army": 3000, "skill": "[Undead Sovereign] + [Pale Starlight]"},
-    "stats_end": {"level": 96, "cp": 1050000, "kills": 2650, "undead_army": 3150, "skill": "[Undead Sovereign] + [Pale Starlight]"},
+    "stats_start": {
+      "level": 93,
+      "cp": 820000,
+      "kills": 2450,
+      "undead_army": 3000,
+      "skill": "[Undead Sovereign] + [Pale Starlight]"
+    },
+    "stats_end": {
+      "level": 96,
+      "cp": 1050000,
+      "kills": 2650,
+      "undead_army": 3150,
+      "skill": "[Undead Sovereign] + [Pale Starlight]"
+    },
     "status": "pending"
   },
   {
     "episode": 24,
     "title": "Level 100",
-    "target_duration_sec": 230,
+    "target_duration_sec": 162,
     "hook": "DING! Cosmic purple XP floods the sky as the Demon King crumbles to ash and the crimson rift snaps shut.",
     "plot_beats": [
-      "My level indicator spins past 97, 98, 99—and locks onto Level 100 with 1.5 million Combat Power.",
+      "My level indicator spins past 97, 98, 99\u2014and locks onto Level 100 with 1.5 million Combat Power.",
       "The capital erupts in cheers as survivors hug in the streets.",
       "I tap the Demon King's ash pile and quietly raise Vaelor's shadow as my 3,151st soldier.",
       "Before anyone can celebrate, every glowing status window in the world freezes pure white.",
       "A piercing system chime overrides the sky: [ILLEGAL EX-RANK ANOMALY DETECTED.]"
     ],
-    "visual_elements": ["capital_bg", "loot_beam_crown", "levelup_pill_Lv100", "blackout_gold_eyes", "ding_sfx", "bell_sfx"],
+    "visual_elements": [
+      "capital_bg",
+      "loot_beam_crown",
+      "levelup_pill_Lv100",
+      "blackout_gold_eyes",
+      "ding_sfx",
+      "bell_sfx"
+    ],
     "cliffhanger": "High above the clouds, seven golden halos split open as Celestial Archons descend for a world reset. Subscribe.",
-    "stats_start": {"level": 96, "cp": 1050000, "kills": 2650, "undead_army": 3150, "skill": "[Undead Sovereign] + [Pale Starlight]"},
-    "stats_end": {"level": 100, "cp": 1500000, "kills": 2651, "undead_army": 3151, "skill": "[God-Slayer Necromancer]"},
+    "stats_start": {
+      "level": 96,
+      "cp": 1050000,
+      "kills": 2650,
+      "undead_army": 3150,
+      "skill": "[Undead Sovereign] + [Pale Starlight]"
+    },
+    "stats_end": {
+      "level": 100,
+      "cp": 1500000,
+      "kills": 2651,
+      "undead_army": 3151,
+      "skill": "[God-Slayer Necromancer]"
+    },
     "status": "pending"
   },
   {
     "episode": 25,
     "title": "The First Archon",
-    "target_duration_sec": 230,
-    "hook": "The lead Celestial Archon aims a sun-spear at the capital—and my newly raised Demon King catches it one-handed.",
+    "target_duration_sec": 162,
+    "hook": "The lead Celestial Archon aims a sun-spear at the capital\u2014and my newly raised Demon King catches it one-handed.",
     "plot_beats": [
       "The Archons pause in shock, scanning an impossible undead Demon King standing beside a Level 100 human.",
       "The Archon Commander declares my [Soul Reversal] skill a bug that must be purged with the entire city.",
@@ -443,70 +907,146 @@
       "My wyvern and Shadow Vaelor intercept two outer Archons, knocking one out of the golden ring.",
       "I absorb a shattered halo shard DING! and unlock [Celestial Inversion]."
     ],
-    "visual_elements": ["capital_bg", "archon", "demon_king", "wyvern", "loot_beam_ring", "hit_sfx"],
+    "visual_elements": [
+      "capital_bg",
+      "archon",
+      "demon_king",
+      "wyvern",
+      "loot_beam_ring",
+      "hit_sfx"
+    ],
     "cliffhanger": "The Archon Commander draws a golden Execution Blade that erases mana bars on sight. Subscribe.",
-    "stats_start": {"level": 100, "cp": 1500000, "kills": 2651, "undead_army": 3151, "skill": "[God-Slayer Necromancer]"},
-    "stats_end": {"level": 100, "cp": 1650000, "kills": 2652, "undead_army": 3152, "skill": "[God-Slayer Necromancer] + [Celestial Inversion]"},
+    "stats_start": {
+      "level": 100,
+      "cp": 1500000,
+      "kills": 2651,
+      "undead_army": 3151,
+      "skill": "[God-Slayer Necromancer]"
+    },
+    "stats_end": {
+      "level": 100,
+      "cp": 1650000,
+      "kills": 2652,
+      "undead_army": 3152,
+      "skill": "[God-Slayer Necromancer] + [Celestial Inversion]"
+    },
     "status": "pending"
   },
   {
     "episode": 26,
     "title": "Broken Halos",
-    "target_duration_sec": 230,
+    "target_duration_sec": 162,
     "hook": "The Archon Commander's golden blade erases the mana of every knight within a hundred yards.",
     "plot_beats": [
-      "Everyone drops to their knees—except my undead, whose mana comes from death instead of heaven.",
+      "Everyone drops to their knees\u2014except my undead, whose mana comes from death instead of heaven.",
       "I send 1,000 shadow-knights up a bone bridge straight into the golden sky gate.",
       "While the Archons focus on my vanguard, I slip behind the Commander with [Shadow Vault].",
       "Using [Celestial Inversion], I turn his golden healing halo dark violet.",
-      "His Execution Blade cracks down the middle—SHIELD: CRACKED!"
+      "His Execution Blade cracks down the middle\u2014SHIELD: CRACKED!"
     ],
-    "visual_elements": ["capital_bg", "archon", "skeleton", "callout_HALO_CRACKED", "sword", "hit_sfx"],
+    "visual_elements": [
+      "capital_bg",
+      "archon",
+      "skeleton",
+      "callout_HALO_CRACKED",
+      "sword",
+      "hit_sfx"
+    ],
     "cliffhanger": "The remaining five Archons merge their halos into a single radiant World Judge. Subscribe.",
-    "stats_start": {"level": 100, "cp": 1650000, "kills": 2652, "undead_army": 3152, "skill": "[God-Slayer Necromancer] + [Celestial Inversion]"},
-    "stats_end": {"level": 100, "cp": 1820000, "kills": 2654, "undead_army": 3154, "skill": "[God-Slayer Necromancer] + [Celestial Inversion]"},
+    "stats_start": {
+      "level": 100,
+      "cp": 1650000,
+      "kills": 2652,
+      "undead_army": 3152,
+      "skill": "[God-Slayer Necromancer] + [Celestial Inversion]"
+    },
+    "stats_end": {
+      "level": 100,
+      "cp": 1820000,
+      "kills": 2654,
+      "undead_army": 3154,
+      "skill": "[God-Slayer Necromancer] + [Celestial Inversion]"
+    },
     "status": "pending"
   },
   {
     "episode": 27,
     "title": "The World Judge",
-    "target_duration_sec": 235,
+    "target_duration_sec": 167,
     "hook": "Five golden halos fuse into a towering World Judge whose boss bar stretches across the entire screen.",
     "plot_beats": [
       "The Judge speaks in a booming chorus, threatening to roll back the planet's save file to zero.",
       "Vance and Lyra watch in chains from the dungeon prison window, realizing the 'bag-carrier' is the only thing between them and erasure.",
-      "I whistle calmly, call every single one of my 3,154 undead—wyvern, wolves, knights, Demon King, and fallen Archons—into one circle.",
+      "I whistle calmly, call every single one of my 3,154 undead\u2014wyvern, wolves, knights, Demon King, and fallen Archons\u2014into one circle.",
       "I plant my healer's staff in the middle and fuse my legion into [Sovereign Eclipse].",
       "A colossal purple shadow dragon avatar rises behind me, dwarfing even the World Judge."
     ],
-    "visual_elements": ["capital_bg", "archon", "wyvern", "boss_hp_bar", "sidenote_whistles", "roar_sfx"],
+    "visual_elements": [
+      "capital_bg",
+      "archon",
+      "wyvern",
+      "boss_hp_bar",
+      "sidenote_whistles",
+      "roar_sfx"
+    ],
     "cliffhanger": "The World Judge drops a continental Judgment Pillar straight onto my eclipse dome. Subscribe.",
-    "stats_start": {"level": 100, "cp": 1820000, "kills": 2654, "undead_army": 3154, "skill": "[God-Slayer Necromancer] + [Celestial Inversion]"},
-    "stats_end": {"level": 100, "cp": 2100000, "kills": 2654, "undead_army": 3154, "skill": "[Sovereign Eclipse]"},
+    "stats_start": {
+      "level": 100,
+      "cp": 1820000,
+      "kills": 2654,
+      "undead_army": 3154,
+      "skill": "[God-Slayer Necromancer] + [Celestial Inversion]"
+    },
+    "stats_end": {
+      "level": 100,
+      "cp": 2100000,
+      "kills": 2654,
+      "undead_army": 3154,
+      "skill": "[Sovereign Eclipse]"
+    },
     "status": "pending"
   },
   {
     "episode": 28,
     "title": "System Override",
-    "target_duration_sec": 230,
+    "target_duration_sec": 162,
     "hook": "Light and shadow collide above the capital, shaking every mountain from Bone Canyon to the sea.",
     "plot_beats": [
       "My eclipse dragon catches the Judgment Pillar and crushes it into golden dust.",
       "I ride straight up the crumbling beam and tap the World Judge's forehead with [Soul Reversal].",
-      "For the first time in history, a Celestial system administrator gets hit with a status debuff—sickly green nausea.",
+      "For the first time in history, a Celestial system administrator gets hit with a status debuff\u2014sickly green nausea.",
       "The Judge's HP drops rapidly from 100% to 10% as the heavenly sky gate starts glitching.",
-      "A secret prompt flashes in red: [Admin Core Exposed — Harvest or Delete?]"
+      "A secret prompt flashes in red: [Admin Core Exposed \u2014 Harvest or Delete?]"
     ],
-    "visual_elements": ["capital_bg", "archon", "pose_sick", "boss_hp_bar", "callout_SYSTEM_GLITCH", "ding_sfx"],
-    "cliffhanger": "I reach my hand into the World Judge's glowing Admin Core—and choose neither option. Subscribe.",
-    "stats_start": {"level": 100, "cp": 2100000, "kills": 2654, "undead_army": 3154, "skill": "[Sovereign Eclipse]"},
-    "stats_end": {"level": 100, "cp": 2500000, "kills": 2654, "undead_army": 3154, "skill": "[Sovereign Eclipse]"},
+    "visual_elements": [
+      "capital_bg",
+      "archon",
+      "pose_sick",
+      "boss_hp_bar",
+      "callout_SYSTEM_GLITCH",
+      "ding_sfx"
+    ],
+    "cliffhanger": "I reach my hand into the World Judge's glowing Admin Core\u2014and choose neither option. Subscribe.",
+    "stats_start": {
+      "level": 100,
+      "cp": 2100000,
+      "kills": 2654,
+      "undead_army": 3154,
+      "skill": "[Sovereign Eclipse]"
+    },
+    "stats_end": {
+      "level": 100,
+      "cp": 2500000,
+      "kills": 2654,
+      "undead_army": 3154,
+      "skill": "[Sovereign Eclipse]"
+    },
     "status": "pending"
   },
   {
     "episode": 29,
     "title": "The Architect's Key",
-    "target_duration_sec": 230,
+    "target_duration_sec": 162,
     "hook": "Instead of deleting the Admin Core, I cast [Minor Heal] on the broken world system itself.",
     "plot_beats": [
       "The World Judge shatters into peaceful golden rain as my original F-rank healing spell repairs the sky rift.",
@@ -515,28 +1055,66 @@
       "The King kneels alongside Director Thorne, asking what I intend to do with god-level authority.",
       "I put my white healer's tunic back on over my armor and pick up my old wooden staff."
     ],
-    "visual_elements": ["capital_bg", "loot_beam_core", "party_crowd_5", "healer_staff", "ding_sfx", "levelup_sfx"],
-    "cliffhanger": "Turning the Architect's Key in my pocket, a hidden map unlocks—showing nine higher worlds waiting above ours. Subscribe.",
-    "stats_start": {"level": 100, "cp": 2500000, "kills": 2654, "undead_army": 3154, "skill": "[Sovereign Eclipse]"},
-    "stats_end": {"level": 100, "cp": 3000000, "kills": 2655, "undead_army": 3155, "skill": "[System Healer] (EX-Rank)"},
+    "visual_elements": [
+      "capital_bg",
+      "loot_beam_core",
+      "party_crowd_5",
+      "healer_staff",
+      "ding_sfx",
+      "levelup_sfx"
+    ],
+    "cliffhanger": "Turning the Architect's Key in my pocket, a hidden map unlocks\u2014showing nine higher worlds waiting above ours. Subscribe.",
+    "stats_start": {
+      "level": 100,
+      "cp": 2500000,
+      "kills": 2654,
+      "undead_army": 3154,
+      "skill": "[Sovereign Eclipse]"
+    },
+    "stats_end": {
+      "level": 100,
+      "cp": 3000000,
+      "kills": 2655,
+      "undead_army": 3155,
+      "skill": "[System Healer] (EX-Rank)"
+    },
     "status": "pending"
   },
   {
     "episode": 30,
     "title": "Season 2: Even Gods Bleed",
-    "target_duration_sec": 235,
-    "hook": "Two months later, I'm back in Bone Canyon carrying a single small crate—while an S-rank Frost Wyvern trots quietly beside me like a dog.",
+    "target_duration_sec": 167,
+    "hook": "Two months later, I'm back in Bone Canyon carrying a single small crate\u2014while an S-rank Frost Wyvern trots quietly beside me like a dog.",
     "plot_beats": [
       "A cocky new rookie party passes by, mocking my 'Level 1' disguise and tossing me a copper coin to carry their gear.",
       "I smile deadpan, whistle softly, and keep walking toward the newly opened Celestial Gate at the end of the canyon.",
-      "Behind the mist, 3,155 pairs of violet eyes ignite in silence—skeleton knights, Shadow Malgar, Demon King Vaelor, and the Fallen Archon.",
+      "Behind the mist, 3,155 pairs of violet eyes ignite in silence\u2014skeleton knights, Shadow Malgar, Demon King Vaelor, and the Fallen Archon.",
       "The Architect's Key hums inside my pocket as a massive new world boss bar fades in above the clouds.",
-      "I adjust my white tunic, raise my wooden staff toward the upper realms, and whisper: 'Even gods bleed—and anything that bleeds can be healed.'"
+      "I adjust my white tunic, raise my wooden staff toward the upper realms, and whisper: 'Even gods bleed\u2014and anything that bleeds can be healed.'"
     ],
-    "visual_elements": ["canyon_bg", "head_crates_1", "wyvern", "blackout_purple_eyes", "sidenote_whistles", "bell_sfx"],
+    "visual_elements": [
+      "canyon_bg",
+      "head_crates_1",
+      "wyvern",
+      "blackout_purple_eyes",
+      "sidenote_whistles",
+      "bell_sfx"
+    ],
     "cliffhanger": "My eyes flash violet in the dark as Season 2 begins. Subscribe.",
-    "stats_start": {"level": 100, "cp": 3000000, "kills": 2655, "undead_army": 3155, "skill": "[System Healer] (EX-Rank)"},
-    "stats_end": {"level": 100, "cp": 3000000, "kills": 2655, "undead_army": 3155, "skill": "[System Healer] (EX-Rank)"},
+    "stats_start": {
+      "level": 100,
+      "cp": 3000000,
+      "kills": 2655,
+      "undead_army": 3155,
+      "skill": "[System Healer] (EX-Rank)"
+    },
+    "stats_end": {
+      "level": 100,
+      "cp": 3000000,
+      "kills": 2655,
+      "undead_army": 3155,
+      "skill": "[System Healer] (EX-Rank)"
+    },
     "status": "pending"
   }
 ]

@@ -111,12 +111,21 @@ def upload_to_youtube(
     publish_at: str | None = None,
 ) -> str | None:
     yt_meta = story.get("youtube", {})
-    is_vertical = int(story.get("height", 720)) > int(story.get("width", 1280))
-    title = yt_meta.get("title") or story.get("title", "RPG Episode")
+    is_vertical = int(story.get("height", 1920)) >= int(story.get("width", 1080))
+    fps = max(1, int(story.get("fps", 30)))
+    total_sec = sum(int(s.get("durationInFrames", 0)) for s in story.get("scenes", [])) / fps
+    if total_sec > 180.0:
+        raise ValueError(
+            f"Video duration {total_sec:.1f}s exceeds the 180s (3 minute) YouTube Shorts maximum."
+        )
+
+    title = yt_meta.get("title") or story.get("title", "RPG Short")
     description = yt_meta.get("description") or "Generated with rpg-shorts-factory"
     if is_vertical and "#Shorts" not in title and "#Shorts" not in description:
         description = f"{description}\n\n#Shorts"
-    tags = yt_meta.get("tags", ["litrpg", "rpg", "animation"])
+    tags = list(yt_meta.get("tags", ["litrpg", "rpg", "animation"]))
+    if is_vertical and "shorts" not in [t.lower() for t in tags]:
+        tags.append("shorts")
 
     effective_privacy = "private" if publish_at else privacy_status
 
