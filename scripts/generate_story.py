@@ -72,26 +72,26 @@ class CrowdMemberSchema(BaseModel):
 
 class BossHudSchema(BaseModel):
     name: str
-    hpPercent: int = Field(default=100, ge=0, le=100)
+    hpPercent: int = 100
 
 
 class VisualBeatSchema(BaseModel):
     action: BeatAction = "idle_bob"
     sfx: BeatSfx | None = None
-    callout: str | None = Field(default=None, max_length=36)
+    callout: str | None = None
     calloutTone: BadgeTone = "gold"
     calloutStyle: Literal["impact", "pill"] = "impact"
-    topLeftTag: str | None = Field(default=None, max_length=16)
-    levelTag: str | None = Field(default=None, max_length=16)
-    sideNote: str | None = Field(default=None, max_length=24)
+    topLeftTag: str | None = None
+    levelTag: str | None = None
+    sideNote: str | None = None
     heroPose: ExpressionPose = "neutral"
     heroProps: list[StickProp] = Field(default_factory=list)
-    backpackCount: int = Field(default=0, ge=0, le=6)
+    backpackCount: int = 0
     lootBeam: bool = False
     lootItem: LootItemKind = "ring"
     enemyKind: MonsterKind | None = None
     enemyPose: ExpressionPose = "angry"
-    crowd: list[CrowdMemberSchema] = Field(default_factory=list, max_length=5)
+    crowd: list[CrowdMemberSchema] = Field(default_factory=list)
     bossHud: BossHudSchema | None = None
     blackoutEyesColor: Literal["gold", "purple"] = "purple"
 
@@ -104,7 +104,7 @@ class ScenePlanSchema(BaseModel):
         ...,
         description="Calm, deadpan first-person narration sentence (8-22 words).",
     )
-    beats: list[VisualBeatSchema] = Field(..., min_length=1, max_length=3)
+    beats: list[VisualBeatSchema] = Field(default_factory=list)
 
 
 class YouTubeMetaSchema(BaseModel):
@@ -118,10 +118,10 @@ class InstagramMetaSchema(BaseModel):
 
 
 class StoryPlanSchema(BaseModel):
-    title: str = Field(..., max_length=56)
+    title: str
     youtube: YouTubeMetaSchema
     instagram: InstagramMetaSchema
-    scenes: list[ScenePlanSchema] = Field(..., min_length=4, max_length=48)
+    scenes: list[ScenePlanSchema]
 
 
 def _write_wav(path: Path, samples: list[float], sample_rate: int = 44100) -> None:
