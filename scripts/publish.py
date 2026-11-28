@@ -35,8 +35,10 @@ def load_story() -> dict:
     return json.loads(STORY_PATH.read_text(encoding="utf-8"))
 
 
-def compute_next_6am_iso(tz_name: str = "Asia/Kolkata") -> str:
-    """Return ISO-8601 timestamp for the upcoming 06:00 AM in the target timezone."""
+def compute_next_6am_iso(
+    tz_name: str = "Asia/Kolkata", only_if_before_6am: bool = False
+) -> str | None:
+    """Return ISO-8601 timestamp for 06:00 AM in the target timezone."""
     try:
         tz = ZoneInfo(tz_name)
     except ZoneInfoNotFoundError:
@@ -44,6 +46,8 @@ def compute_next_6am_iso(tz_name: str = "Asia/Kolkata") -> str:
     now = datetime.now(tz)
     target = now.replace(hour=6, minute=0, second=0, microsecond=0)
     if target <= now + timedelta(minutes=2):
+        if only_if_before_6am:
+            return None
         target += timedelta(days=1)
     return target.isoformat()
 
@@ -303,6 +307,11 @@ def main() -> None:
         help="Schedule video via YouTube publishAt for next 06:00 AM (YOUTUBE_TIMEZONE)",
     )
     parser.add_argument(
+        "--schedule-today-6am",
+        action="store_true",
+        help="Schedule for today's 06:00 AM if before 05:58 AM, else publish immediately with --privacy",
+    )
+    parser.add_argument(
         "--publish-at",
         default=None,
         help="Explicit ISO-8601 publishAt timestamp (forces privacyStatus=private until publish)",
@@ -332,8 +341,11 @@ def main() -> None:
         )
 
     publish_at = args.publish_at
-    if not publish_at and args.schedule_6am:
-        publish_at = compute_next_6am_iso(os.getenv("YOUTUBE_TIMEZONE", "Asia/Kolkata"))
+    tz_name = os.getenv("YOUTUBE_TIMEZONE", "Asia/Kolkata")
+    if not publish_at and args.schedule_today_6am:
+        publish_at = compute_next_6am_iso(tz_name, only_if_before_6am=True)
+    elif not publish_at and args.schedule_6am:
+        publish_at = compute_next_6am_iso(tz_name)
 
     story = load_story()
 

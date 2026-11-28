@@ -723,9 +723,9 @@ def build_episode_fallback_plan(ep: dict) -> StoryPlanSchema:
     return StoryPlanSchema(
         title=title[:56],
         youtube=YouTubeMetaSchema(
-            title=f"{ep['title']} | The Graveyard Healer Ep {ep_num}",
-            description=f"The Graveyard Healer — Episode {ep_num}: {ep['title']}.\n\n{ep['hook']}\n\nSubscribe for the next episode!",
-            tags=["litrpg", "rpg", "animation", "necromancer", "stickfigure"],
+            title=f"{ep['title']} | The Graveyard Healer Ep {ep_num} #Shorts",
+            description=f"The Graveyard Healer — Episode {ep_num}: {ep['title']}.\n\n{ep['hook']}\n\nSubscribe for the next episode! #Shorts",
+            tags=["litrpg", "rpg", "animation", "necromancer", "stickfigure", "shorts"],
         ),
         instagram=InstagramMetaSchema(
             caption=f"The Graveyard Healer Ep {ep_num}: {ep['title']} #litrpg #rpg #animation"

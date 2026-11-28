@@ -1,1781 +1,1263 @@
 {
-  "title": "The Bag-Carrier's Secret - Episode 1",
+  "title": "The Graveyard Healer - Ep 2",
   "fps": 30,
   "width": 1080,
   "height": 1920,
   "bgMusic": "audio/bg_synth.wav",
   "bgMusicVolume": 0.12,
   "youtube": {
-    "title": "When the Weakest Healer Accidentally Revives an S-Rank Dragon | Episode 1 #Shorts",
-    "description": "I was just the disposable pack mule for an S-rank party until they kicked me into a dragon's grave. That's when Minor Heal broke the system. Episode 1 of The Graveyard Healer. #Shorts #Anime #LitRPG #Manhwa",
+    "title": "I Tamed an Undead Dragon and Soloed a Level 25 Canyon Boss | Ep 2 #Shorts",
+    "description": "The Graveyard Healer \u2014 Episode 2: First Command.\n\nLevel 5 healer Kael tests his new S-rank Frost Wyvern against a wolf pack and a 20-foot Bone Colossus\u2014before Guild scouts break into the canyon.\n\nSubscribe for Episode 3! #Shorts",
     "tags": [
-      "Shorts",
       "litrpg",
-      "anime",
-      "manhwa",
-      "progression fantasy",
-      "healer",
+      "rpg",
+      "animation",
       "necromancer",
-      "webtoon"
+      "stickfigure",
+      "shorts"
     ]
   },
   "instagram": {
-    "caption": "They left their Level 1 healer to die in Bone Canyon. They didn't know what was sleeping beside him. Episode 1 of The Graveyard Healer. Follow for Episode 2! #litrpg #webtoon #anime"
+    "caption": "The Graveyard Healer (Ep 2): First Command. Subscribe for Part 3! #litrpg #rpg #animation"
   },
   "scenes": [
     {
       "id": "scene_1",
-      "durationInFrames": 165,
-      "theme": "capital",
-      "tunicColor": "white",
-      "narration": "I wiped out the Royal Guild's entire elite vanguard in roughly three seconds yesterday afternoon.",
-      "audio": "audio/scene_1.mp3",
+      "theme": "dungeon",
+      "tunicColor": "#4C1D95",
+      "narration": "The Frost Wyvern's frozen jaws snapped two inches from my nose\u2014then dropped flat in a bow.",
       "captions": [
         {
-          "text": "I WIPED OUT THE",
+          "text": "THE FROST WYVERN'S FROZEN",
+          "startFrame": 0,
+          "endFrame": 45
+        },
+        {
+          "text": "JAWS SNAPPED TWO INCHES",
+          "startFrame": 45,
+          "endFrame": 86
+        },
+        {
+          "text": "FROM MY NOSE\u2014THEN DROPPED",
+          "startFrame": 86,
+          "endFrame": 131
+        },
+        {
+          "text": "FLAT IN A BOW.",
+          "startFrame": 131,
+          "endFrame": 155
+        }
+      ],
+      "beats": [
+        {
+          "action": "knockback",
+          "sfx": "hit",
+          "callout": "FIRST COMMAND",
+          "calloutTone": "mana",
+          "heroPose": "scared",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye"
+          ],
+          "enemyKind": "wyvern",
+          "enemyPose": "smug",
+          "startFrame": 0,
+          "endFrame": 77
+        },
+        {
+          "action": "camera_zoom",
+          "sfx": null,
+          "callout": "FIRST COMMAND",
+          "calloutTone": "mana",
+          "heroPose": "scared",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye"
+          ],
+          "enemyKind": "wyvern",
+          "enemyPose": "smug",
+          "startFrame": 77,
+          "endFrame": 155
+        }
+      ],
+      "audio": "audio/scene_1.mp3",
+      "durationInFrames": 155
+    },
+    {
+      "id": "scene_2",
+      "durationInFrames": 133,
+      "theme": "dungeon",
+      "tunicColor": "#4C1D95",
+      "narration": "I stared at the fifty-foot undead dragon waiting at my boots like a loyal hound.",
+      "captions": [
+        {
+          "text": "I STARED AT THE",
           "startFrame": 0,
           "endFrame": 26
         },
         {
-          "text": "ROYAL GUILD'S ENTIRE ELITE",
+          "text": "FIFTY-FOOT UNDEAD DRAGON WAITING",
           "startFrame": 26,
-          "endFrame": 72
+          "endFrame": 81
         },
         {
-          "text": "VANGUARD IN ROUGHLY THREE",
-          "startFrame": 72,
-          "endFrame": 116
+          "text": "AT MY BOOTS LIKE",
+          "startFrame": 81,
+          "endFrame": 109
         },
         {
-          "text": "SECONDS YESTERDAY AFTERNOON.",
-          "startFrame": 116,
-          "endFrame": 165
+          "text": "A LOYAL HOUND.",
+          "startFrame": 109,
+          "endFrame": 133
         }
       ],
       "beats": [
-        {
-          "action": "stat_popup",
-          "sfx": "bell",
-          "callout": "VANGUARD WIPED",
-          "calloutTone": "danger",
-          "calloutStyle": "impact",
-          "topLeftTag": "PRESENT DAY",
-          "levelTag": "Lv.50",
-          "sideNote": "3 SECONDS",
-          "heroPose": "smug",
-          "heroProps": [
-            "healer_staff",
-            "glowing_aura"
-          ],
-          "backpackCount": 0,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 0,
-          "endFrame": 82
-        },
-        {
-          "action": "camera_zoom",
-          "sfx": null,
-          "callout": "VANGUARD WIPED",
-          "calloutTone": "danger",
-          "calloutStyle": "impact",
-          "topLeftTag": "PRESENT DAY",
-          "levelTag": "Lv.50",
-          "sideNote": "3 SECONDS",
-          "heroPose": "smug",
-          "heroProps": [
-            "healer_staff",
-            "glowing_aura"
-          ],
-          "backpackCount": 0,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 82,
-          "endFrame": 165
-        }
-      ]
-    },
-    {
-      "id": "scene_2",
-      "durationInFrames": 161,
-      "theme": "capital",
-      "tunicColor": "white",
-      "narration": "Everyone in the plaza only saw my cheap healer's staff, completely missing the shadow behind me.",
-      "audio": "audio/scene_2.mp3",
-      "captions": [
-        {
-          "text": "EVERYONE IN THE PLAZA",
-          "startFrame": 0,
-          "endFrame": 36
-        },
-        {
-          "text": "ONLY SAW MY CHEAP",
-          "startFrame": 36,
-          "endFrame": 65
-        },
-        {
-          "text": "HEALER'S STAFF, COMPLETELY MISSING",
-          "startFrame": 65,
-          "endFrame": 124
-        },
-        {
-          "text": "THE SHADOW BEHIND ME.",
-          "startFrame": 124,
-          "endFrame": 161
-        }
-      ],
-      "beats": [
-        {
-          "action": "camera_zoom",
-          "sfx": "whoosh",
-          "callout": "JUST A HEALER?",
-          "calloutTone": "neutral",
-          "calloutStyle": "pill",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": null,
-          "heroPose": "neutral",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 0,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 0,
-          "endFrame": 80
-        },
         {
           "action": "idle_bob",
-          "sfx": null,
-          "callout": "JUST A HEALER?",
-          "calloutTone": "neutral",
-          "calloutStyle": "pill",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": null,
-          "heroPose": "neutral",
+          "sfx": "whoosh",
+          "topLeftTag": "ARMY: 1",
+          "levelTag": "Lv5",
+          "heroPose": "smug",
           "heroProps": [
-            "healer_staff"
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye"
           ],
-          "backpackCount": 0,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 80,
-          "endFrame": 161
+          "enemyKind": "wyvern",
+          "enemyPose": "smug",
+          "startFrame": 0,
+          "endFrame": 66
+        },
+        {
+          "action": "camera_zoom",
+          "sfx": null,
+          "topLeftTag": "ARMY: 1",
+          "levelTag": "Lv5",
+          "heroPose": "smug",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye"
+          ],
+          "enemyKind": "wyvern",
+          "enemyPose": "smug",
+          "startFrame": 66,
+          "endFrame": 133
         }
-      ]
+      ],
+      "audio": "audio/scene_2.mp3"
     },
     {
       "id": "scene_3",
-      "durationInFrames": 136,
+      "durationInFrames": 149,
       "theme": "canyon",
-      "tunicColor": "white",
-      "narration": "Rewind two weeks, and I was just an unranked peasant with twelve combat power.",
-      "audio": "audio/scene_3.mp3",
+      "tunicColor": "#4C1D95",
+      "narration": "Above the pit rim, those three Iron Wolves were still pacing around my dropped crates.",
       "captions": [
         {
-          "text": "REWIND TWO WEEKS, AND",
+          "text": "ABOVE THE PIT RIM,",
           "startFrame": 0,
-          "endFrame": 38
+          "endFrame": 32
         },
         {
-          "text": "I WAS JUST AN",
-          "startFrame": 38,
-          "endFrame": 62
-        },
-        {
-          "text": "UNRANKED PEASANT WITH TWELVE",
-          "startFrame": 62,
-          "endFrame": 113
-        },
-        {
-          "text": "COMBAT POWER.",
-          "startFrame": 113,
-          "endFrame": 136
-        }
-      ],
-      "beats": [
-        {
-          "action": "stat_popup",
-          "sfx": "ding",
-          "callout": "CP: 12",
-          "calloutTone": "danger",
-          "calloutStyle": "pill",
-          "topLeftTag": "2 WEEKS AGO",
-          "levelTag": "Lv.1",
-          "sideNote": "UNRANKED",
-          "heroPose": "scared",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 4,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 0,
-          "endFrame": 68
-        },
-        {
-          "action": "camera_zoom",
-          "sfx": null,
-          "callout": "CP: 12",
-          "calloutTone": "danger",
-          "calloutStyle": "pill",
-          "topLeftTag": "2 WEEKS AGO",
-          "levelTag": "Lv.1",
-          "sideNote": "UNRANKED",
-          "heroPose": "scared",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 4,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 68,
-          "endFrame": 136
-        }
-      ]
-    },
-    {
-      "id": "scene_4",
-      "durationInFrames": 165,
-      "theme": "canyon",
-      "tunicColor": "white",
-      "narration": "I spent my afternoons hauling heavy iron supply crates behind Lord Vance's famous raid team.",
-      "audio": "audio/scene_4.mp3",
-      "captions": [
-        {
-          "text": "I SPENT MY AFTERNOONS",
-          "startFrame": 0,
-          "endFrame": 39
-        },
-        {
-          "text": "HAULING HEAVY IRON SUPPLY",
-          "startFrame": 39,
-          "endFrame": 85
-        },
-        {
-          "text": "CRATES BEHIND LORD VANCE'S",
-          "startFrame": 85,
-          "endFrame": 133
-        },
-        {
-          "text": "FAMOUS RAID TEAM.",
-          "startFrame": 133,
-          "endFrame": 165
-        }
-      ],
-      "beats": [
-        {
-          "action": "walk_waddle",
-          "sfx": null,
-          "callout": "60 KG LOAD",
-          "calloutTone": "neutral",
-          "calloutStyle": "pill",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": "BONE CANYON",
-          "heroPose": "sick",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 5,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 0,
-          "endFrame": 82
-        },
-        {
-          "action": "camera_zoom",
-          "sfx": null,
-          "callout": "60 KG LOAD",
-          "calloutTone": "neutral",
-          "calloutStyle": "pill",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": "BONE CANYON",
-          "heroPose": "sick",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 5,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 82,
-          "endFrame": 165
-        }
-      ]
-    },
-    {
-      "id": "scene_5",
-      "durationInFrames": 177,
-      "theme": "canyon",
-      "tunicColor": "white",
-      "narration": "Four gold-ranked elites strutted ahead, laughing loudly and bragging about their upcoming dungeon bonuses.",
-      "audio": "audio/scene_5.mp3",
-      "captions": [
-        {
-          "text": "FOUR GOLD-RANKED ELITES STRUTTED",
-          "startFrame": 0,
-          "endFrame": 55
-        },
-        {
-          "text": "AHEAD, LAUGHING LOUDLY AND",
-          "startFrame": 55,
-          "endFrame": 100
-        },
-        {
-          "text": "BRAGGING ABOUT THEIR UPCOMING",
-          "startFrame": 100,
-          "endFrame": 150
-        },
-        {
-          "text": "DUNGEON BONUSES.",
-          "startFrame": 150,
-          "endFrame": 177
-        }
-      ],
-      "beats": [
-        {
-          "action": "idle_bob",
-          "sfx": null,
-          "callout": "S-RANK VANGUARD",
-          "calloutTone": "gold",
-          "calloutStyle": "pill",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": null,
-          "heroPose": "neutral",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 5,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [
-            {
-              "tunicColor": "gold",
-              "pose": "smug",
-              "props": [
-                "sword"
-              ]
-            },
-            {
-              "tunicColor": "gold",
-              "pose": "smug",
-              "props": [
-                "headband"
-              ]
-            }
-          ],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 0,
-          "endFrame": 88
-        },
-        {
-          "action": "camera_zoom",
-          "sfx": null,
-          "callout": "S-RANK VANGUARD",
-          "calloutTone": "gold",
-          "calloutStyle": "pill",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": null,
-          "heroPose": "neutral",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 5,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [
-            {
-              "tunicColor": "gold",
-              "pose": "smug",
-              "props": [
-                "sword"
-              ]
-            },
-            {
-              "tunicColor": "gold",
-              "pose": "smug",
-              "props": [
-                "headband"
-              ]
-            }
-          ],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 88,
-          "endFrame": 177
-        }
-      ]
-    },
-    {
-      "id": "scene_6",
-      "durationInFrames": 150,
-      "theme": "canyon",
-      "tunicColor": "white",
-      "narration": "Vance stopped by the ridge, sneering at my frayed tunic before tossing another sack over.",
-      "audio": "audio/scene_6.mp3",
-      "captions": [
-        {
-          "text": "VANCE STOPPED BY THE",
-          "startFrame": 0,
-          "endFrame": 35
-        },
-        {
-          "text": "RIDGE, SNEERING AT MY",
-          "startFrame": 35,
-          "endFrame": 72
-        },
-        {
-          "text": "FRAYED TUNIC BEFORE TOSSING",
-          "startFrame": 72,
-          "endFrame": 119
-        },
-        {
-          "text": "ANOTHER SACK OVER.",
-          "startFrame": 119,
-          "endFrame": 150
-        }
-      ],
-      "beats": [
-        {
-          "action": "knockback",
-          "sfx": "hit",
-          "callout": "+20 KG",
-          "calloutTone": "danger",
-          "calloutStyle": "impact",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": "EXTRA PACK",
-          "heroPose": "sick",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 6,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [
-            {
-              "tunicColor": "gold",
-              "pose": "smug",
-              "props": [
-                "sword"
-              ]
-            }
-          ],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 0,
-          "endFrame": 75
-        },
-        {
-          "action": "camera_zoom",
-          "sfx": null,
-          "callout": "+20 KG",
-          "calloutTone": "danger",
-          "calloutStyle": "impact",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": "EXTRA PACK",
-          "heroPose": "sick",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 6,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [
-            {
-              "tunicColor": "gold",
-              "pose": "smug",
-              "props": [
-                "sword"
-              ]
-            }
-          ],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 75,
-          "endFrame": 150
-        }
-      ]
-    },
-    {
-      "id": "scene_7",
-      "durationInFrames": 126,
-      "theme": "canyon",
-      "tunicColor": "white",
-      "narration": "He told me useless pack mules shouldn't complain if they want scraps from the guild.",
-      "audio": "audio/scene_7.mp3",
-      "captions": [
-        {
-          "text": "HE TOLD ME USELESS",
-          "startFrame": 0,
-          "endFrame": 28
-        },
-        {
-          "text": "PACK MULES SHOULDN'T COMPLAIN",
-          "startFrame": 28,
+          "text": "THOSE THREE IRON WOLVES",
+          "startFrame": 32,
           "endFrame": 73
         },
         {
-          "text": "IF THEY WANT SCRAPS",
+          "text": "WERE STILL PACING AROUND",
           "startFrame": 73,
-          "endFrame": 103
+          "endFrame": 116
         },
         {
-          "text": "FROM THE GUILD.",
-          "startFrame": 103,
-          "endFrame": 126
-        }
-      ],
-      "beats": [
-        {
-          "action": "walk_waddle",
-          "sfx": null,
-          "callout": "OVERBURDENED",
-          "calloutTone": "danger",
-          "calloutStyle": "pill",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": null,
-          "heroPose": "angry",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 6,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 0,
-          "endFrame": 63
-        },
-        {
-          "action": "camera_zoom",
-          "sfx": null,
-          "callout": "OVERBURDENED",
-          "calloutTone": "danger",
-          "calloutStyle": "pill",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": null,
-          "heroPose": "angry",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 6,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 63,
-          "endFrame": 126
-        }
-      ]
-    },
-    {
-      "id": "scene_8",
-      "durationInFrames": 149,
-      "theme": "canyon",
-      "tunicColor": "white",
-      "narration": "We entered the narrow gorge when predatory red eyes flickered inside the rocky canyon mist.",
-      "audio": "audio/scene_8.mp3",
-      "captions": [
-        {
-          "text": "WE ENTERED THE NARROW",
-          "startFrame": 0,
-          "endFrame": 36
-        },
-        {
-          "text": "GORGE WHEN PREDATORY RED",
-          "startFrame": 36,
-          "endFrame": 77
-        },
-        {
-          "text": "EYES FLICKERED INSIDE THE",
-          "startFrame": 77,
-          "endFrame": 119
-        },
-        {
-          "text": "ROCKY CANYON MIST.",
-          "startFrame": 119,
+          "text": "MY DROPPED CRATES.",
+          "startFrame": 116,
           "endFrame": 149
         }
       ],
       "beats": [
         {
           "action": "camera_zoom",
-          "sfx": "whoosh",
-          "callout": "AMBUSH DETECTED",
-          "calloutTone": "danger",
-          "calloutStyle": "impact",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": "REAR GUARD",
-          "heroPose": "scared",
+          "sfx": "roar",
+          "bossHud": {
+            "name": "IRON WOLF PACK \u2022 Lv20",
+            "hpPercent": 100
+          },
+          "heroPose": "neutral",
           "heroProps": [
-            "healer_staff"
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye"
           ],
-          "backpackCount": 6,
-          "lootBeam": false,
-          "lootItem": "ring",
           "enemyKind": "wolf",
           "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
           "startFrame": 0,
           "endFrame": 74
         },
         {
           "action": "idle_bob",
           "sfx": null,
-          "callout": "AMBUSH DETECTED",
-          "calloutTone": "danger",
-          "calloutStyle": "impact",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": "REAR GUARD",
-          "heroPose": "scared",
+          "bossHud": {
+            "name": "IRON WOLF PACK \u2022 Lv20",
+            "hpPercent": 100
+          },
+          "heroPose": "neutral",
           "heroProps": [
-            "healer_staff"
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye"
           ],
-          "backpackCount": 6,
-          "lootBeam": false,
-          "lootItem": "ring",
           "enemyKind": "wolf",
           "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
           "startFrame": 74,
           "endFrame": 149
         }
-      ]
-    },
-    {
-      "id": "scene_9",
-      "durationInFrames": 144,
-      "theme": "canyon",
-      "tunicColor": "white",
-      "narration": "A dozen starved canyon dire wolves lunged from the shadows straight for the supply line.",
-      "audio": "audio/scene_9.mp3",
-      "captions": [
-        {
-          "text": "A DOZEN STARVED CANYON",
-          "startFrame": 0,
-          "endFrame": 37
-        },
-        {
-          "text": "DIRE WOLVES LUNGED FROM",
-          "startFrame": 37,
-          "endFrame": 76
-        },
-        {
-          "text": "THE SHADOWS STRAIGHT FOR",
-          "startFrame": 76,
-          "endFrame": 117
-        },
-        {
-          "text": "THE SUPPLY LINE.",
-          "startFrame": 117,
-          "endFrame": 144
-        }
       ],
-      "beats": [
-        {
-          "action": "lunge",
-          "sfx": "roar",
-          "callout": "DIRE WOLVES",
-          "calloutTone": "danger",
-          "calloutStyle": "impact",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": null,
-          "heroPose": "scared",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 6,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": "wolf",
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 0,
-          "endFrame": 72
-        },
-        {
-          "action": "camera_zoom",
-          "sfx": null,
-          "callout": "DIRE WOLVES",
-          "calloutTone": "danger",
-          "calloutStyle": "impact",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": null,
-          "heroPose": "scared",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 6,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": "wolf",
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 72,
-          "endFrame": 144
-        }
-      ]
+      "audio": "audio/scene_3.mp3"
     },
     {
-      "id": "scene_10",
-      "durationInFrames": 139,
+      "id": "scene_4",
+      "durationInFrames": 122,
       "theme": "canyon",
-      "tunicColor": "white",
-      "narration": "Instead of defending the flank, Vance grabbed my shoulder and shoved me off the ledge.",
-      "audio": "audio/scene_10.mp3",
+      "tunicColor": "#4C1D95",
+      "narration": "I pointed my chipped wooden staff upward and whispered: Clear the canyon.",
       "captions": [
         {
-          "text": "INSTEAD OF DEFENDING THE",
-          "startFrame": 0,
-          "endFrame": 40
-        },
-        {
-          "text": "FLANK, VANCE GRABBED MY",
-          "startFrame": 40,
-          "endFrame": 79
-        },
-        {
-          "text": "SHOULDER AND SHOVED ME",
-          "startFrame": 79,
-          "endFrame": 116
-        },
-        {
-          "text": "OFF THE LEDGE.",
-          "startFrame": 116,
-          "endFrame": 139
-        }
-      ],
-      "beats": [
-        {
-          "action": "knockback",
-          "sfx": "hit",
-          "callout": "BETRAYAL",
-          "calloutTone": "danger",
-          "calloutStyle": "impact",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": null,
-          "heroPose": "scared",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 6,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [
-            {
-              "tunicColor": "gold",
-              "pose": "smug",
-              "props": [
-                "sword"
-              ]
-            }
-          ],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 0,
-          "endFrame": 69
-        },
-        {
-          "action": "camera_zoom",
-          "sfx": null,
-          "callout": "BETRAYAL",
-          "calloutTone": "danger",
-          "calloutStyle": "impact",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": null,
-          "heroPose": "scared",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 6,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [
-            {
-              "tunicColor": "gold",
-              "pose": "smug",
-              "props": [
-                "sword"
-              ]
-            }
-          ],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 69,
-          "endFrame": 139
-        }
-      ]
-    },
-    {
-      "id": "scene_11",
-      "durationInFrames": 138,
-      "theme": "canyon",
-      "tunicColor": "white",
-      "narration": "He yelled that bait buys time, then slammed the gorge portcullis shut behind him.",
-      "audio": "audio/scene_11.mp3",
-      "captions": [
-        {
-          "text": "HE YELLED THAT BAIT",
+          "text": "I POINTED MY CHIPPED",
           "startFrame": 0,
           "endFrame": 34
         },
         {
-          "text": "BUYS TIME, THEN SLAMMED",
+          "text": "WOODEN STAFF UPWARD AND",
           "startFrame": 34,
-          "endFrame": 75
-        },
-        {
-          "text": "THE GORGE PORTCULLIS SHUT",
-          "startFrame": 75,
-          "endFrame": 119
-        },
-        {
-          "text": "BEHIND HIM.",
-          "startFrame": 119,
-          "endFrame": 138
-        }
-      ],
-      "beats": [
-        {
-          "action": "stat_popup",
-          "sfx": "bell",
-          "callout": "GATE SEALED",
-          "calloutTone": "danger",
-          "calloutStyle": "pill",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": "ABANDONED",
-          "heroPose": "angry",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 1,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 0,
-          "endFrame": 69
-        },
-        {
-          "action": "camera_zoom",
-          "sfx": null,
-          "callout": "GATE SEALED",
-          "calloutTone": "danger",
-          "calloutStyle": "pill",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": "ABANDONED",
-          "heroPose": "angry",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 1,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 69,
-          "endFrame": 138
-        }
-      ]
-    },
-    {
-      "id": "scene_12",
-      "durationInFrames": 149,
-      "theme": "canyon",
-      "tunicColor": "white",
-      "narration": "I tumbled down sixty feet of sharp scree, landing inside a frozen burial crater.",
-      "audio": "audio/scene_12.mp3",
-      "captions": [
-        {
-          "text": "I TUMBLED DOWN SIXTY",
-          "startFrame": 0,
-          "endFrame": 39
-        },
-        {
-          "text": "FEET OF SHARP SCREE,",
-          "startFrame": 39,
-          "endFrame": 78
-        },
-        {
-          "text": "LANDING INSIDE A FROZEN",
-          "startFrame": 78,
-          "endFrame": 123
-        },
-        {
-          "text": "BURIAL CRATER.",
-          "startFrame": 123,
-          "endFrame": 149
-        }
-      ],
-      "beats": [
-        {
-          "action": "knockback",
-          "sfx": "hit",
-          "callout": "HP: 4/35",
-          "calloutTone": "danger",
-          "calloutStyle": "impact",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": null,
-          "heroPose": "knocked_out",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 0,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 0,
           "endFrame": 74
         },
         {
-          "action": "camera_zoom",
-          "sfx": null,
-          "callout": "HP: 4/35",
-          "calloutTone": "danger",
-          "calloutStyle": "impact",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": null,
-          "heroPose": "knocked_out",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 0,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
+          "text": "WHISPERED: CLEAR THE CANYON.",
           "startFrame": 74,
-          "endFrame": 149
-        }
-      ]
-    },
-    {
-      "id": "scene_13",
-      "durationInFrames": 149,
-      "theme": "canyon",
-      "tunicColor": "white",
-      "narration": "Right beside my broken ribs rested the petrified skull of a legendary Frost Wyvern.",
-      "audio": "audio/scene_13.mp3",
-      "captions": [
-        {
-          "text": "RIGHT BESIDE MY BROKEN",
-          "startFrame": 0,
-          "endFrame": 41
-        },
-        {
-          "text": "RIBS RESTED THE PETRIFIED",
-          "startFrame": 41,
-          "endFrame": 88
-        },
-        {
-          "text": "SKULL OF A LEGENDARY",
-          "startFrame": 88,
-          "endFrame": 125
-        },
-        {
-          "text": "FROST WYVERN.",
-          "startFrame": 125,
-          "endFrame": 149
-        }
-      ],
-      "beats": [
-        {
-          "action": "camera_zoom",
-          "sfx": "whoosh",
-          "callout": "FROST WYVERN",
-          "calloutTone": "mana",
-          "calloutStyle": "pill",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": "DEAD 200 YRS",
-          "heroPose": "scared",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 0,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": "wyvern",
-          "enemyPose": "knocked_out",
-          "crowd": [],
-          "bossHud": {
-            "name": "Calamity Wyvern",
-            "hpPercent": 0
-          },
-          "blackoutEyesColor": "purple",
-          "startFrame": 0,
-          "endFrame": 74
-        },
-        {
-          "action": "idle_bob",
-          "sfx": null,
-          "callout": "FROST WYVERN",
-          "calloutTone": "mana",
-          "calloutStyle": "pill",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": "DEAD 200 YRS",
-          "heroPose": "scared",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 0,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": "wyvern",
-          "enemyPose": "knocked_out",
-          "crowd": [],
-          "bossHud": {
-            "name": "Calamity Wyvern",
-            "hpPercent": 0
-          },
-          "blackoutEyesColor": "purple",
-          "startFrame": 74,
-          "endFrame": 149
-        }
-      ]
-    },
-    {
-      "id": "scene_14",
-      "durationInFrames": 124,
-      "theme": "canyon",
-      "tunicColor": "white",
-      "narration": "Blood pooled under my chest while three wolves scrambled down the cliff toward me.",
-      "audio": "audio/scene_14.mp3",
-      "captions": [
-        {
-          "text": "BLOOD POOLED UNDER MY",
-          "startFrame": 0,
-          "endFrame": 33
-        },
-        {
-          "text": "CHEST WHILE THREE WOLVES",
-          "startFrame": 33,
-          "endFrame": 71
-        },
-        {
-          "text": "SCRAMBLED DOWN THE CLIFF",
-          "startFrame": 71,
-          "endFrame": 109
-        },
-        {
-          "text": "TOWARD ME.",
-          "startFrame": 109,
-          "endFrame": 124
-        }
-      ],
-      "beats": [
-        {
-          "action": "idle_bob",
-          "sfx": "roar",
-          "callout": "WOLVES CLOSING",
-          "calloutTone": "danger",
-          "calloutStyle": "pill",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": null,
-          "heroPose": "sick",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 0,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": "wolf",
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 0,
-          "endFrame": 62
-        },
-        {
-          "action": "camera_zoom",
-          "sfx": null,
-          "callout": "WOLVES CLOSING",
-          "calloutTone": "danger",
-          "calloutStyle": "pill",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": null,
-          "heroPose": "sick",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 0,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": "wolf",
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 62,
-          "endFrame": 124
-        }
-      ]
-    },
-    {
-      "id": "scene_15",
-      "durationInFrames": 156,
-      "theme": "canyon",
-      "tunicColor": "white",
-      "narration": "With my final ten mana points, I panicked and slapped my staff against cold dragon bone.",
-      "audio": "audio/scene_15.mp3",
-      "captions": [
-        {
-          "text": "WITH MY FINAL TEN",
-          "startFrame": 0,
-          "endFrame": 31
-        },
-        {
-          "text": "MANA POINTS, I PANICKED",
-          "startFrame": 31,
-          "endFrame": 73
-        },
-        {
-          "text": "AND SLAPPED MY STAFF",
-          "startFrame": 73,
-          "endFrame": 110
-        },
-        {
-          "text": "AGAINST COLD DRAGON BONE.",
-          "startFrame": 110,
-          "endFrame": 156
+          "endFrame": 122
         }
       ],
       "beats": [
         {
           "action": "lunge",
           "sfx": "whoosh",
-          "callout": "MINOR HEAL",
+          "callout": "CLEAR THE CANYON.",
           "calloutTone": "mana",
-          "calloutStyle": "pill",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": "MP: 0/10",
-          "heroPose": "scared",
+          "heroPose": "smug",
           "heroProps": [
-            "healer_staff"
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye",
+            "glowing_aura"
           ],
-          "backpackCount": 0,
-          "lootBeam": false,
-          "lootItem": "ring",
           "enemyKind": "wyvern",
-          "enemyPose": "knocked_out",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
+          "enemyPose": "angry",
           "startFrame": 0,
-          "endFrame": 78
+          "endFrame": 61
         },
         {
           "action": "camera_zoom",
           "sfx": null,
-          "callout": "MINOR HEAL",
+          "callout": "CLEAR THE CANYON.",
           "calloutTone": "mana",
-          "calloutStyle": "pill",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": "MP: 0/10",
-          "heroPose": "scared",
+          "heroPose": "smug",
           "heroProps": [
-            "healer_staff"
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye",
+            "glowing_aura"
           ],
-          "backpackCount": 0,
-          "lootBeam": false,
-          "lootItem": "ring",
           "enemyKind": "wyvern",
-          "enemyPose": "knocked_out",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 78,
-          "endFrame": 156
+          "enemyPose": "angry",
+          "startFrame": 61,
+          "endFrame": 122
         }
-      ]
+      ],
+      "audio": "audio/scene_4.mp3"
     },
     {
-      "id": "scene_16",
-      "durationInFrames": 175,
+      "id": "scene_5",
+      "durationInFrames": 153,
       "theme": "canyon",
-      "tunicColor": "white",
-      "narration": "A weak emerald spark sank into petrified scales, followed immediately by sharp crimson static.",
-      "audio": "audio/scene_16.mp3",
+      "tunicColor": "#4C1D95",
+      "narration": "My undead dragon whipped around and blasted all three wolves into solid ice statues.",
       "captions": [
         {
-          "text": "A WEAK EMERALD SPARK",
+          "text": "MY UNDEAD DRAGON WHIPPED",
+          "startFrame": 0,
+          "endFrame": 45
+        },
+        {
+          "text": "AROUND AND BLASTED ALL",
+          "startFrame": 45,
+          "endFrame": 87
+        },
+        {
+          "text": "THREE WOLVES INTO SOLID",
+          "startFrame": 87,
+          "endFrame": 130
+        },
+        {
+          "text": "ICE STATUES.",
+          "startFrame": 130,
+          "endFrame": 153
+        }
+      ],
+      "beats": [
+        {
+          "action": "knockback",
+          "sfx": "hit",
+          "bossHud": {
+            "name": "IRON WOLF PACK \u2022 Lv20",
+            "hpPercent": 0
+          },
+          "callout": "ONE SHOT.",
+          "calloutTone": "gold",
+          "heroPose": "smug",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye"
+          ],
+          "enemyKind": "wolf",
+          "enemyPose": "knocked_out",
+          "startFrame": 0,
+          "endFrame": 76
+        },
+        {
+          "action": "camera_zoom",
+          "sfx": null,
+          "bossHud": {
+            "name": "IRON WOLF PACK \u2022 Lv20",
+            "hpPercent": 0
+          },
+          "callout": "ONE SHOT.",
+          "calloutTone": "gold",
+          "heroPose": "smug",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye"
+          ],
+          "enemyKind": "wolf",
+          "enemyPose": "knocked_out",
+          "startFrame": 76,
+          "endFrame": 153
+        }
+      ],
+      "audio": "audio/scene_5.mp3"
+    },
+    {
+      "id": "scene_6",
+      "durationInFrames": 152,
+      "theme": "canyon",
+      "tunicColor": "#4C1D95",
+      "narration": "Curious how far Soul Reversal went, I tapped the frozen wolf corpses with my staff.",
+      "captions": [
+        {
+          "text": "CURIOUS HOW FAR SOUL",
           "startFrame": 0,
           "endFrame": 38
         },
         {
-          "text": "SANK INTO PETRIFIED SCALES,",
+          "text": "REVERSAL WENT, I TAPPED",
           "startFrame": 38,
-          "endFrame": 90
-        },
-        {
-          "text": "FOLLOWED IMMEDIATELY BY SHARP",
-          "startFrame": 90,
-          "endFrame": 146
-        },
-        {
-          "text": "CRIMSON STATIC.",
-          "startFrame": 146,
-          "endFrame": 175
-        }
-      ],
-      "beats": [
-        {
-          "action": "stat_popup",
-          "sfx": "bell",
-          "callout": "SYSTEM ERROR",
-          "calloutTone": "danger",
-          "calloutStyle": "impact",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": "TARGET INVALID",
-          "heroPose": "scared",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 0,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 0,
-          "endFrame": 87
-        },
-        {
-          "action": "camera_zoom",
-          "sfx": null,
-          "callout": "SYSTEM ERROR",
-          "calloutTone": "danger",
-          "calloutStyle": "impact",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": "TARGET INVALID",
-          "heroPose": "scared",
-          "heroProps": [
-            "healer_staff"
-          ],
-          "backpackCount": 0,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 87,
-          "endFrame": 175
-        }
-      ]
-    },
-    {
-      "id": "scene_17",
-      "durationInFrames": 178,
-      "theme": "canyon",
-      "tunicColor": "white",
-      "narration": "The divine system convulsed, flipping my healing frequency completely into forbidden soul reversal.",
-      "audio": "audio/scene_17.mp3",
-      "captions": [
-        {
-          "text": "THE DIVINE SYSTEM CONVULSED,",
-          "startFrame": 0,
-          "endFrame": 52
-        },
-        {
-          "text": "FLIPPING MY HEALING FREQUENCY",
-          "startFrame": 52,
-          "endFrame": 106
-        },
-        {
-          "text": "COMPLETELY INTO FORBIDDEN SOUL",
-          "startFrame": 106,
-          "endFrame": 162
-        },
-        {
-          "text": "REVERSAL.",
-          "startFrame": 162,
-          "endFrame": 178
-        }
-      ],
-      "beats": [
-        {
-          "action": "stat_popup",
-          "sfx": "ding",
-          "callout": "MUTATION: SOUL REVERSAL",
-          "calloutTone": "gold",
-          "calloutStyle": "impact",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": "RANK: SSS",
-          "heroPose": "neutral",
-          "heroProps": [
-            "healer_staff",
-            "glowing_aura"
-          ],
-          "backpackCount": 0,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 0,
-          "endFrame": 89
-        },
-        {
-          "action": "camera_zoom",
-          "sfx": null,
-          "callout": "MUTATION: SOUL REVERSAL",
-          "calloutTone": "gold",
-          "calloutStyle": "impact",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": "RANK: SSS",
-          "heroPose": "neutral",
-          "heroProps": [
-            "healer_staff",
-            "glowing_aura"
-          ],
-          "backpackCount": 0,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 89,
-          "endFrame": 178
-        }
-      ]
-    },
-    {
-      "id": "scene_18",
-      "durationInFrames": 141,
-      "theme": "canyon",
-      "tunicColor": "white",
-      "narration": "A pillar of shimmering violet light ripped through the canyon, dropping a crystal core.",
-      "audio": "audio/scene_18.mp3",
-      "captions": [
-        {
-          "text": "A PILLAR OF SHIMMERING",
-          "startFrame": 0,
-          "endFrame": 37
-        },
-        {
-          "text": "VIOLET LIGHT RIPPED THROUGH",
-          "startFrame": 37,
           "endFrame": 82
         },
         {
-          "text": "THE CANYON, DROPPING A",
+          "text": "THE FROZEN WOLF CORPSES",
           "startFrame": 82,
-          "endFrame": 119
+          "endFrame": 126
         },
         {
-          "text": "CRYSTAL CORE.",
-          "startFrame": 119,
-          "endFrame": 141
+          "text": "WITH MY STAFF.",
+          "startFrame": 126,
+          "endFrame": 152
         }
       ],
       "beats": [
         {
-          "action": "camera_zoom",
+          "action": "stat_popup",
           "sfx": "ding",
-          "callout": "WYVERN CORE",
-          "calloutTone": "gold",
-          "calloutStyle": "pill",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": null,
-          "heroPose": "smug",
+          "topLeftTag": "KILLS: 3",
+          "heroPose": "neutral",
           "heroProps": [
-            "healer_staff"
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye",
+            "glowing_aura"
           ],
-          "backpackCount": 0,
-          "lootBeam": true,
-          "lootItem": "core",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
+          "enemyKind": "wolf",
+          "enemyPose": "knocked_out",
           "startFrame": 0,
-          "endFrame": 70
+          "endFrame": 76
         },
         {
-          "action": "idle_bob",
+          "action": "camera_zoom",
           "sfx": null,
-          "callout": "WYVERN CORE",
-          "calloutTone": "gold",
-          "calloutStyle": "pill",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": null,
-          "heroPose": "smug",
+          "topLeftTag": "KILLS: 3",
+          "heroPose": "neutral",
           "heroProps": [
-            "healer_staff"
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye",
+            "glowing_aura"
           ],
-          "backpackCount": 0,
-          "lootBeam": true,
-          "lootItem": "core",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 70,
-          "endFrame": 141
+          "enemyKind": "wolf",
+          "enemyPose": "knocked_out",
+          "startFrame": 76,
+          "endFrame": 152
         }
-      ]
+      ],
+      "audio": "audio/scene_6.mp3"
     },
     {
-      "id": "scene_19",
-      "durationInFrames": 155,
+      "id": "scene_7",
+      "durationInFrames": 144,
       "theme": "canyon",
-      "tunicColor": "white",
-      "narration": "My status screen shattered and reloaded as my combat power multiplied forty times over.",
-      "audio": "audio/scene_19.mp3",
+      "tunicColor": "#4C1D95",
+      "narration": "Three glowing shadow-wolves climbed back up at my heels as DING! chimed overhead.",
       "captions": [
         {
-          "text": "MY STATUS SCREEN SHATTERED",
+          "text": "THREE GLOWING SHADOW-WOLVES CLIMBED",
           "startFrame": 0,
-          "endFrame": 48
+          "endFrame": 65
         },
         {
-          "text": "AND RELOADED AS MY",
-          "startFrame": 48,
-          "endFrame": 81
+          "text": "BACK UP AT MY",
+          "startFrame": 65,
+          "endFrame": 89
         },
         {
-          "text": "COMBAT POWER MULTIPLIED FORTY",
-          "startFrame": 81,
-          "endFrame": 135
+          "text": "HEELS AS DING! CHIMED",
+          "startFrame": 89,
+          "endFrame": 128
         },
         {
-          "text": "TIMES OVER.",
-          "startFrame": 135,
-          "endFrame": 155
+          "text": "OVERHEAD.",
+          "startFrame": 128,
+          "endFrame": 144
+        }
+      ],
+      "beats": [
+        {
+          "action": "stat_popup",
+          "sfx": "ding",
+          "topLeftTag": "ARMY: 4",
+          "heroPose": "smug",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye"
+          ],
+          "lootBeam": true,
+          "lootItem": "ring",
+          "startFrame": 0,
+          "endFrame": 72
+        },
+        {
+          "action": "camera_zoom",
+          "sfx": null,
+          "topLeftTag": "ARMY: 4",
+          "heroPose": "smug",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye"
+          ],
+          "lootBeam": true,
+          "lootItem": "ring",
+          "startFrame": 72,
+          "endFrame": 144
+        }
+      ],
+      "audio": "audio/scene_7.mp3"
+    },
+    {
+      "id": "scene_8",
+      "durationInFrames": 144,
+      "theme": "canyon",
+      "tunicColor": "#4C1D95",
+      "narration": "Hidden kill XP slammed into my status window, jumping me straight to Level nine.",
+      "captions": [
+        {
+          "text": "HIDDEN KILL XP SLAMMED",
+          "startFrame": 0,
+          "endFrame": 41
+        },
+        {
+          "text": "INTO MY STATUS WINDOW,",
+          "startFrame": 41,
+          "endFrame": 82
+        },
+        {
+          "text": "JUMPING ME STRAIGHT TO",
+          "startFrame": 82,
+          "endFrame": 123
+        },
+        {
+          "text": "LEVEL NINE.",
+          "startFrame": 123,
+          "endFrame": 144
         }
       ],
       "beats": [
         {
           "action": "stat_popup",
           "sfx": "levelup",
-          "callout": "CP: 12 -> 480",
-          "calloutTone": "success",
-          "calloutStyle": "impact",
-          "topLeftTag": null,
-          "levelTag": "Lv.5",
-          "sideNote": "+470 CP",
+          "topLeftTag": "CP: 1,050",
+          "levelTag": "Lv9",
+          "callout": "LEVEL UP!",
+          "calloutTone": "gold",
           "heroPose": "smug",
           "heroProps": [
             "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye",
             "glowing_aura"
           ],
-          "backpackCount": 0,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
           "startFrame": 0,
-          "endFrame": 77
+          "endFrame": 72
         },
         {
           "action": "camera_zoom",
           "sfx": null,
-          "callout": "CP: 12 -> 480",
-          "calloutTone": "success",
-          "calloutStyle": "impact",
-          "topLeftTag": null,
-          "levelTag": "Lv.5",
-          "sideNote": "+470 CP",
+          "topLeftTag": "CP: 1,050",
+          "levelTag": "Lv9",
+          "callout": "LEVEL UP!",
+          "calloutTone": "gold",
           "heroPose": "smug",
           "heroProps": [
             "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye",
             "glowing_aura"
           ],
-          "backpackCount": 0,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 77,
-          "endFrame": 155
+          "startFrame": 72,
+          "endFrame": 144
         }
-      ]
+      ],
+      "audio": "audio/scene_8.mp3"
     },
     {
-      "id": "scene_20",
-      "durationInFrames": 146,
-      "theme": "blackout",
-      "tunicColor": "white",
-      "narration": "The freezing wind went silent as the mountain-sized wyvern began to inhale cold air.",
-      "audio": "audio/scene_20.mp3",
+      "id": "scene_9",
+      "durationInFrames": 142,
+      "theme": "canyon",
+      "tunicColor": "#4C1D95",
+      "narration": "I finally thought I had a clear walk out\u2014until the canyon wall split down the middle.",
       "captions": [
         {
-          "text": "THE FREEZING WIND WENT",
+          "text": "I FINALLY THOUGHT I",
           "startFrame": 0,
-          "endFrame": 40
+          "endFrame": 33
         },
         {
-          "text": "SILENT AS THE MOUNTAIN-SIZED",
-          "startFrame": 40,
-          "endFrame": 90
+          "text": "HAD A CLEAR WALK",
+          "startFrame": 33,
+          "endFrame": 61
         },
         {
-          "text": "WYVERN BEGAN TO INHALE",
-          "startFrame": 90,
-          "endFrame": 130
+          "text": "OUT\u2014UNTIL THE CANYON WALL",
+          "startFrame": 61,
+          "endFrame": 104
         },
         {
-          "text": "COLD AIR.",
-          "startFrame": 130,
-          "endFrame": 146
+          "text": "SPLIT DOWN THE MIDDLE.",
+          "startFrame": 104,
+          "endFrame": 142
         }
       ],
       "beats": [
         {
-          "action": "idle_bob",
-          "sfx": "roar",
-          "callout": "AWAKENING",
-          "calloutTone": "mana",
-          "calloutStyle": "pill",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": null,
-          "heroPose": "neutral",
+          "action": "knockback",
+          "sfx": "bell",
+          "heroPose": "scared",
           "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
             "glowing_purple_eye"
           ],
-          "backpackCount": 0,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
           "startFrame": 0,
-          "endFrame": 73
+          "endFrame": 71
         },
         {
           "action": "camera_zoom",
           "sfx": null,
-          "callout": "AWAKENING",
-          "calloutTone": "mana",
-          "calloutStyle": "pill",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": null,
-          "heroPose": "neutral",
+          "heroPose": "scared",
           "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
             "glowing_purple_eye"
           ],
-          "backpackCount": 0,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 73,
-          "endFrame": 146
+          "startFrame": 71,
+          "endFrame": 142
         }
-      ]
+      ],
+      "audio": "audio/scene_9.mp3"
     },
     {
-      "id": "scene_21",
-      "durationInFrames": 175,
-      "theme": "blackout",
-      "tunicColor": "white",
-      "narration": "Two massive violet suns ignited above my head, and a single system window blinked. Subscribe.",
-      "audio": "audio/scene_21.mp3",
+      "id": "scene_10",
+      "durationInFrames": 142,
+      "theme": "canyon",
+      "tunicColor": "#4C1D95",
+      "narration": "A twenty-foot Bone Colossus stepped onto the trail, blocking the only tunnel home.",
       "captions": [
         {
-          "text": "TWO MASSIVE VIOLET SUNS",
+          "text": "A TWENTY-FOOT BONE COLOSSUS",
           "startFrame": 0,
-          "endFrame": 45
+          "endFrame": 49
         },
         {
-          "text": "IGNITED ABOVE MY HEAD,",
-          "startFrame": 45,
-          "endFrame": 88
+          "text": "STEPPED ONTO THE TRAIL,",
+          "startFrame": 49,
+          "endFrame": 90
         },
         {
-          "text": "AND A SINGLE SYSTEM",
-          "startFrame": 88,
-          "endFrame": 125
+          "text": "BLOCKING THE ONLY TUNNEL",
+          "startFrame": 90,
+          "endFrame": 133
         },
         {
-          "text": "WINDOW BLINKED. SUBSCRIBE.",
-          "startFrame": 125,
-          "endFrame": 175
+          "text": "HOME.",
+          "startFrame": 133,
+          "endFrame": 142
+        }
+      ],
+      "beats": [
+        {
+          "action": "camera_zoom",
+          "sfx": "roar",
+          "bossHud": {
+            "name": "BONE COLOSSUS \u2022 Lv25",
+            "hpPercent": 100
+          },
+          "heroPose": "scared",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye"
+          ],
+          "enemyKind": "colossus",
+          "enemyPose": "angry",
+          "startFrame": 0,
+          "endFrame": 71
+        },
+        {
+          "action": "idle_bob",
+          "sfx": null,
+          "bossHud": {
+            "name": "BONE COLOSSUS \u2022 Lv25",
+            "hpPercent": 100
+          },
+          "heroPose": "scared",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye"
+          ],
+          "enemyKind": "colossus",
+          "enemyPose": "angry",
+          "startFrame": 71,
+          "endFrame": 142
+        }
+      ],
+      "audio": "audio/scene_10.mp3"
+    },
+    {
+      "id": "scene_11",
+      "durationInFrames": 159,
+      "theme": "canyon",
+      "tunicColor": "#4C1D95",
+      "narration": "It swung a stone pillar club straight down\u2014and my three shadow-wolves clamped onto its ankles.",
+      "captions": [
+        {
+          "text": "IT SWUNG A STONE",
+          "startFrame": 0,
+          "endFrame": 28
+        },
+        {
+          "text": "PILLAR CLUB STRAIGHT DOWN\u2014AND",
+          "startFrame": 28,
+          "endFrame": 79
+        },
+        {
+          "text": "MY THREE SHADOW-WOLVES CLAMPED",
+          "startFrame": 79,
+          "endFrame": 131
+        },
+        {
+          "text": "ONTO ITS ANKLES.",
+          "startFrame": 131,
+          "endFrame": 159
+        }
+      ],
+      "beats": [
+        {
+          "action": "lunge",
+          "sfx": "hit",
+          "bossHud": {
+            "name": "BONE COLOSSUS \u2022 Lv25",
+            "hpPercent": 72
+          },
+          "heroPose": "angry",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye"
+          ],
+          "enemyKind": "colossus",
+          "enemyPose": "angry",
+          "startFrame": 0,
+          "endFrame": 79
+        },
+        {
+          "action": "camera_zoom",
+          "sfx": null,
+          "bossHud": {
+            "name": "BONE COLOSSUS \u2022 Lv25",
+            "hpPercent": 72
+          },
+          "heroPose": "angry",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye"
+          ],
+          "enemyKind": "colossus",
+          "enemyPose": "angry",
+          "startFrame": 79,
+          "endFrame": 159
+        }
+      ],
+      "audio": "audio/scene_11.mp3"
+    },
+    {
+      "id": "scene_12",
+      "durationInFrames": 143,
+      "theme": "canyon",
+      "tunicColor": "#4C1D95",
+      "narration": "Then the Frost Wyvern slammed both claws onto the giant's chest, pinning it flat.",
+      "captions": [
+        {
+          "text": "THEN THE FROST WYVERN",
+          "startFrame": 0,
+          "endFrame": 38
+        },
+        {
+          "text": "SLAMMED BOTH CLAWS ONTO",
+          "startFrame": 38,
+          "endFrame": 80
+        },
+        {
+          "text": "THE GIANT'S CHEST, PINNING",
+          "startFrame": 80,
+          "endFrame": 128
+        },
+        {
+          "text": "IT FLAT.",
+          "startFrame": 128,
+          "endFrame": 143
+        }
+      ],
+      "beats": [
+        {
+          "action": "knockback",
+          "sfx": "hit",
+          "bossHud": {
+            "name": "BONE COLOSSUS \u2022 Lv25",
+            "hpPercent": 35
+          },
+          "callout": "BOSS PINNED!",
+          "calloutTone": "gold",
+          "heroPose": "smug",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye"
+          ],
+          "enemyKind": "colossus",
+          "enemyPose": "scared",
+          "startFrame": 0,
+          "endFrame": 71
+        },
+        {
+          "action": "camera_zoom",
+          "sfx": null,
+          "bossHud": {
+            "name": "BONE COLOSSUS \u2022 Lv25",
+            "hpPercent": 35
+          },
+          "callout": "BOSS PINNED!",
+          "calloutTone": "gold",
+          "heroPose": "smug",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye"
+          ],
+          "enemyKind": "colossus",
+          "enemyPose": "scared",
+          "startFrame": 71,
+          "endFrame": 143
+        }
+      ],
+      "audio": "audio/scene_12.mp3"
+    },
+    {
+      "id": "scene_13",
+      "durationInFrames": 151,
+      "theme": "canyon",
+      "tunicColor": "#4C1D95",
+      "narration": "I strolled up calmly, tapped its cracked core with Soul Reversal, and watched it shatter.",
+      "captions": [
+        {
+          "text": "I STROLLED UP CALMLY,",
+          "startFrame": 0,
+          "endFrame": 37
+        },
+        {
+          "text": "TAPPED ITS CRACKED CORE",
+          "startFrame": 37,
+          "endFrame": 77
+        },
+        {
+          "text": "WITH SOUL REVERSAL, AND",
+          "startFrame": 77,
+          "endFrame": 117
+        },
+        {
+          "text": "WATCHED IT SHATTER.",
+          "startFrame": 117,
+          "endFrame": 151
+        }
+      ],
+      "beats": [
+        {
+          "action": "lunge",
+          "sfx": "hit",
+          "bossHud": {
+            "name": "BONE COLOSSUS \u2022 Lv25",
+            "hpPercent": 0
+          },
+          "callout": "SHATTERED.",
+          "calloutTone": "mana",
+          "heroPose": "smug",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye",
+            "glowing_aura"
+          ],
+          "enemyKind": "colossus",
+          "enemyPose": "knocked_out",
+          "startFrame": 0,
+          "endFrame": 75
+        },
+        {
+          "action": "camera_zoom",
+          "sfx": null,
+          "bossHud": {
+            "name": "BONE COLOSSUS \u2022 Lv25",
+            "hpPercent": 0
+          },
+          "callout": "SHATTERED.",
+          "calloutTone": "mana",
+          "heroPose": "smug",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye",
+            "glowing_aura"
+          ],
+          "enemyKind": "colossus",
+          "enemyPose": "knocked_out",
+          "startFrame": 75,
+          "endFrame": 151
+        }
+      ],
+      "audio": "audio/scene_13.mp3"
+    },
+    {
+      "id": "scene_14",
+      "durationInFrames": 127,
+      "theme": "canyon",
+      "tunicColor": "#4C1D95",
+      "narration": "A bright blue beam dropped a glowing ring right onto my finger\u2014DING!",
+      "captions": [
+        {
+          "text": "A BRIGHT BLUE BEAM",
+          "startFrame": 0,
+          "endFrame": 35
+        },
+        {
+          "text": "DROPPED A GLOWING RING",
+          "startFrame": 35,
+          "endFrame": 77
+        },
+        {
+          "text": "RIGHT ONTO MY FINGER\u2014DING!",
+          "startFrame": 77,
+          "endFrame": 127
         }
       ],
       "beats": [
         {
           "action": "stat_popup",
-          "sfx": "bell",
-          "callout": "AWAITING COMMAND",
-          "calloutTone": "mana",
-          "calloutStyle": "impact",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": "SUB FOR EP 2",
+          "sfx": "ding",
+          "topLeftTag": "100%",
           "heroPose": "smug",
           "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
             "glowing_purple_eye"
           ],
-          "backpackCount": 0,
-          "lootBeam": false,
+          "lootBeam": true,
           "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
+          "startFrame": 0,
+          "endFrame": 63
+        },
+        {
+          "action": "camera_zoom",
+          "sfx": null,
+          "topLeftTag": "100%",
+          "heroPose": "smug",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye"
+          ],
+          "lootBeam": true,
+          "lootItem": "ring",
+          "startFrame": 63,
+          "endFrame": 127
+        }
+      ],
+      "audio": "audio/scene_14.mp3"
+    },
+    {
+      "id": "scene_15",
+      "durationInFrames": 174,
+      "theme": "canyon",
+      "tunicColor": "#4C1D95",
+      "narration": "Massive boss XP rocketed me straight to Level fourteen with twenty-four hundred Combat Power.",
+      "captions": [
+        {
+          "text": "MASSIVE BOSS XP ROCKETED",
+          "startFrame": 0,
+          "endFrame": 46
+        },
+        {
+          "text": "ME STRAIGHT TO LEVEL",
+          "startFrame": 46,
+          "endFrame": 85
+        },
+        {
+          "text": "FOURTEEN WITH TWENTY-FOUR HUNDRED",
+          "startFrame": 85,
+          "endFrame": 149
+        },
+        {
+          "text": "COMBAT POWER.",
+          "startFrame": 149,
+          "endFrame": 174
+        }
+      ],
+      "beats": [
+        {
+          "action": "stat_popup",
+          "sfx": "levelup",
+          "topLeftTag": "CP: 2,400",
+          "levelTag": "Lv14",
+          "callout": "LEVEL 14!",
+          "calloutTone": "gold",
+          "heroPose": "smug",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye",
+            "glowing_aura"
+          ],
           "startFrame": 0,
           "endFrame": 87
         },
         {
           "action": "camera_zoom",
           "sfx": null,
-          "callout": "AWAITING COMMAND",
-          "calloutTone": "mana",
-          "calloutStyle": "impact",
-          "topLeftTag": null,
-          "levelTag": null,
-          "sideNote": "SUB FOR EP 2",
+          "topLeftTag": "CP: 2,400",
+          "levelTag": "Lv14",
+          "callout": "LEVEL 14!",
+          "calloutTone": "gold",
           "heroPose": "smug",
           "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye",
+            "glowing_aura"
+          ],
+          "startFrame": 87,
+          "endFrame": 174
+        }
+      ],
+      "audio": "audio/scene_15.mp3"
+    },
+    {
+      "id": "scene_16",
+      "durationInFrames": 180,
+      "theme": "canyon",
+      "tunicColor": "#4C1D95",
+      "narration": "Better yet, a new skill unlocked: Shadow Vault. Five undead tucked cleanly inside my coat.",
+      "captions": [
+        {
+          "text": "BETTER YET, A NEW",
+          "startFrame": 0,
+          "endFrame": 35
+        },
+        {
+          "text": "SKILL UNLOCKED: SHADOW VAULT.",
+          "startFrame": 35,
+          "endFrame": 95
+        },
+        {
+          "text": "FIVE UNDEAD TUCKED CLEANLY",
+          "startFrame": 95,
+          "endFrame": 149
+        },
+        {
+          "text": "INSIDE MY COAT.",
+          "startFrame": 149,
+          "endFrame": 180
+        }
+      ],
+      "beats": [
+        {
+          "action": "stat_popup",
+          "sfx": "ding",
+          "topLeftTag": "ARMY: 5",
+          "callout": "SHADOW VAULT",
+          "calloutTone": "mana",
+          "heroPose": "smug",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
             "glowing_purple_eye"
           ],
-          "backpackCount": 0,
-          "lootBeam": false,
-          "lootItem": "ring",
-          "enemyKind": null,
-          "enemyPose": "angry",
-          "crowd": [],
-          "bossHud": null,
-          "blackoutEyesColor": "purple",
-          "startFrame": 87,
-          "endFrame": 175
+          "startFrame": 0,
+          "endFrame": 90
+        },
+        {
+          "action": "camera_zoom",
+          "sfx": null,
+          "topLeftTag": "ARMY: 5",
+          "callout": "SHADOW VAULT",
+          "calloutTone": "mana",
+          "heroPose": "smug",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "glowing_purple_eye"
+          ],
+          "startFrame": 90,
+          "endFrame": 180
         }
-      ]
+      ],
+      "audio": "audio/scene_16.mp3"
+    },
+    {
+      "id": "scene_17",
+      "durationInFrames": 166,
+      "theme": "canyon",
+      "tunicColor": "#786A54",
+      "narration": "Not a second too soon\u2014heavy boots and Guild rescue torches echoed right outside the gate.",
+      "captions": [
+        {
+          "text": "NOT A SECOND TOO",
+          "startFrame": 0,
+          "endFrame": 31
+        },
+        {
+          "text": "SOON\u2014HEAVY BOOTS AND GUILD",
+          "startFrame": 31,
+          "endFrame": 81
+        },
+        {
+          "text": "RESCUE TORCHES ECHOED RIGHT",
+          "startFrame": 81,
+          "endFrame": 133
+        },
+        {
+          "text": "OUTSIDE THE GATE.",
+          "startFrame": 133,
+          "endFrame": 166
+        }
+      ],
+      "beats": [
+        {
+          "action": "camera_zoom",
+          "sfx": "whoosh",
+          "heroPose": "scared",
+          "heroProps": [
+            "healer_staff",
+            "headband"
+          ],
+          "crowd": [
+            {
+              "tunicColor": "#64748B",
+              "pose": "neutral",
+              "props": [
+                "sword"
+              ]
+            },
+            {
+              "tunicColor": "#475569",
+              "pose": "neutral",
+              "props": [
+                "sword"
+              ]
+            }
+          ],
+          "startFrame": 0,
+          "endFrame": 83
+        },
+        {
+          "action": "idle_bob",
+          "sfx": null,
+          "heroPose": "scared",
+          "heroProps": [
+            "healer_staff",
+            "headband"
+          ],
+          "crowd": [
+            {
+              "tunicColor": "#64748B",
+              "pose": "neutral",
+              "props": [
+                "sword"
+              ]
+            },
+            {
+              "tunicColor": "#475569",
+              "pose": "neutral",
+              "props": [
+                "sword"
+              ]
+            }
+          ],
+          "startFrame": 83,
+          "endFrame": 166
+        }
+      ],
+      "audio": "audio/scene_17.mp3"
+    },
+    {
+      "id": "scene_18",
+      "durationInFrames": 173,
+      "theme": "canyon",
+      "tunicColor": "#786A54",
+      "narration": "I slipped my hood off, grabbed my old white tunic, and stored all five undead with one second left.",
+      "captions": [
+        {
+          "text": "I SLIPPED MY HOOD",
+          "startFrame": 0,
+          "endFrame": 31
+        },
+        {
+          "text": "OFF, GRABBED MY OLD",
+          "startFrame": 31,
+          "endFrame": 66
+        },
+        {
+          "text": "WHITE TUNIC, AND STORED",
+          "startFrame": 66,
+          "endFrame": 108
+        },
+        {
+          "text": "ALL FIVE UNDEAD WITH",
+          "startFrame": 108,
+          "endFrame": 144
+        },
+        {
+          "text": "ONE SECOND LEFT.",
+          "startFrame": 144,
+          "endFrame": 173
+        }
+      ],
+      "beats": [
+        {
+          "action": "walk_waddle",
+          "sfx": "whoosh",
+          "sideNote": "*whistles*",
+          "heroPose": "neutral",
+          "heroProps": [
+            "healer_staff",
+            "headband"
+          ],
+          "backpackCount": 2,
+          "startFrame": 0,
+          "endFrame": 86
+        },
+        {
+          "action": "camera_zoom",
+          "sfx": null,
+          "sideNote": "*whistles*",
+          "heroPose": "neutral",
+          "heroProps": [
+            "healer_staff",
+            "headband"
+          ],
+          "backpackCount": 2,
+          "startFrame": 86,
+          "endFrame": 173
+        }
+      ],
+      "audio": "audio/scene_18.mp3"
+    },
+    {
+      "id": "scene_19",
+      "durationInFrames": 145,
+      "theme": "blackout",
+      "tunicColor": "#786A54",
+      "narration": "Guild scouts kicked open the boulder gate\u2014expecting a corpse. Subscribe.",
+      "captions": [
+        {
+          "text": "GUILD SCOUTS KICKED OPEN",
+          "startFrame": 0,
+          "endFrame": 50
+        },
+        {
+          "text": "THE BOULDER GATE\u2014EXPECTING A",
+          "startFrame": 50,
+          "endFrame": 108
+        },
+        {
+          "text": "CORPSE. SUBSCRIBE.",
+          "startFrame": 108,
+          "endFrame": 145
+        }
+      ],
+      "beats": [
+        {
+          "action": "camera_zoom",
+          "sfx": "bell",
+          "callout": "GATE BREACHED",
+          "calloutTone": "gold",
+          "blackoutEyesColor": "purple",
+          "startFrame": 0,
+          "endFrame": 72
+        },
+        {
+          "action": "idle_bob",
+          "sfx": null,
+          "callout": "GATE BREACHED",
+          "calloutTone": "gold",
+          "blackoutEyesColor": "purple",
+          "startFrame": 72,
+          "endFrame": 145
+        }
+      ],
+      "audio": "audio/scene_19.mp3"
     }
   ]
 }

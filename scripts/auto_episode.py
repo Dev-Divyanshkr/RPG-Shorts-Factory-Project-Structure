@@ -46,7 +46,12 @@ def main() -> None:
     parser.add_argument(
         "--schedule-6am",
         action="store_true",
-        help="Upload as private with publishAt set to 06:00 AM Asia/Kolkata",
+        help="Upload as private with publishAt set to next 06:00 AM Asia/Kolkata",
+    )
+    parser.add_argument(
+        "--schedule-today-6am",
+        action="store_true",
+        help="Schedule for today's 06:00 AM IST if before 05:58 AM, else publish with --privacy",
     )
     parser.add_argument(
         "--dry-run",
@@ -98,7 +103,9 @@ def main() -> None:
         "--privacy",
         args.privacy,
     ]
-    if args.schedule_6am:
+    if args.schedule_today_6am:
+        pub_cmd.append("--schedule-today-6am")
+    elif args.schedule_6am:
         pub_cmd.append("--schedule-6am")
     if args.dry_run:
         pub_cmd.append("--dry-run")

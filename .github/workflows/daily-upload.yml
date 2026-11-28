@@ -2,7 +2,7 @@ name: Daily 6 AM Episode Upload
 
 on:
   schedule:
-    # 00:00 UTC = 05:30 AM IST (+05:30), so render & upload finish before 6:00 AM IST
+    # 00:00 UTC = 05:30 AM IST (+05:30) daily for 28 days (Ep 3-30, Nov 29 - Dec 26)
     - cron: "0 0 * * *"
   workflow_dispatch:
     inputs:
@@ -24,7 +24,23 @@ permissions:
   contents: write
 
 jobs:
+  check-pending:
+    runs-on: ubuntu-latest
+    outputs:
+      has_pending: ${{ steps.check.outputs.has_pending }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        run: |
+          if [ -n "${{ github.event.inputs.episode }}" ] || grep -q '"status": "pending"' series_bible.json; then
+            echo "has_pending=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_pending=false" >> "$GITHUB_OUTPUT"
+          fi
+
   produce-and-upload:
+    needs: check-pending
+    if: needs.check-pending.outputs.has_pending == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
 
@@ -75,7 +91,7 @@ jobs:
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             EXTRA_ARGS="$EXTRA_ARGS --dry-run"
           fi
-          uv run python -u scripts/auto_episode.py --privacy "$PRIVACY" $EXTRA_ARGS
+          uv run python -u scripts/auto_episode.py --privacy "$PRIVACY" --schedule-today-6am $EXTRA_ARGS
 
       - name: Commit updated series_bible.json
         if: ${{ github.event.inputs.dry_run != 'true' }}
@@ -85,6 +101,7 @@ jobs:
           git add series_bible.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: mark episode uploaded"
+            git pull --rebase origin main
             git push
           fi
 
