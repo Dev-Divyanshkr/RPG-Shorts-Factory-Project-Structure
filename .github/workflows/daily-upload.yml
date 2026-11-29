@@ -93,14 +93,22 @@ jobs:
           fi
           uv run python -u scripts/auto_episode.py --privacy "$PRIVACY" --schedule-today-6am $EXTRA_ARGS
 
-      - name: Commit updated series_bible.json
+      - name: Refresh YouTube analytics snapshots & CSVs
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        env:
+          YOUTUBE_CLIENT_SECRETS_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRETS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          uv run python -u scripts/fetch_analytics.py
+
+      - name: Commit updated series_bible.json and analytics data
         if: ${{ github.event.inputs.dry_run != 'true' }}
         run: |
           git config user.name "rpg-shorts-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add series_bible.json
+          git add series_bible.json data/
           if ! git diff --cached --quiet; then
-            git commit -m "chore: mark episode uploaded"
+            git commit -m "chore: mark episode uploaded & refresh analytics"
             git pull --rebase origin main
             git push
           fi

@@ -5,10 +5,18 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
+import sys
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+from logger import log_published_video  # noqa: E402
 
 import requests
 from dotenv import load_dotenv
@@ -182,6 +190,21 @@ def upload_to_youtube(
         else f"https://youtu.be/{video_id}"
     )
     print(f"YouTube video published: {url}")
+
+    ep_num = story.get("episode")
+    if ep_num is None:
+        m = re.search(r"(\d+)", video_path.stem) or re.search(r"\bep\.?\s*(\d+)\b", title, re.IGNORECASE)
+        ep_num = int(m.group(1)) if m else None
+
+    log_csv = log_published_video(
+        video_id=video_id,
+        title_text=title[:100],
+        video_duration_sec=total_sec,
+        episode_number=int(ep_num) if ep_num is not None else None,
+        publish_timestamp=publish_at or datetime.now(timezone.utc).isoformat(),
+        prompt_style=str(story.get("prompt_style") or "paper-doll-deadpan"),
+    )
+    print(f"Logged upload to SQLite and exported {log_csv}")
     return video_id
 
 
