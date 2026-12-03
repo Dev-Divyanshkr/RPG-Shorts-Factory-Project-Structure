@@ -79,6 +79,10 @@ jobs:
           GEMINI_MODEL: gemini-3.8-flash
           EDGE_TTS_VOICE: en-US-AndrewNeural
           EDGE_TTS_RATE: "+5%"
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: JBFqnCBsd6RMkjVDRZzb
+          ELEVENLABS_MODEL_ID: eleven_multilingual_v2
+          TTS_PROVIDER: auto
           YOUTUBE_CLIENT_SECRETS_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRETS_JSON }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           YOUTUBE_TIMEZONE: Asia/Kolkata

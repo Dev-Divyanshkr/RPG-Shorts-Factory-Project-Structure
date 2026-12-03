@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Literal
 
 import edge_tts
+import requests
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
@@ -35,6 +36,9 @@ MAX_DURATION_SEC = 178.0
 MAX_FRAMES = int(MAX_DURATION_SEC * FPS)
 DEFAULT_VOICE = "en-US-AndrewNeural"
 DEFAULT_RATE = "+5%"
+DEFAULT_ELEVENLABS_VOICE_ID = "JBFqnCBsd6RMkjVDRZzb"
+DEFAULT_ELEVENLABS_MODEL_ID = "eleven_multilingual_v2"
+DEFAULT_TTS_PROVIDER = "auto"
 DEFAULT_BG_VOLUME = 0.12
 
 BackgroundTheme = Literal[
@@ -499,13 +503,82 @@ def build_offline_plan(topic: str) -> StoryPlanSchema:
     )
 
 
+def _synthesize_elevenlabs_sync(
+    text: str, voice_id: str, model_id: str, out_mp3: Path, api_key: str
+) -> None:
+    """Call ElevenLabs Text-to-Speech REST API and write MP3 audio bytes."""
+    url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}"
+    headers = {
+        "xi-api-key": api_key,
+        "Content-Type": "application/json",
+        "Accept": "audio/mpeg",
+    }
+    payload = {
+        "text": text,
+        "model_id": model_id,
+        "voice_settings": {
+            "stability": 0.55,
+            "similarity_boost": 0.78,
+            "style": 0.15,
+            "use_speaker_boost": True,
+        },
+    }
+    resp = requests.post(url, headers=headers, json=payload, timeout=45)
+    if not resp.ok:
+        raise RuntimeError(f"ElevenLabs TTS HTTP {resp.status_code}: {resp.text[:240]}")
+    out_mp3.write_bytes(resp.content)
+
+
+async def _synthesize_edge(text: str, voice: str, out_mp3: Path, rate: str) -> None:
+    """Synthesize MP3 via Edge-TTS with bounded retries for transient socket errors."""
+    last_exc: Exception | None = None
+    for attempt in range(1, 4):
+        try:
+            communicate = edge_tts.Communicate(text, voice, rate=rate)
+            await communicate.save(str(out_mp3))
+            return
+        except Exception as exc:
+            last_exc = exc
+            if attempt < 3:
+                await asyncio.sleep(2 * attempt)
+    assert last_exc is not None
+    raise last_exc
+
+
 async def synthesize_scene_audio(
-    text: str, voice: str, out_mp3: Path, rate: str = DEFAULT_RATE
+    text: str,
+    voice: str,
+    out_mp3: Path,
+    rate: str = DEFAULT_RATE,
+    provider: str | None = None,
+    elevenlabs_voice: str = DEFAULT_ELEVENLABS_VOICE_ID,
+    elevenlabs_model: str = DEFAULT_ELEVENLABS_MODEL_ID,
 ) -> float:
-    """Synthesize narration to MP3 via Edge-TTS and return exact duration in seconds."""
+    """Synthesize narration to MP3 via ElevenLabs (when configured) or Edge-TTS fallback."""
     out_mp3.parent.mkdir(parents=True, exist_ok=True)
-    communicate = edge_tts.Communicate(text, voice, rate=rate)
-    await communicate.save(str(out_mp3))
+    selected = (provider or os.getenv("TTS_PROVIDER", DEFAULT_TTS_PROVIDER)).strip().lower()
+    api_key = os.getenv("ELEVENLABS_API_KEY", "").strip()
+
+    use_elevenlabs = selected == "elevenlabs" or (selected == "auto" and bool(api_key))
+    if use_elevenlabs:
+        if not api_key:
+            raise RuntimeError("TTS_PROVIDER=elevenlabs requested, but ELEVENLABS_API_KEY is not set.")
+        try:
+            await asyncio.to_thread(
+                _synthesize_elevenlabs_sync,
+                text,
+                elevenlabs_voice,
+                elevenlabs_model,
+                out_mp3,
+                api_key,
+            )
+            return float(MP3(str(out_mp3)).info.length)
+        except Exception as exc:
+            if selected == "elevenlabs":
+                raise
+            print(f"ElevenLabs failed ({exc}); falling back to Edge-TTS.", flush=True)
+
+    await _synthesize_edge(text, voice, out_mp3, rate=rate)
     return float(MP3(str(out_mp3)).info.length)
 
 
@@ -593,9 +666,15 @@ def enforce_shorts_duration_cap(
 
 
 async def sync_existing_story(
-    voice: str, rate: str, skip_tts: bool, regen_sfx: bool
+    voice: str,
+    rate: str,
+    skip_tts: bool,
+    regen_sfx: bool,
+    provider: str | None = None,
+    elevenlabs_voice: str = DEFAULT_ELEVENLABS_VOICE_ID,
+    elevenlabs_model: str = DEFAULT_ELEVENLABS_MODEL_ID,
 ) -> dict[str, object]:
-    """Synthesize Edge-TTS audio + SFX for existing src/story.json."""
+    """Synthesize narration audio + SFX for existing src/story.json."""
     if not STORY_PATH.exists():
         raise FileNotFoundError(f"Missing story file: {STORY_PATH}")
 
@@ -618,7 +697,15 @@ async def sync_existing_story(
             audio_sec = max(1.8, len(narration.split()) / 2.9)
             scene["audio"] = None
         else:
-            audio_sec = await synthesize_scene_audio(narration, voice, mp3_path, rate=rate)
+            audio_sec = await synthesize_scene_audio(
+                narration,
+                voice,
+                mp3_path,
+                rate=rate,
+                provider=provider,
+                elevenlabs_voice=elevenlabs_voice,
+                elevenlabs_model=elevenlabs_model,
+            )
             scene["audio"] = f"audio/{scene_id}.mp3"
 
         duration_frames = max(30, math.ceil((audio_sec + 0.18) * fps))
@@ -743,6 +830,9 @@ async def generate_story(
     skip_tts: bool,
     regen_sfx: bool,
     episode_num: int | None = None,
+    provider: str | None = None,
+    elevenlabs_voice: str = DEFAULT_ELEVENLABS_VOICE_ID,
+    elevenlabs_model: str = DEFAULT_ELEVENLABS_MODEL_ID,
 ) -> dict[str, object]:
     sfx = ensure_sfx_pack(AUDIO_DIR, force=regen_sfx)
     ep_data = load_episode_from_bible(episode_num) if episode_num else None
@@ -776,7 +866,13 @@ async def generate_story(
             audio_rel = None
         else:
             audio_sec = await synthesize_scene_audio(
-                scene.narration, voice, mp3_path, rate=rate
+                scene.narration,
+                voice,
+                mp3_path,
+                rate=rate,
+                provider=provider,
+                elevenlabs_voice=elevenlabs_voice,
+                elevenlabs_model=elevenlabs_model,
             )
             audio_rel = f"audio/{scene_id}.mp3"
 
@@ -831,9 +927,25 @@ def main() -> None:
     parser.add_argument("--model", default=os.getenv("GEMINI_MODEL", "gemini-3.8-flash"))
     parser.add_argument("--voice", default=os.getenv("EDGE_TTS_VOICE", DEFAULT_VOICE))
     parser.add_argument("--rate", default=os.getenv("EDGE_TTS_RATE", DEFAULT_RATE), help="Edge-TTS speaking rate adjustment")
+    parser.add_argument(
+        "--tts-provider",
+        default=os.getenv("TTS_PROVIDER", DEFAULT_TTS_PROVIDER),
+        choices=["auto", "elevenlabs", "edge"],
+        help="TTS backend: auto (ElevenLabs if key present, else Edge-TTS), elevenlabs, or edge",
+    )
+    parser.add_argument(
+        "--elevenlabs-voice",
+        default=os.getenv("ELEVENLABS_VOICE_ID", DEFAULT_ELEVENLABS_VOICE_ID),
+        help="ElevenLabs voice ID",
+    )
+    parser.add_argument(
+        "--elevenlabs-model",
+        default=os.getenv("ELEVENLABS_MODEL_ID", DEFAULT_ELEVENLABS_MODEL_ID),
+        help="ElevenLabs model ID",
+    )
     parser.add_argument("--sync-story", action="store_true", help="Sync audio and micro-beats for existing src/story.json")
     parser.add_argument("--offline", action="store_true", help="Use deterministic sample story")
-    parser.add_argument("--skip-tts", action="store_true", help="Skip Edge-TTS synthesis")
+    parser.add_argument("--skip-tts", action="store_true", help="Skip TTS synthesis")
     parser.add_argument("--regen-sfx", action="store_true", help="Force regenerate procedural WAV SFX and bg_synth.wav")
     args = parser.parse_args()
 
@@ -844,6 +956,9 @@ def main() -> None:
                 rate=args.rate,
                 skip_tts=args.skip_tts,
                 regen_sfx=args.regen_sfx,
+                provider=args.tts_provider,
+                elevenlabs_voice=args.elevenlabs_voice,
+                elevenlabs_model=args.elevenlabs_model,
             )
         )
     else:
@@ -857,13 +972,21 @@ def main() -> None:
                 skip_tts=args.skip_tts,
                 regen_sfx=args.regen_sfx,
                 episode_num=args.episode,
+                provider=args.tts_provider,
+                elevenlabs_voice=args.elevenlabs_voice,
+                elevenlabs_model=args.elevenlabs_model,
             )
         )
 
     total_frames = sum(s["durationInFrames"] for s in story["scenes"])
+    active_voice = (
+        f"ElevenLabs:{args.elevenlabs_voice}"
+        if (args.tts_provider == "elevenlabs" or (args.tts_provider == "auto" and os.getenv("ELEVENLABS_API_KEY")))
+        else f"{args.voice} ({args.rate})"
+    )
     print(
         f"Synced {STORY_PATH} ({WIDTH}x{HEIGHT}) with {len(story['scenes'])} scenes "
-        f"({total_frames} frames / {total_frames / FPS:.1f}s) using {args.voice} ({args.rate})."
+        f"({total_frames} frames / {total_frames / FPS:.1f}s) using {active_voice}."
     )
 
 
