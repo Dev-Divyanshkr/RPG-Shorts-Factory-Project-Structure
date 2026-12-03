@@ -20,6 +20,7 @@ from logger import log_published_video  # noqa: E402
 
 import requests
 from dotenv import load_dotenv
+from google.auth.exceptions import RefreshError
 from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
@@ -79,22 +80,29 @@ def get_youtube_service():
         creds = Credentials.from_authorized_user_file(str(token_file), YOUTUBE_SCOPES)
 
     if not creds or not creds.valid:
+        refreshed = False
         if creds and creds.expired and creds.refresh_token:
-            creds.refresh(Request())
-        elif secrets_env:
-            flow = InstalledAppFlow.from_client_config(
-                json.loads(secrets_env), YOUTUBE_SCOPES
-            )
-            creds = flow.run_local_server(port=0)
-        elif client_secrets.exists():
-            flow = InstalledAppFlow.from_client_secrets_file(
-                str(client_secrets), YOUTUBE_SCOPES
-            )
-            creds = flow.run_local_server(port=0)
-        else:
-            raise FileNotFoundError(
-                "YouTube OAuth credentials missing. Provide client_secrets.json or YOUTUBE_CLIENT_SECRETS_JSON."
-            )
+            try:
+                creds.refresh(Request())
+                refreshed = True
+            except RefreshError:
+                if token_env:
+                    raise
+        if not refreshed:
+            if secrets_env:
+                flow = InstalledAppFlow.from_client_config(
+                    json.loads(secrets_env), YOUTUBE_SCOPES
+                )
+                creds = flow.run_local_server(port=0)
+            elif client_secrets.exists():
+                flow = InstalledAppFlow.from_client_secrets_file(
+                    str(client_secrets), YOUTUBE_SCOPES
+                )
+                creds = flow.run_local_server(port=0)
+            else:
+                raise FileNotFoundError(
+                    "YouTube OAuth credentials missing. Provide client_secrets.json or YOUTUBE_CLIENT_SECRETS_JSON."
+                )
         if not token_env:
             token_file.write_text(creds.to_json(), encoding="utf-8")
 

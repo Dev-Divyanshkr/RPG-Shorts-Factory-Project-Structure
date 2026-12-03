@@ -2,6 +2,7 @@ import React from "react";
 import {
   AbsoluteFill,
   Audio,
+  Img,
   Sequence,
   Series,
   interpolate,
@@ -62,11 +63,21 @@ export interface CrowdMember {
   tunicColor: string;
   pose?: ExpressionPose;
   props?: StickProp[];
+  label?: string | null;
 }
 
 export interface BossHud {
   name: string;
   hpPercent: number;
+}
+
+export interface StatCompare {
+  leftTitle: string;
+  leftValue: string;
+  rightTitle: string;
+  rightValue: string;
+  leftTone?: BadgeTone;
+  rightTone?: BadgeTone;
 }
 
 export interface VisualBeat {
@@ -77,9 +88,12 @@ export interface VisualBeat {
   callout?: string | null;
   calloutTone?: BadgeTone;
   calloutStyle?: "impact" | "pill";
+  locationTag?: string | null;
   topLeftTag?: string | null;
   levelTag?: string | null;
   sideNote?: string | null;
+  speechBubble?: string | null;
+  statCompare?: StatCompare | null;
   heroPose?: ExpressionPose;
   heroProps?: StickProp[];
   backpackCount?: number;
@@ -626,40 +640,108 @@ const StageBackdrop: React.FC<{
 
   if (theme === "dungeon") {
     return (
+      <Img
+        src={staticFile("assets/bg_dungeon.svg")}
+        style={{ width: "100%", height: "100%", objectFit: "cover" }}
+      />
+    );
+  }
+
+  if (theme === "capital") {
+    return (
+      <div style={{ position: "relative", width: "100%", height: "100%" }}>
+        <Img
+          src={staticFile("assets/bg_castle.svg")}
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+        />
+        {/* Subtle stone cobblestone overlay along the plaza */}
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
+          <rect x={0} y={1420} width={1080} height={500} fill="#18181B" opacity={0.45} />
+          {[140, 340, 540, 740, 940].map((x) => (
+            <line key={x} x1={x} y1={1420} x2={x + (x - 540) * 0.25} y2={1920} stroke="#09090B" strokeWidth={4} opacity={0.5} />
+          ))}
+        </svg>
+      </div>
+    );
+  }
+
+  if (theme === "graveyard") {
+    return (
+      <div style={{ position: "relative", width: "100%", height: "100%" }}>
+        <Img
+          src={staticFile("assets/bg_forest.svg")}
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+        />
+        <svg viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
+          <rect width="1080" height="1920" fill="#1E1B4B" opacity={0.55} />
+          <circle cx="820" cy="300" r="105" fill="#E0E7FF" opacity={0.22} />
+          <circle cx="820" cy="300" r="76" fill="#EEF2FF" opacity={0.85} />
+          {/* Iron gate & tombstones */}
+          <path d="M 110 1420 V 1260 C 110 1200 190 1200 190 1260 V 1420 Z" fill="#334155" stroke={OUTLINE} strokeWidth={5} />
+          <path d="M 860 1420 V 1240 L 910 1210 L 960 1240 V 1420 Z" fill="#334155" stroke={OUTLINE} strokeWidth={5} />
+          <line x1="885" y1="1290" x2="935" y2="1290" stroke={OUTLINE} strokeWidth={5} />
+          <rect x={0} y={1410} width={1080} height={510} fill="#111827" stroke={OUTLINE} strokeWidth={5} />
+          <ellipse cx="540" cy="1420" rx="520" ry="48" fill="#7E22CE" opacity={0.18} />
+        </svg>
+      </div>
+    );
+  }
+
+  if (theme === "arena") {
+    return (
       <svg viewBox="0 0 1080 1920" style={{ width: "100%", height: "100%" }}>
-        <rect width="1080" height="1920" fill="#16202C" />
-        {[45, 195, 345, 515, 685, 855, 995].map((x) => (
-          <rect key={x} x={x} y={0} width={40} height={1380} fill="#253141" stroke={OUTLINE} strokeWidth={4} />
+        <defs>
+          <linearGradient id="arenaSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#1E293B" />
+            <stop offset="0.55" stopColor="#334155" />
+            <stop offset="1" stopColor="#475569" />
+          </linearGradient>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#arenaSky)" />
+        {/* Tiered Coliseum Stands & Stone Arches */}
+        <rect x={0} y={640} width={1080} height={760} fill="#3F3F46" stroke={OUTLINE} strokeWidth={5} />
+        <rect x={0} y={760} width={1080} height={24} fill="#71717A" stroke={OUTLINE} strokeWidth={3} />
+        {[60, 260, 460, 660, 860].map((x) => (
+          <g key={x}>
+            <path
+              d={`M ${x} 1380 V 960 C ${x} 860 ${x + 160} 860 ${x + 160} 960 V 1380 Z`}
+              fill="#18181B"
+              stroke={OUTLINE}
+              strokeWidth={5}
+            />
+            <polygon
+              points={`${x + 40},660 ${x + 120},660 ${x + 120},820 ${x + 80},850 ${x + 40},820`}
+              fill="#991B1B"
+              stroke={OUTLINE}
+              strokeWidth={4}
+            />
+          </g>
         ))}
-        <rect x={0} y={480} width={1080} height={42} fill="#5C3D28" stroke={OUTLINE} strokeWidth={4} />
-        <rect x={0} y={920} width={1080} height={42} fill="#5C3D28" stroke={OUTLINE} strokeWidth={4} />
-        <rect x={0} y={1380} width={1080} height={540} fill="#1E293B" stroke={OUTLINE} strokeWidth={5} />
+        {/* Battle Sand Ring Floor */}
+        <rect x={0} y={1380} width={1080} height={540} fill="#B48A5A" stroke={OUTLINE} strokeWidth={5} />
+        <ellipse cx="540" cy="1560" rx="460" ry="75" fill="#9A7245" opacity={0.65} />
       </svg>
     );
   }
 
-  const isGraveyard = theme === "graveyard";
-  const skyTop = isGraveyard ? "#1E1B4B" : theme === "capital" ? "#450A0A" : "#C68B4B";
-  const skyBot = isGraveyard ? "#312E81" : theme === "capital" ? "#991B1B" : "#DFAA66";
-  const cliff = isGraveyard ? "#334155" : theme === "capital" ? "#3F1D2B" : "#9E5329";
-  const midCliff = isGraveyard ? "#1E293B" : theme === "capital" ? "#29121B" : "#8E5A31";
-  const floor = isGraveyard ? "#1E293B" : theme === "capital" ? "#27272A" : "#8B542C";
-
+  // Default: rugged desert canyon with layered mesas & drifting haze
   return (
     <svg viewBox="0 0 1080 1920" style={{ width: "100%", height: "100%" }}>
       <defs>
-        <linearGradient id={`bg-${theme}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={skyTop} />
-          <stop offset="1" stopColor={skyBot} />
+        <linearGradient id="bg-canyon" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#7C2D12" />
+          <stop offset="0.55" stopColor="#C2783C" />
+          <stop offset="1" stopColor="#E4AE6A" />
         </linearGradient>
       </defs>
-      <rect width="1080" height="1920" fill={`url(#bg-${theme})`} />
-      <polygon points="160,1380 540,740 920,1380" fill={midCliff} />
-      <polygon points="0,340 140,260 260,540 320,1380 0,1380" fill={cliff} stroke={OUTLINE} strokeWidth={5} />
-      <polygon points="1080,360 940,275 820,560 760,1380 1080,1380" fill={cliff} stroke={OUTLINE} strokeWidth={5} />
+      <rect width="1080" height="1920" fill="url(#bg-canyon)" />
+      <circle cx="820" cy="360" r="95" fill="#FEF08A" opacity={0.28} />
+      <polygon points="120,1380 540,700 960,1380" fill="#7C4622" />
+      <polygon points="0,340 140,260 260,540 320,1380 0,1380" fill="#9E5329" stroke={OUTLINE} strokeWidth={5} />
+      <polygon points="1080,360 940,275 820,560 760,1380 1080,1380" fill="#9E5329" stroke={OUTLINE} strokeWidth={5} />
       <path d="M 110 620 L 136 620 L 144 652 L 102 652 Z" fill="#D97706" stroke={OUTLINE} strokeWidth={3} />
       <path d="M 944 760 L 970 760 L 978 792 L 936 792 Z" fill="#D97706" stroke={OUTLINE} strokeWidth={3} />
-      <rect x={0} y={1380} width={1080} height={540} fill={floor} stroke={OUTLINE} strokeWidth={5} />
+      <rect x={0} y={1380} width={1080} height={540} fill="#8B542C" stroke={OUTLINE} strokeWidth={5} />
     </svg>
   );
 };
@@ -832,6 +914,98 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
         </div>
       ) : null}
 
+      {/* Top-Center Location / Level Pill (Daydreaming Prodigy method) */}
+      {activeBeat?.locationTag ? (
+        <div
+          style={{
+            position: "absolute",
+            top: bossHud ? 185 : 96,
+            left: 48,
+            right: 48,
+            display: "flex",
+            justifyContent: "center",
+            zIndex: 31,
+          }}
+        >
+          <div
+            style={{
+              backgroundColor: "rgba(15, 23, 42, 0.9)",
+              border: "3px solid #F8FAFC",
+              color: "#F8FAFC",
+              borderRadius: 999,
+              padding: "10px 30px",
+              fontSize: 30,
+              fontWeight: 900,
+              letterSpacing: 1.2,
+              textTransform: "uppercase",
+              boxShadow: "0 5px 0 #111111",
+            }}
+          >
+            {activeBeat.locationTag}
+          </div>
+        </div>
+      ) : null}
+
+      {/* Dual Stat / Power Comparison Card (Frame-1 Numerical Contrast) */}
+      {activeBeat?.statCompare ? (
+        <div
+          style={{
+            position: "absolute",
+            top: activeBeat.callout ? 345 : 225,
+            left: 44,
+            right: 44,
+            display: "flex",
+            gap: 18,
+            justifyContent: "center",
+            alignItems: "stretch",
+            zIndex: 31,
+            transform: `scale(${interpolate(calloutPop, [0, 1], [0.88, 1])})`,
+          }}
+        >
+          {[
+            {
+              title: activeBeat.statCompare.leftTitle,
+              value: activeBeat.statCompare.leftValue,
+              color: TONE_COLORS[activeBeat.statCompare.leftTone ?? "neutral"],
+            },
+            {
+              title: activeBeat.statCompare.rightTitle,
+              value: activeBeat.statCompare.rightValue,
+              color: TONE_COLORS[activeBeat.statCompare.rightTone ?? "gold"],
+            },
+          ].map((card, i) => (
+            <div
+              key={i}
+              style={{
+                flex: 1,
+                backgroundColor: "rgba(17, 24, 39, 0.92)",
+                border: `4px solid ${card.color}`,
+                borderRadius: 18,
+                padding: "16px 18px",
+                textAlign: "center",
+                boxShadow: "0 6px 0 #111111",
+              }}
+            >
+              <div style={{ color: "#CBD5E1", fontSize: 22, fontWeight: 900, textTransform: "uppercase" }}>
+                {card.title}
+              </div>
+              <div
+                style={{
+                  color: card.color,
+                  fontSize: 40,
+                  fontWeight: 900,
+                  marginTop: 6,
+                  textTransform: "uppercase",
+                  WebkitTextStroke: "2px #111111",
+                }}
+              >
+                {card.value}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : null}
+
       {/* Top Callout */}
       {activeBeat?.callout ? (
         <div
@@ -900,16 +1074,44 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
                 gap: 0,
               }}
             >
-              {crowd.map((member, idx) => (
-                <div key={idx} style={{ width: 155, height: 185, marginLeft: idx > 0 ? -38 : 0 }}>
-                  <StickCharacter
-                    pose={member.pose ?? "neutral"}
-                    props={member.props ?? []}
-                    tunicColor={member.tunicColor}
-                    walkPhase={action === "walk_waddle" ? beatFrame * 0.4 + idx : 0}
-                  />
-                </div>
-              ))}
+              {crowd.map((member, idx) => {
+                const isKo = member.pose === "knocked_out";
+                const labelTop = (isKo ? 46 : -44) - (idx % 2) * 34;
+                return (
+                  <div
+                    key={idx}
+                    style={{ position: "relative", width: 155, height: 185, marginLeft: idx > 0 ? -24 : 0 }}
+                  >
+                    {member.label ? (
+                      <div
+                        style={{
+                          position: "absolute",
+                          top: labelTop,
+                          left: "50%",
+                          transform: "translateX(-50%)",
+                          backgroundColor: "#18181B",
+                          border: "2px solid #F8FAFC",
+                          color: "#F8FAFC",
+                          borderRadius: 8,
+                          padding: "2px 8px",
+                          fontSize: 18,
+                          fontWeight: 900,
+                          whiteSpace: "nowrap",
+                          zIndex: 25 + (idx % 2),
+                        }}
+                      >
+                        {member.label}
+                      </div>
+                    ) : null}
+                    <StickCharacter
+                      pose={member.pose ?? "neutral"}
+                      props={member.props ?? []}
+                      tunicColor={member.tunicColor}
+                      walkPhase={action === "walk_waddle" ? beatFrame * 0.4 + idx : 0}
+                    />
+                  </div>
+                );
+              })}
             </div>
           ) : null}
 
@@ -990,6 +1192,39 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
               walkPhase={walkPhase}
             />
           </div>
+
+          {/* Speech Bubble */}
+          {activeBeat?.speechBubble ? (
+            <div
+              style={{
+                position: "absolute",
+                top: 560,
+                left: 64,
+                right: 64,
+                display: "flex",
+                justifyContent: "center",
+                zIndex: 29,
+              }}
+            >
+              <div
+                style={{
+                  position: "relative",
+                  backgroundColor: "#FFFFFF",
+                  color: "#111827",
+                  border: "5px solid #18120E",
+                  borderRadius: 24,
+                  padding: "16px 26px",
+                  fontSize: 32,
+                  fontWeight: 900,
+                  maxWidth: 780,
+                  textAlign: "center",
+                  boxShadow: "0 6px 0 #18120E",
+                }}
+              >
+                {activeBeat.speechBubble}
+              </div>
+            </div>
+          ) : null}
 
           {/* Floating Side Note */}
           {activeBeat?.sideNote ? (

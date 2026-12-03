@@ -72,11 +72,21 @@ class CrowdMemberSchema(BaseModel):
     tunicColor: str = "#64748B"
     pose: ExpressionPose = "neutral"
     props: list[StickProp] = Field(default_factory=list)
+    label: str | None = None
 
 
 class BossHudSchema(BaseModel):
     name: str
     hpPercent: int = 100
+
+
+class StatCompareSchema(BaseModel):
+    leftTitle: str
+    leftValue: str
+    rightTitle: str
+    rightValue: str
+    leftTone: BadgeTone = "danger"
+    rightTone: BadgeTone = "gold"
 
 
 class VisualBeatSchema(BaseModel):
@@ -85,9 +95,12 @@ class VisualBeatSchema(BaseModel):
     callout: str | None = None
     calloutTone: BadgeTone = "gold"
     calloutStyle: Literal["impact", "pill"] = "impact"
+    locationTag: str | None = None
     topLeftTag: str | None = None
     levelTag: str | None = None
     sideNote: str | None = None
+    speechBubble: str | None = None
+    statCompare: StatCompareSchema | None = None
     heroPose: ExpressionPose = "neutral"
     heroProps: list[StickProp] = Field(default_factory=list)
     backpackCount: int = 0
@@ -331,8 +344,8 @@ def generate_plan_with_gemini(
     if episode_data:
         target_sec = min(168, int(episode_data.get("target_duration_sec", 160)))
         prompt = f"""
-Write Episode {episode_data['episode']} ("{episode_data['title']}") for the 9:16 vertical YouTube Shorts LitRPG series "The Graveyard Healer".
-CRITICAL LENGTH LIMIT: Target ~{target_sec} seconds (20-26 concise scenes, ~360-420 total words). The final video MUST stay strictly under 3 minutes (180 seconds) for YouTube Shorts.
+Write Episode {episode_data['episode']} ("{episode_data['title']}") for the 9:16 vertical YouTube Shorts & Instagram Reels LitRPG series "The Graveyard Healer".
+CRITICAL LENGTH LIMIT: Target ~{target_sec} seconds (16-22 concise scenes, ~250-350 total words). The final video MUST stay strictly under 3 minutes (180 seconds).
 
 Episode continuity data:
 - Cold-open Hook: {episode_data['hook']}
@@ -341,12 +354,14 @@ Episode continuity data:
 - Stats progression: {json.dumps(episode_data['stats_start'])} -> {json.dumps(episode_data['stats_end'])}
 - Ending Cliffhanger: {episode_data['cliffhanger']}
 
-Style rules:
-- First-person deadpan narration ("I..."), crisp short sentences matching the reference style.
-- Use themes: canyon, dungeon, graveyard, arena, capital, blackout (use blackout on dramatic boss-eye moments).
-- Use visual beats (1-3 per scene, ~2s each): walk_waddle, lunge, knockback, camera_zoom, stat_popup, idle_bob.
-- Use backpackCount (0-6) when carrying party bags, lootBeam=true on DING! drops, bossHud on boss fights, levelTag ("Lv5") on level-ups, and blackoutEyesColor on blackout frames.
-- Include #Shorts in the YouTube description/tags and end the final scene abruptly on the cliffhanger + "Subscribe."
+Viral Packaging Rules (@daydreamingprodigy method):
+- Scene 1 Frame-1 Hook MUST open with a stark numerical/stat contrast, underdog level mismatch, or tiny-cause huge-consequence line (~8-14 words, no slow recap!).
+- Scene 1 beat MUST include `locationTag` (e.g. "CAPITAL SQUARE · LV 61") and `statCompare` (two competing stat cards, e.g. leftTitle/leftValue vs rightTitle/rightValue) so viewers understand the stakes in 1 second.
+- Use rich backgrounds (`capital`, `graveyard`, `arena`, `dungeon`, `canyon`, plus `blackout` on final cliffhanger), overhead `crowd[].label` badges (e.g. "LV 80", "3 S-RANKS"), and punchy `speechBubble` dialogue on 2-4 confrontation scenes.
+- First-person deadpan narration ("I..."), crisp 8-18 word sentences per scene.
+- Use visual beats (1-3 per scene): walk_waddle, lunge, knockback, camera_zoom, stat_popup, idle_bob.
+- Use backpackCount (0-6), lootBeam=true on DING! drops, bossHud on boss fights, levelTag ("Lv65") on level-ups, and blackoutEyesColor on blackout frames.
+- Keep `youtube.title` under 75 characters total ending with `| Ep {episode_data['episode']} #Shorts`, tags strictly RPG/LitRPG (`litrpg`, `rpg`, `animation`, `necromancer`, `stickfigure`, `shorts` — NO unrelated game tags), and end the final scene abruptly on the cliffhanger + "Subscribe."
 """.strip()
     else:
         prompt = f"""
@@ -588,7 +603,7 @@ def build_captions(narration: str, duration_frames: int) -> list[dict[str, objec
     if not words:
         return []
 
-    chunk_size = 4 if len(words) > 7 else 3
+    chunk_size = 3 if len(words) > 4 else 2
     chunks = [" ".join(words[i : i + chunk_size]) for i in range(0, len(words), chunk_size)]
     total_chars = sum(len(c) for c in chunks) or 1
 
@@ -598,7 +613,7 @@ def build_captions(narration: str, duration_frames: int) -> list[dict[str, objec
         if idx == len(chunks) - 1:
             end = duration_frames
         else:
-            span = max(14, round((len(chunk) / total_chars) * duration_frames))
+            span = max(10, round((len(chunk) / total_chars) * duration_frames))
             end = min(duration_frames, cursor + span)
         captions.append({"text": chunk.upper(), "startFrame": cursor, "endFrame": end})
         cursor = end
