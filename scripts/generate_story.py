@@ -36,16 +36,34 @@ MAX_DURATION_SEC = 178.0
 MAX_FRAMES = int(MAX_DURATION_SEC * FPS)
 DEFAULT_VOICE = "en-US-AndrewNeural"
 DEFAULT_RATE = "+5%"
-DEFAULT_ELEVENLABS_VOICE_ID = "JBFqnCBsd6RMkjVDRZzb"
+DEFAULT_ELEVENLABS_VOICE_ID = "pNInz6obpgDQGcFmaJgB"
 DEFAULT_ELEVENLABS_MODEL_ID = "eleven_multilingual_v2"
+DEFAULT_ELEVENLABS_SPEED = 1.08
 DEFAULT_TTS_PROVIDER = "auto"
 DEFAULT_BG_VOLUME = 0.12
 
 BackgroundTheme = Literal[
-    "canyon", "dungeon", "graveyard", "arena", "capital", "blackout"
+    "canyon",
+    "dungeon",
+    "graveyard",
+    "arena",
+    "capital",
+    "blackout",
+    "tavern_hall",
+    "town_street",
+    "cavern_glow",
 ]
 ExpressionPose = Literal[
-    "neutral", "smug", "angry", "scared", "sick", "knocked_out"
+    "neutral",
+    "smug",
+    "angry",
+    "scared",
+    "sick",
+    "knocked_out",
+    "surprised",
+    "asleep",
+    "cocky",
+    "worried",
 ]
 StickProp = Literal[
     "healer_staff",
@@ -60,12 +78,18 @@ StickProp = Literal[
 MonsterKind = Literal[
     "wyvern", "wolf", "skeleton", "colossus", "demon_king", "archon"
 ]
-LootItemKind = Literal["ring", "core", "sword", "key", "crown"]
+LootItemKind = Literal[
+    "ring", "core", "sword", "key", "crown", "broom", "tome", "scroll", "shards", "mystery"
+]
 BeatAction = Literal[
     "idle_bob", "walk_waddle", "lunge", "knockback", "camera_zoom", "stat_popup"
 ]
-BeatSfx = Literal["whoosh", "hit", "ding", "levelup", "bell", "roar"]
+BeatSfx = Literal[
+    "whoosh", "hit", "ding", "levelup", "bell", "roar", "pop", "sparkle", "shock"
+]
 BadgeTone = Literal["danger", "success", "gold", "mana", "neutral"]
+ShotKind = Literal["wide", "closeup", "item_focus", "spotlight"]
+CompanionKind = Literal["wyvern_baby", "soul_cat"]
 
 
 class CrowdMemberSchema(BaseModel):
@@ -102,13 +126,19 @@ class VisualBeatSchema(BaseModel):
     speechBubble: str | None = None
     statCompare: StatCompareSchema | None = None
     heroPose: ExpressionPose = "neutral"
+    endHeroPose: ExpressionPose | None = None
     heroProps: list[StickProp] = Field(default_factory=list)
     backpackCount: int = 0
     lootBeam: bool = False
     lootItem: LootItemKind = "ring"
+    popItem: LootItemKind | None = None
+    popMystery: bool = False
+    shot: ShotKind = "wide"
+    companion: CompanionKind | None = None
     enemyKind: MonsterKind | None = None
     enemyPose: ExpressionPose = "angry"
     crowd: list[CrowdMemberSchema] = Field(default_factory=list)
+    endCrowdPose: ExpressionPose | None = None
     bossHud: BossHudSchema | None = None
     blackoutEyesColor: Literal["gold", "purple"] = "purple"
 
@@ -256,7 +286,52 @@ def ensure_sfx_pack(audio_dir: Path, force: bool = False) -> dict[str, str]:
             samples.append((0.55 * growl + 0.55 * prev) * env * 0.7)
         _write_wav(roar_path, samples, sr)
 
-    # 7. bg_synth.wav (~16s dark synthwave RPG pulse loop matching reference vibe)
+    # 7. pop.wav (~0.09s crisp bubble/item spawn pop)
+    pop_path = audio_dir / "pop.wav"
+    if force or not pop_path.exists():
+        n = int(sr * 0.09)
+        samples = []
+        phase = 0.0
+        for i in range(n):
+            t = i / sr
+            p = i / n
+            freq = 320.0 + 480.0 * (p ** 0.7)
+            phase += 2 * math.pi * freq / sr
+            env = min(1.0, t / 0.003) * math.exp(-26.0 * t)
+            samples.append(math.sin(phase) * env * 0.85)
+        _write_wav(pop_path, samples, sr)
+
+    # 8. sparkle.wav (~0.38s magic shimmer arpeggio)
+    sparkle_path = audio_dir / "sparkle.wav"
+    if force or not sparkle_path.exists():
+        notes = [(0.0, 1046.5), (0.06, 1318.51), (0.12, 1567.98), (0.18, 2093.0)]
+        n = int(sr * 0.38)
+        samples = [0.0] * n
+        for start_s, freq in notes:
+            start_i = int(start_s * sr)
+            for i in range(start_i, n):
+                dt = (i - start_i) / sr
+                env = min(1.0, dt / 0.004) * math.exp(-11.0 * dt)
+                samples[i] += 0.35 * math.sin(2 * math.pi * freq * dt) * env
+        _write_wav(sparkle_path, samples, sr)
+
+    # 9. shock.wav (~0.28s sudden dramatic sub-drop)
+    shock_path = audio_dir / "shock.wav"
+    if force or not shock_path.exists():
+        rng = random.Random(108)
+        n = int(sr * 0.28)
+        samples = []
+        phase = 0.0
+        for i in range(n):
+            t = i / sr
+            freq = 38.0 + 135.0 * math.exp(-12.0 * t)
+            phase += 2 * math.pi * freq / sr
+            env = min(1.0, t / 0.004) * math.exp(-9.0 * t)
+            snap = rng.uniform(-1.0, 1.0) * math.exp(-42.0 * t) * 0.35
+            samples.append((0.78 * math.sin(phase) + snap) * env * 0.85)
+        _write_wav(shock_path, samples, sr)
+
+    # 10. bg_synth.wav (~16s dark synthwave RPG pulse loop matching reference vibe)
     bg_path = audio_dir / "bg_synth.wav"
     if force or not bg_path.exists():
         bpm = 96.0
@@ -316,6 +391,9 @@ def ensure_sfx_pack(audio_dir: Path, force: bool = False) -> dict[str, str]:
         "levelup": "audio/levelup.wav",
         "bell": "audio/bell.wav",
         "roar": "audio/roar.wav",
+        "pop": "audio/pop.wav",
+        "sparkle": "audio/sparkle.wav",
+        "shock": "audio/shock.wav",
         "bg": "audio/bg_synth.wav",
     }
 
@@ -342,10 +420,10 @@ def generate_plan_with_gemini(
 
     client = genai.Client(api_key=api_key)
     if episode_data:
-        target_sec = min(168, int(episode_data.get("target_duration_sec", 160)))
+        target_sec = min(46, max(40, int(episode_data.get("target_duration_sec", 44))))
         prompt = f"""
 Write Episode {episode_data['episode']} ("{episode_data['title']}") for the 9:16 vertical YouTube Shorts & Instagram Reels LitRPG series "The Graveyard Healer".
-CRITICAL LENGTH LIMIT: Target ~{target_sec} seconds (16-22 concise scenes, ~250-350 total words). The final video MUST stay strictly under 3 minutes (180 seconds).
+CRITICAL LENGTH LIMIT: Target ~{target_sec} seconds (10-13 punchy scenes, ~115-145 total words). Keep total video fast-paced around 40-46 seconds (strictly < 180s).
 
 Episode continuity data:
 - Cold-open Hook: {episode_data['hook']}
@@ -354,19 +432,19 @@ Episode continuity data:
 - Stats progression: {json.dumps(episode_data['stats_start'])} -> {json.dumps(episode_data['stats_end'])}
 - Ending Cliffhanger: {episode_data['cliffhanger']}
 
-Viral Packaging Rules (@daydreamingprodigy method):
-- Scene 1 Frame-1 Hook MUST open with a stark numerical/stat contrast, underdog level mismatch, or tiny-cause huge-consequence line (~8-14 words, no slow recap!).
-- Scene 1 beat MUST include `locationTag` (e.g. "CAPITAL SQUARE · LV 61") and `statCompare` (two competing stat cards, e.g. leftTitle/leftValue vs rightTitle/rightValue) so viewers understand the stakes in 1 second.
-- Use rich backgrounds (`capital`, `graveyard`, `arena`, `dungeon`, `canyon`, plus `blackout` on final cliffhanger), overhead `crowd[].label` badges (e.g. "LV 80", "3 S-RANKS"), and punchy `speechBubble` dialogue on 2-4 confrontation scenes.
-- First-person deadpan narration ("I..."), crisp 8-18 word sentences per scene.
-- Use visual beats (1-3 per scene): walk_waddle, lunge, knockback, camera_zoom, stat_popup, idle_bob.
-- Use backpackCount (0-6), lootBeam=true on DING! drops, bossHud on boss fights, levelTag ("Lv65") on level-ups, and blackoutEyesColor on blackout frames.
-- Keep `youtube.title` under 75 characters total ending with `| Ep {episode_data['episode']} #Shorts`, tags strictly RPG/LitRPG (`litrpg`, `rpg`, `animation`, `necromancer`, `stickfigure`, `shorts` — NO unrelated game tags), and end the final scene abruptly on the cliffhanger + "Subscribe."
+Viral Packaging Rules (@daydreamingprodigy + Top LitRPG Shorts Trends):
+- Scene 1 Cold-Open ("10-Word Trap"): Open IN MEDIA RES in 4-8 spoken words with immediate action, humiliation-to-reversal, or `shot="item_focus"` mystery item (`popItem` + `popMystery=true` + `sfx="pop"`). Include `locationTag` (e.g. "CAPITAL SQUARE · LV 61") and `statCompare` on high-contrast beat 1.
+- Vary `shot` across scenes (`wide`, `closeup`, `item_focus`, `spotlight`) so framing swaps every 2-3 seconds.
+- Use `endHeroPose` (and `endCrowdPose`) to flip character facial expression at the end of reaction scenes (`neutral` -> `cocky`/`surprised`/`angry`/`worried`/`asleep`) synced with `pop` SFX.
+- Use `popItem` (`ring`, `core`, `sword`, `key`, `crown`, `broom`, `tome`, `scroll`, `shards`, `mystery`) + `sfx="pop"` or `"sparkle"` when items/magic appear, `sfx="shock"` on betrayal/freeze frames, and `companion="wyvern_baby"` alongside Kael on hero shots.
+- Use rich backgrounds (`capital`, `graveyard`, `cavern_glow`, `town_street`, `tavern_hall`, `arena`, `dungeon`, `canyon`, plus `blackout` on cliffhanger), `crowd[].label` badges, and `speechBubble` dialogue.
+- High-energy action narration ("I..."), crisp 6-14 word lines with zero filler.
+- Title Rule (CRITICAL): Keep `youtube.title` under 60 characters total with an Action/Power humiliation-reversal hook BEFORE `| Ep {episode_data['episode']} #Shorts` (NO `"Why Did..."` riddle titles, NO unrelated tags like `#gta`/`#twitch` — tags strictly `["litrpg", "rpg", "animation", "necromancer", "stickfigure", "shorts"]`). End abruptly on the cliffhanger + "Subscribe."
 """.strip()
     else:
         prompt = f"""
-Write a 6-scene 9:16 YouTube Shorts deadpan LitRPG animated video (strictly under 3 minutes) in first-person ("I...") about: "{topic}".
-Use stick-figure poses (neutral, smug, angry, scared, sick, knocked_out), props (healer_staff, necromancer_hood, headband, crown, sword, dagger, glowing_purple_eye, glowing_aura), backpackCount, lootBeam, and micro-SFX (whoosh, hit, ding, levelup, bell, roar). Include #Shorts in YouTube metadata.
+Write an 8-scene 42-second 9:16 YouTube Shorts high-energy LitRPG animated video in first-person ("I...") about: "{topic}".
+Vary `shot` (`wide`, `closeup`, `item_focus`, `spotlight`), use `endHeroPose` expression flips, `popItem` + `sfx="pop"`/`"sparkle"`/`"shock"`, `companion="wyvern_baby"`, and rich backgrounds (`capital`, `graveyard`, `cavern_glow`, `town_street`, `tavern_hall`). Include `#Shorts` and keep title under 60 chars.
 """.strip()
 
     response = client.models.generate_content(
@@ -528,14 +606,16 @@ def _synthesize_elevenlabs_sync(
         "Content-Type": "application/json",
         "Accept": "audio/mpeg",
     }
+    speed = float(os.getenv("ELEVENLABS_SPEED", str(DEFAULT_ELEVENLABS_SPEED)))
     payload = {
         "text": text,
         "model_id": model_id,
         "voice_settings": {
-            "stability": 0.55,
-            "similarity_boost": 0.78,
-            "style": 0.15,
+            "stability": 0.35,
+            "similarity_boost": 0.80,
+            "style": 0.55,
             "use_speaker_boost": True,
+            "speed": speed,
         },
     }
     resp = requests.post(url, headers=headers, json=payload, timeout=45)
@@ -641,6 +721,8 @@ def align_micro_beats(
         second = dict(raw_beats[0])
         second["action"] = "camera_zoom" if first.get("action") != "camera_zoom" else "idle_bob"
         second["sfx"] = None
+        first.pop("endHeroPose", None)
+        first.pop("endCrowdPose", None)
         raw_beats = [first, second]
 
     count = len(raw_beats)
@@ -650,6 +732,8 @@ def align_micro_beats(
     for idx, beat in enumerate(raw_beats):
         end = duration_frames if idx == count - 1 else cursor + step
         entry = dict(beat)
+        if not entry.get("sfx") and (entry.get("popItem") or entry.get("speechBubble")):
+            entry["sfx"] = "pop"
         entry["startFrame"] = cursor
         entry["endFrame"] = end
         aligned.append(entry)
@@ -723,7 +807,7 @@ async def sync_existing_story(
             )
             scene["audio"] = f"audio/{scene_id}.mp3"
 
-        duration_frames = max(30, math.ceil((audio_sec + 0.18) * fps))
+        duration_frames = max(24, math.ceil((audio_sec + 0.08) * fps))
         scene["durationInFrames"] = duration_frames
         scene["captions"] = build_captions(narration, duration_frames)
         scene["beats"] = align_micro_beats(scene.get("beats"), duration_frames)
@@ -891,7 +975,7 @@ async def generate_story(
             )
             audio_rel = f"audio/{scene_id}.mp3"
 
-        duration_frames = max(30, math.ceil((audio_sec + 0.18) * FPS))
+        duration_frames = max(24, math.ceil((audio_sec + 0.08) * FPS))
         beats_raw = [b.model_dump() for b in scene.beats]
         scenes_out.append(
             {

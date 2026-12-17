@@ -19,14 +19,21 @@ export type BackgroundTheme =
   | "graveyard"
   | "arena"
   | "capital"
-  | "blackout";
+  | "blackout"
+  | "tavern_hall"
+  | "town_street"
+  | "cavern_glow";
 export type ExpressionPose =
   | "neutral"
   | "smug"
   | "angry"
   | "scared"
   | "sick"
-  | "knocked_out";
+  | "knocked_out"
+  | "surprised"
+  | "asleep"
+  | "cocky"
+  | "worried";
 export type StickProp =
   | "healer_staff"
   | "necromancer_hood"
@@ -43,7 +50,17 @@ export type MonsterKind =
   | "colossus"
   | "demon_king"
   | "archon";
-export type LootItemKind = "ring" | "core" | "sword" | "key" | "crown";
+export type LootItemKind =
+  | "ring"
+  | "core"
+  | "sword"
+  | "key"
+  | "crown"
+  | "broom"
+  | "tome"
+  | "scroll"
+  | "shards"
+  | "mystery";
 export type BeatAction =
   | "idle_bob"
   | "walk_waddle"
@@ -51,7 +68,18 @@ export type BeatAction =
   | "knockback"
   | "camera_zoom"
   | "stat_popup";
-export type BeatSfx = "whoosh" | "hit" | "ding" | "levelup" | "bell" | "roar";
+export type BeatSfx =
+  | "whoosh"
+  | "hit"
+  | "ding"
+  | "levelup"
+  | "bell"
+  | "roar"
+  | "pop"
+  | "sparkle"
+  | "shock";
+export type ShotKind = "wide" | "closeup" | "item_focus" | "spotlight";
+export type CompanionKind = "wyvern_baby" | "soul_cat";
 
 export interface CaptionChunk {
   text: string;
@@ -95,13 +123,19 @@ export interface VisualBeat {
   speechBubble?: string | null;
   statCompare?: StatCompare | null;
   heroPose?: ExpressionPose;
+  endHeroPose?: ExpressionPose | null;
   heroProps?: StickProp[];
   backpackCount?: number;
   lootBeam?: boolean;
   lootItem?: LootItemKind;
+  popItem?: LootItemKind | null;
+  popMystery?: boolean;
+  shot?: ShotKind;
+  companion?: CompanionKind | null;
   enemyKind?: MonsterKind | null;
   enemyPose?: ExpressionPose;
   crowd?: CrowdMember[];
+  endCrowdPose?: ExpressionPose | null;
   bossHud?: BossHud | null;
   blackoutEyesColor?: "gold" | "purple";
 }
@@ -200,6 +234,42 @@ function renderMouth(pose: ExpressionPose, cx: number, cy: number): React.ReactN
           fill="none"
         />
       );
+    case "surprised":
+      return (
+        <ellipse
+          cx={cx}
+          cy={cy + 4}
+          rx={9}
+          ry={11}
+          stroke={OUTLINE}
+          strokeWidth={3.5}
+          fill="#18120E"
+        />
+      );
+    case "asleep":
+      return (
+        <circle cx={cx} cy={cy + 3} r={5} stroke={OUTLINE} strokeWidth={3} fill="#FDBA74" />
+      );
+    case "cocky":
+      return (
+        <path
+          d={`M ${cx - 10} ${cy + 2} Q ${cx + 2} ${cy + 10} ${cx + 15} ${cy - 5}`}
+          stroke={OUTLINE}
+          strokeWidth={4}
+          strokeLinecap="round"
+          fill="none"
+        />
+      );
+    case "worried":
+      return (
+        <path
+          d={`M ${cx - 11} ${cy + 6} Q ${cx} ${cy - 2} ${cx + 11} ${cy + 6}`}
+          stroke={OUTLINE}
+          strokeWidth={3.5}
+          strokeLinecap="round"
+          fill="none"
+        />
+      );
     case "neutral":
     default:
       return (
@@ -233,12 +303,58 @@ function renderEyes(
     );
   }
 
+  if (pose === "asleep") {
+    return (
+      <g>
+        <path d={`M ${cx - 21} ${cy} Q ${cx - 14} ${cy + 7} ${cx - 7} ${cy}`} stroke={OUTLINE} strokeWidth={3.5} strokeLinecap="round" fill="none" />
+        <path d={`M ${cx + 7} ${cy} Q ${cx + 14} ${cy + 7} ${cx + 21} ${cy}`} stroke={OUTLINE} strokeWidth={3.5} strokeLinecap="round" fill="none" />
+        <text x={cx + 34} y={cy - 24} fill="#F8FAFC" stroke={OUTLINE} strokeWidth={2} fontSize={22} fontWeight={900}>Z</text>
+        <text x={cx + 50} y={cy - 44} fill="#C084FC" stroke={OUTLINE} strokeWidth={2} fontSize={26} fontWeight={900}>z</text>
+      </g>
+    );
+  }
+
+  if (pose === "surprised") {
+    return (
+      <g>
+        <circle cx={cx - 14} cy={cy - 2} r={10.5} fill="#FFFFFF" stroke={OUTLINE} strokeWidth={3} />
+        <circle cx={cx - 14} cy={cy - 2} r={3.5} fill={OUTLINE} />
+        {glowingPurpleEye ? (
+          <>
+            <circle cx={cx + 14} cy={cy - 2} r={14} fill="#A855F7" opacity={0.4} />
+            <circle cx={cx + 14} cy={cy - 2} r={10.5} fill="#F3E8FF" stroke="#9333EA" strokeWidth={3} />
+            <circle cx={cx + 14} cy={cy - 2} r={4} fill="#6B21A8" />
+          </>
+        ) : (
+          <>
+            <circle cx={cx + 14} cy={cy - 2} r={10.5} fill="#FFFFFF" stroke={OUTLINE} strokeWidth={3} />
+            <circle cx={cx + 14} cy={cy - 2} r={3.5} fill={OUTLINE} />
+          </>
+        )}
+        <line x1={cx - 30} y1={cy - 22} x2={cx - 24} y2={cy - 14} stroke="#FACC15" strokeWidth={4} strokeLinecap="round" />
+        <line x1={cx + 30} y1={cy - 22} x2={cx + 24} y2={cy - 14} stroke="#FACC15" strokeWidth={4} strokeLinecap="round" />
+      </g>
+    );
+  }
+
   return (
     <g>
       {pose === "angry" ? (
         <g stroke={OUTLINE} strokeWidth={3.5} strokeLinecap="round">
           <line x1={cx - 22} y1={cy - 12} x2={cx - 8} y2={cy - 6} />
           <line x1={cx + 22} y1={cy - 12} x2={cx + 8} y2={cy - 6} />
+        </g>
+      ) : null}
+      {pose === "worried" ? (
+        <g stroke={OUTLINE} strokeWidth={3.2} strokeLinecap="round">
+          <line x1={cx - 22} y1={cy - 8} x2={cx - 8} y2={cy - 13} />
+          <line x1={cx + 22} y1={cy - 8} x2={cx + 8} y2={cy - 13} />
+        </g>
+      ) : null}
+      {pose === "cocky" ? (
+        <g stroke={OUTLINE} strokeWidth={3.5} strokeLinecap="round">
+          <line x1={cx - 22} y1={cy - 11} x2={cx - 7} y2={cy - 9} />
+          <line x1={cx + 7} y1={cy - 13} x2={cx + 22} y2={cy - 8} />
         </g>
       ) : null}
       <circle cx={cx - 14} cy={cy} r={4.5} fill={OUTLINE} />
@@ -250,7 +366,7 @@ function renderEyes(
       ) : (
         <circle cx={cx + 14} cy={cy} r={4.5} fill={OUTLINE} />
       )}
-      {pose === "scared" ? (
+      {pose === "scared" || pose === "worried" ? (
         <path
           d={`M ${cx + 32} ${cy - 16} Q ${cx + 39} ${cy - 4} ${cx + 32} ${cy + 3} Q ${cx + 25} ${cy - 4} ${cx + 32} ${cy - 16} Z`}
           fill="#60A5FA"
@@ -595,10 +711,11 @@ const MonsterSprite: React.FC<{ kind: MonsterKind; pose: ExpressionPose }> = ({
   );
 };
 
-const LootItemIcon: React.FC<{ item: LootItemKind }> = ({ item }) => {
+const LootItemIcon: React.FC<{ item: LootItemKind; size?: number }> = ({ item, size = 92 }) => {
+  const style = { width: size, height: size };
   if (item === "core") {
     return (
-      <svg viewBox="0 0 100 100" style={{ width: 92, height: 92 }}>
+      <svg viewBox="0 0 100 100" style={style}>
         <polygon points="50,8 88,50 50,92 12,50" fill="#A855F7" stroke={OUTLINE} strokeWidth={5} />
         <polygon points="50,24 72,50 50,76 28,50" fill="#E9D5FF" />
       </svg>
@@ -606,16 +723,116 @@ const LootItemIcon: React.FC<{ item: LootItemKind }> = ({ item }) => {
   }
   if (item === "crown") {
     return (
-      <svg viewBox="0 0 100 100" style={{ width: 92, height: 92 }}>
+      <svg viewBox="0 0 100 100" style={style}>
         <polygon points="14,78 18,30 38,54 50,22 62,54 82,30 86,78" fill="#FACC15" stroke={OUTLINE} strokeWidth={5} />
       </svg>
     );
   }
+  if (item === "sword") {
+    return (
+      <svg viewBox="0 0 100 100" style={style}>
+        <g transform="rotate(30 50 50)">
+          <polygon points="50,8 60,24 57,68 43,68 40,24" fill="#99F6E4" stroke={OUTLINE} strokeWidth={4} />
+          <rect x="34" y="68" width="32" height="8" rx="3" fill="#FACC15" stroke={OUTLINE} strokeWidth={3.5} />
+          <rect x="45" y="76" width="10" height="16" rx="2" fill="#78350F" stroke={OUTLINE} strokeWidth={3.5} />
+        </g>
+      </svg>
+    );
+  }
+  if (item === "key") {
+    return (
+      <svg viewBox="0 0 100 100" style={style}>
+        <circle cx="34" cy="50" r="18" fill="#FACC15" stroke={OUTLINE} strokeWidth={4} />
+        <circle cx="34" cy="50" r="7" fill="#18120E" />
+        <rect x="52" y="45" width="34" height="10" rx="3" fill="#FACC15" stroke={OUTLINE} strokeWidth={4} />
+        <rect x="70" y="55" width="8" height="12" fill="#FACC15" stroke={OUTLINE} strokeWidth={3} />
+      </svg>
+    );
+  }
+  if (item === "broom") {
+    return (
+      <svg viewBox="0 0 100 100" style={style}>
+        <line x1="20" y1="84" x2="78" y2="16" stroke="#92400E" strokeWidth={8} strokeLinecap="round" />
+        <line x1="20" y1="84" x2="78" y2="16" stroke={OUTLINE} strokeWidth={3} strokeLinecap="round" />
+        <polygon points="10,72 34,94 46,74 28,58" fill="#FACC15" stroke={OUTLINE} strokeWidth={4} />
+      </svg>
+    );
+  }
+  if (item === "tome") {
+    return (
+      <svg viewBox="0 0 100 100" style={style}>
+        <rect x="18" y="22" width="64" height="58" rx="8" fill="#6D28D9" stroke={OUTLINE} strokeWidth={4} />
+        <line x1="50" y1="24" x2="50" y2="78" stroke="#F8FAFC" strokeWidth={4} />
+        <circle cx="34" cy="48" r="7" fill="#FACC15" />
+        <circle cx="66" cy="48" r="7" fill="#38BDF8" />
+      </svg>
+    );
+  }
+  if (item === "scroll") {
+    return (
+      <svg viewBox="0 0 100 100" style={style}>
+        <rect x="24" y="26" width="52" height="48" rx="6" fill="#FEF3C7" stroke={OUTLINE} strokeWidth={4} />
+        <rect x="18" y="20" width="64" height="10" rx="5" fill="#D97706" stroke={OUTLINE} strokeWidth={3.5} />
+        <rect x="18" y="70" width="64" height="10" rx="5" fill="#D97706" stroke={OUTLINE} strokeWidth={3.5} />
+        <line x1="34" y1="44" x2="66" y2="44" stroke="#DC2626" strokeWidth={4} strokeLinecap="round" />
+        <line x1="34" y1="56" x2="58" y2="56" stroke="#DC2626" strokeWidth={4} strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (item === "shards") {
+    return (
+      <svg viewBox="0 0 100 100" style={style}>
+        <polygon points="34,18 48,46 36,80 20,48" fill="#4ADE80" stroke={OUTLINE} strokeWidth={4} />
+        <polygon points="66,22 82,52 64,84 50,52" fill="#38BDF8" stroke={OUTLINE} strokeWidth={4} />
+      </svg>
+    );
+  }
+  if (item === "mystery") {
+    return (
+      <svg viewBox="0 0 100 100" style={style}>
+        <rect x="16" y="22" width="68" height="62" rx="14" fill="#1E1B4B" stroke="#FACC15" strokeWidth={5} />
+        <text x="50" y="68" textAnchor="middle" fill="#FACC15" stroke={OUTLINE} strokeWidth={2} fontSize="46" fontWeight="900">?</text>
+      </svg>
+    );
+  }
   return (
-    <svg viewBox="0 0 100 100" style={{ width: 92, height: 92 }}>
+    <svg viewBox="0 0 100 100" style={style}>
       <circle cx="50" cy="56" r="28" fill="none" stroke="#CBD5E1" strokeWidth={12} />
       <circle cx="50" cy="56" r="28" fill="none" stroke={OUTLINE} strokeWidth={4} />
       <polygon points="50,12 66,28 50,42 34,28" fill="#38BDF8" stroke={OUTLINE} strokeWidth={4} />
+    </svg>
+  );
+};
+
+const CompanionSprite: React.FC<{ kind: CompanionKind; bobPhase: number }> = ({
+  kind,
+  bobPhase,
+}) => {
+  const dy = Math.sin(bobPhase) * 10;
+  if (kind === "soul_cat") {
+    return (
+      <svg viewBox="0 0 120 120" style={{ width: "100%", height: "100%", transform: `translateY(${dy}px)` }}>
+        <ellipse cx="60" cy="68" rx="34" ry="30" fill="#FACC15" opacity={0.26} />
+        <polygon points="34,42 28,16 50,32" fill="#FDE047" stroke={OUTLINE} strokeWidth={4} />
+        <polygon points="86,42 92,16 70,32" fill="#FDE047" stroke={OUTLINE} strokeWidth={4} />
+        <circle cx="60" cy="58" r="26" fill="#FDE047" stroke={OUTLINE} strokeWidth={4} />
+        <circle cx="50" cy="54" r="4" fill={OUTLINE} />
+        <circle cx="70" cy="54" r="4" fill={OUTLINE} />
+        <path d="M 54 64 Q 60 69 66 64" stroke={OUTLINE} strokeWidth={3} fill="none" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 140 120" style={{ width: "100%", height: "100%", transform: `translateY(${dy}px)` }}>
+      <ellipse cx="70" cy="64" rx="44" ry="34" fill="#A855F7" opacity={0.22} />
+      <path d="M 50 56 L 14 26 L 26 68 Z" fill="#7E22CE" stroke={OUTLINE} strokeWidth={4} />
+      <path d="M 90 56 L 126 26 L 114 68 Z" fill="#7E22CE" stroke={OUTLINE} strokeWidth={4} />
+      <ellipse cx="70" cy="66" rx="26" ry="22" fill="#60A5FA" stroke={OUTLINE} strokeWidth={4} />
+      <polygon points="56,36 46,14 66,30" fill="#E2E8F0" stroke={OUTLINE} strokeWidth={3.5} />
+      <polygon points="84,36 94,14 74,30" fill="#E2E8F0" stroke={OUTLINE} strokeWidth={3.5} />
+      <circle cx="70" cy="48" r="20" fill="#60A5FA" stroke={OUTLINE} strokeWidth={4} />
+      <circle cx="62" cy="46" r="4.5" fill="#C084FC" stroke={OUTLINE} strokeWidth={2} />
+      <circle cx="78" cy="46" r="4.5" fill="#C084FC" stroke={OUTLINE} strokeWidth={2} />
     </svg>
   );
 };
@@ -724,6 +941,71 @@ const StageBackdrop: React.FC<{
     );
   }
 
+  if (theme === "tavern_hall") {
+    return (
+      <svg viewBox="0 0 1080 1920" style={{ width: "100%", height: "100%" }}>
+        <rect width="1080" height="1920" fill="#3B2314" />
+        {[120, 340, 560, 780, 960].map((x) => (
+          <rect key={x} x={x} y={0} width={36} height={1380} fill="#2A170C" stroke={OUTLINE} strokeWidth={4} />
+        ))}
+        {/* Hanging lantern & wall sconces */}
+        <circle cx="240" cy="520" r="95" fill="#F59E0B" opacity={0.22} />
+        <rect x="224" y="480" width="32" height="58" rx="6" fill="#FDE047" stroke={OUTLINE} strokeWidth={4} />
+        <circle cx="840" cy="520" r="95" fill="#F59E0B" opacity={0.22} />
+        <rect x="824" y="480" width="32" height="58" rx="6" fill="#FDE047" stroke={OUTLINE} strokeWidth={4} />
+        <rect x={0} y={1380} width={1080} height={540} fill="#5C361E" stroke={OUTLINE} strokeWidth={5} />
+        <rect x={90} y={1310} width={900} height={74} rx={10} fill="#784626" stroke={OUTLINE} strokeWidth={5} />
+      </svg>
+    );
+  }
+
+  if (theme === "town_street") {
+    return (
+      <svg viewBox="0 0 1080 1920" style={{ width: "100%", height: "100%" }}>
+        <rect width="1080" height="1920" fill="#B68B59" />
+        <circle cx="820" cy="300" r="88" fill="#FEF08A" opacity={0.75} />
+        {/* Cottages */}
+        <rect x="40" y="920" width="280" height="460" fill="#D6C29F" stroke={OUTLINE} strokeWidth={5} />
+        <polygon points="10,920 180,760 350,920" fill="#7C2D12" stroke={OUTLINE} strokeWidth={5} />
+        <rect x="740" y="880" width="300" height="500" fill="#D6C29F" stroke={OUTLINE} strokeWidth={5} />
+        <polygon points="710,880 890,710 1070,880" fill="#7C2D12" stroke={OUTLINE} strokeWidth={5} />
+        {/* Pennant line */}
+        <line x1="0" y1="620" x2="1080" y2="620" stroke={OUTLINE} strokeWidth={4} />
+        {[120, 260, 400, 540, 680, 820, 960].map((x, idx) => (
+          <polygon
+            key={x}
+            points={`${x - 36},620 ${x + 36},620 ${x},685`}
+            fill={["#EF4444", "#FACC15", "#38BDF8", "#A855F7"][idx % 4]}
+            stroke={OUTLINE}
+            strokeWidth={3.5}
+          />
+        ))}
+        <rect x={0} y={1380} width={1080} height={540} fill="#785A3C" stroke={OUTLINE} strokeWidth={5} />
+      </svg>
+    );
+  }
+
+  if (theme === "cavern_glow") {
+    return (
+      <svg viewBox="0 0 1080 1920" style={{ width: "100%", height: "100%" }}>
+        <defs>
+          <linearGradient id="cavSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#090D16" />
+            <stop offset="0.6" stopColor="#1E293B" />
+            <stop offset="1" stopColor="#0F172A" />
+          </linearGradient>
+        </defs>
+        <rect width="1080" height="1920" fill="url(#cavSky)" />
+        <polygon points="180,0 240,260 310,0" fill="#334155" stroke={OUTLINE} strokeWidth={4} />
+        <polygon points="720,0 790,300 860,0" fill="#334155" stroke={OUTLINE} strokeWidth={4} />
+        <polygon points="80,1380 140,1080 210,1380" fill="#38BDF8" opacity={0.75} stroke={OUTLINE} strokeWidth={4} />
+        <polygon points="850,1380 920,1020 990,1380" fill="#A855F7" opacity={0.75} stroke={OUTLINE} strokeWidth={4} />
+        <ellipse cx="540" cy="1380" rx="460" ry="70" fill="#38BDF8" opacity={0.14} />
+        <rect x={0} y={1380} width={1080} height={540} fill="#1E293B" stroke={OUTLINE} strokeWidth={5} />
+      </svg>
+    );
+  }
+
   // Default: rugged desert canyon with layered mesas & drifting haze
   return (
     <svg viewBox="0 0 1080 1920" style={{ width: "100%", height: "100%" }}>
@@ -810,7 +1092,14 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
   });
 
   const theme = scene.theme ?? "canyon";
-  const heroPose = activeBeat?.heroPose ?? "neutral";
+  const shot = activeBeat?.shot ?? "wide";
+  const beatIdx = activeBeat ? scene.beats.indexOf(activeBeat) : 0;
+  const flipAt = Math.floor(beatDur * 0.62);
+  const isEndPhase = beatFrame >= flipAt;
+  const heroPose =
+    isEndPhase && activeBeat?.endHeroPose
+      ? activeBeat.endHeroPose
+      : activeBeat?.heroPose ?? "neutral";
   const heroProps = activeBeat?.heroProps ?? ["healer_staff"];
   const backpackCount = activeBeat?.backpackCount ?? 0;
   const enemyKind = activeBeat?.enemyKind ?? null;
@@ -818,6 +1107,24 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
   const crowd = activeBeat?.crowd ?? [];
   const bossHud = activeBeat?.bossHud ?? null;
   const isBlackout = theme === "blackout";
+  const endFlipBump =
+    isEndPhase && (activeBeat?.endHeroPose || activeBeat?.endCrowdPose)
+      ? spring({
+          frame: Math.max(0, beatFrame - flipAt),
+          fps,
+          config: { damping: 10, stiffness: 260 },
+        })
+      : 1;
+  const endFlipScale =
+    isEndPhase && (activeBeat?.endHeroPose || activeBeat?.endCrowdPose)
+      ? interpolate(endFlipBump, [0, 1], [1.14, 1.0])
+      : 1;
+  const popItemScale =
+    activeBeat?.popItem && beatIdx === 0
+      ? spring({ frame: beatFrame, fps, config: { damping: 10, stiffness: 250 } })
+      : 1;
+  const shotScale = shot === "closeup" ? 1.62 : shot === "item_focus" ? 1.12 : 1.0;
+  const shotTranslateY = shot === "closeup" ? -120 : 0;
 
   return (
     <AbsoluteFill
@@ -827,29 +1134,47 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
       }}
     >
       {/* Background */}
-      <AbsoluteFill style={{ transform: `scale(${stageScale})` }}>
+      <AbsoluteFill style={{ transform: `scale(${stageScale * (shot === "closeup" ? 1.15 : 1)})` }}>
         <StageBackdrop
           theme={theme}
           blackoutEyesColor={activeBeat?.blackoutEyesColor}
         />
       </AbsoluteFill>
 
-      {/* Voiceover + Micro-SFX */}
+      {/* Spotlight Vignette */}
+      {shot === "spotlight" && !isBlackout ? (
+        <AbsoluteFill
+          style={{
+            background:
+              "radial-gradient(circle at 50% 52%, rgba(0,0,0,0) 24%, rgba(0,0,0,0.78) 68%)",
+            zIndex: 17,
+          }}
+        />
+      ) : null}
+
+      {/* Voiceover + Micro-SFX + End-of-Frame Flip Pop */}
       {scene.audio ? <Audio src={staticFile(scene.audio)} volume={1} /> : null}
-      {scene.beats.map((beat, idx) =>
-        beat.sfx ? (
-          <Sequence
-            key={`${scene.id}-sfx-${idx}`}
-            from={beat.startFrame}
-            durationInFrames={Math.max(15, beat.endFrame - beat.startFrame)}
-          >
-            <Audio
-              src={staticFile(`audio/${beat.sfx}.wav`)}
-              volume={beat.sfx === "whoosh" ? 0.42 : 0.65}
-            />
-          </Sequence>
-        ) : null
-      )}
+      {scene.beats.map((beat, idx) => {
+        const dur = Math.max(15, beat.endFrame - beat.startFrame);
+        const flipOffset = beat.startFrame + Math.floor(dur * 0.62);
+        return (
+          <React.Fragment key={`${scene.id}-sfx-${idx}`}>
+            {beat.sfx ? (
+              <Sequence from={beat.startFrame} durationInFrames={dur}>
+                <Audio
+                  src={staticFile(`audio/${beat.sfx}.wav`)}
+                  volume={beat.sfx === "whoosh" ? 0.42 : beat.sfx === "pop" ? 0.72 : 0.65}
+                />
+              </Sequence>
+            ) : null}
+            {beat.endHeroPose || beat.endCrowdPose ? (
+              <Sequence from={flipOffset} durationInFrames={Math.max(12, beat.endFrame - flipOffset)}>
+                <Audio src={staticFile("audio/pop.wav")} volume={0.72} />
+              </Sequence>
+            ) : null}
+          </React.Fragment>
+        );
+      })}
 
       {/* Top-Left Tag (e.g. 100% or CP: 12) */}
       {activeBeat?.topLeftTag ? (
@@ -1059,12 +1384,13 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
           style={{
             position: "absolute",
             inset: 0,
-            transform: `scale(${stageScale})`,
+            transform: `translateY(${shotTranslateY}px) scale(${stageScale * shotScale})`,
+            transformOrigin: "50% 62%",
             zIndex: 18,
           }}
         >
           {/* Crowd Row on Left */}
-          {crowd.length > 0 ? (
+          {crowd.length > 0 && shot !== "closeup" && shot !== "item_focus" ? (
             <div
               style={{
                 position: "absolute",
@@ -1075,7 +1401,11 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
               }}
             >
               {crowd.map((member, idx) => {
-                const isKo = member.pose === "knocked_out";
+                const crowdPose =
+                  isEndPhase && activeBeat?.endCrowdPose
+                    ? activeBeat.endCrowdPose
+                    : member.pose ?? "neutral";
+                const isKo = crowdPose === "knocked_out";
                 const labelTop = (isKo ? 46 : -44) - (idx % 2) * 34;
                 return (
                   <div
@@ -1104,7 +1434,7 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
                       </div>
                     ) : null}
                     <StickCharacter
-                      pose={member.pose ?? "neutral"}
+                      pose={crowdPose}
                       props={member.props ?? []}
                       tunicColor={member.tunicColor}
                       walkPhase={action === "walk_waddle" ? beatFrame * 0.4 + idx : 0}
@@ -1112,6 +1442,56 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
                   </div>
                 );
               })}
+            </div>
+          ) : null}
+
+          {/* Pop-In Mystery / Item Prop (Centerpiece on item_focus, or beside Hero) */}
+          {activeBeat?.popItem ? (
+            <div
+              style={{
+                position: "absolute",
+                left: shot === "item_focus" ? "50%" : "68%",
+                bottom: shot === "item_focus" ? 640 : 760,
+                transform: `translate(-50%, ${Math.sin(beatFrame * 0.2) * 8}px) scale(${interpolate(
+                  popItemScale,
+                  [0, 1],
+                  [0.55, shot === "item_focus" ? 1.08 : 1.0]
+                )})`,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                zIndex: 28,
+              }}
+            >
+              {shot === "item_focus" ? (
+                <div
+                  style={{
+                    position: "absolute",
+                    width: 440,
+                    height: 440,
+                    top: -20,
+                    borderRadius: "50%",
+                    background:
+                      "radial-gradient(circle, rgba(250,204,21,0.48) 0%, rgba(168,85,247,0.18) 55%, rgba(0,0,0,0) 75%)",
+                    zIndex: -1,
+                  }}
+                />
+              ) : null}
+              {activeBeat.popMystery ? (
+                <div
+                  style={{
+                    color: "#FACC15",
+                    fontSize: shot === "item_focus" ? 78 : 44,
+                    fontWeight: 900,
+                    marginBottom: 8,
+                    WebkitTextStroke: "3px #111111",
+                    textShadow: "0 4px 0 #111111",
+                  }}
+                >
+                  ???
+                </div>
+              ) : null}
+              <LootItemIcon item={activeBeat.popItem} size={shot === "item_focus" ? 320 : 124} />
             </div>
           ) : null}
 
@@ -1154,44 +1534,67 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
           ) : null}
 
           {/* Hero */}
-          <div
-            style={{
-              position: "absolute",
-              left: enemyKind || activeBeat?.lootBeam ? "30%" : crowd.length > 0 ? "62%" : "50%",
-              bottom: 500,
-              width: 310,
-              height: 375,
-              transform: `translate(calc(-50% + ${heroX}px), ${heroY}px) rotate(${heroRot}deg)`,
-            }}
-          >
-            {activeBeat?.levelTag ? (
-              <div
-                style={{
-                  position: "absolute",
-                  top: -58,
-                  left: "50%",
-                  transform: "translateX(-50%)",
-                  backgroundColor: "#18181B",
-                  border: "3px solid #FACC15",
-                  color: "#FACC15",
-                  borderRadius: 10,
-                  padding: "6px 20px",
-                  fontSize: 32,
-                  fontWeight: 900,
-                  whiteSpace: "nowrap",
-                }}
-              >
-                {activeBeat.levelTag}
-              </div>
-            ) : null}
-            <StickCharacter
-              pose={heroPose}
-              props={heroProps}
-              tunicColor={scene.tunicColor ?? "#786A54"}
-              backpackCount={backpackCount}
-              walkPhase={walkPhase}
-            />
-          </div>
+          {shot !== "item_focus" ? (
+            <div
+              style={{
+                position: "absolute",
+                left:
+                  shot === "closeup" || shot === "spotlight"
+                    ? "50%"
+                    : enemyKind || activeBeat?.lootBeam
+                    ? "30%"
+                    : crowd.length > 0
+                    ? "62%"
+                    : "50%",
+                bottom: 500,
+                width: 310,
+                height: 375,
+                transform: `translate(calc(-50% + ${heroX}px), ${heroY}px) rotate(${heroRot}deg) scale(${endFlipScale})`,
+              }}
+            >
+              {activeBeat?.companion ? (
+                <div
+                  style={{
+                    position: "absolute",
+                    left: -95,
+                    top: -10,
+                    width: 120,
+                    height: 110,
+                    zIndex: 22,
+                  }}
+                >
+                  <CompanionSprite kind={activeBeat.companion} bobPhase={beatFrame * 0.18} />
+                </div>
+              ) : null}
+              {activeBeat?.levelTag ? (
+                <div
+                  style={{
+                    position: "absolute",
+                    top: -58,
+                    left: "50%",
+                    transform: "translateX(-50%)",
+                    backgroundColor: "#18181B",
+                    border: "3px solid #FACC15",
+                    color: "#FACC15",
+                    borderRadius: 10,
+                    padding: "6px 20px",
+                    fontSize: 32,
+                    fontWeight: 900,
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  {activeBeat.levelTag}
+                </div>
+              ) : null}
+              <StickCharacter
+                pose={heroPose}
+                props={heroProps}
+                tunicColor={scene.tunicColor ?? "#786A54"}
+                backpackCount={backpackCount}
+                walkPhase={walkPhase}
+              />
+            </div>
+          ) : null}
 
           {/* Speech Bubble */}
           {activeBeat?.speechBubble ? (
@@ -1245,7 +1648,7 @@ const SceneView: React.FC<{ scene: SceneData }> = ({ scene }) => {
           ) : null}
 
           {/* Enemy / Monster */}
-          {enemyKind ? (
+          {enemyKind && shot !== "closeup" && shot !== "item_focus" ? (
             <div
               style={{
                 position: "absolute",
