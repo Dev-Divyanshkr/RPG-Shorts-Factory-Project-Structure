@@ -1,6 +1,6 @@
 {
-  "title": "The Graveyard Healer - Ep 16",
-  "episode": 16,
+  "title": "The Graveyard Healer - Ep 21",
+  "episode": 21,
   "prompt_style": "daydreamingprodigy-action-v2",
   "fps": 30,
   "width": 1080,
@@ -8,8 +8,8 @@
   "bgMusic": "audio/bg_synth.wav",
   "bgMusicVolume": 0.12,
   "youtube": {
-    "title": "3 S-Ranks KO'd\u2014Then 1 Tap Raised 500 Knights | Ep 16 #Shorts",
-    "description": "The Graveyard Healer \u2014 Episode 16: Sovereign Domain.\n\nDemon General Malgar drops three S-rank champions in two seconds\u2014until Kael slams his wooden staff into the street and awakens five hundred fallen Royal Knights.\n\nSubscribe for Episode 17! #Shorts",
+    "title": "1 HP Left\u2014Sovereign Revived Every S-Rank | Ep 21 #Shorts",
+    "description": "The Graveyard Healer \u2014 Episode 21: Phase Two: 1 HP.\n\nVaelor pins Kael to the palace spire at 1 HP\u2014until the citizens roar his name and unlock [Sovereign Oath], reviving every fallen defender at full health.\n\nSubscribe for Episode 22! #Shorts",
     "tags": [
       "litrpg",
       "rpg",
@@ -20,29 +20,39 @@
     ]
   },
   "instagram": {
-    "caption": "The Graveyard Healer EP 16"
+    "caption": "The Graveyard Healer EP 21"
   },
   "scenes": [
     {
       "id": "scene_1",
       "theme": "capital",
       "tunicColor": "#4C1D95",
-      "narration": "Three S-rank champions dropped in two seconds.",
+      "narration": "Six obsidian wings blitzed past my vanguard and blasted my Wyvern across rooftops.",
       "captions": [
         {
-          "text": "THREE S-RANK CHAMPIONS",
+          "text": "SIX OBSIDIAN WINGS",
           "startFrame": 0,
-          "endFrame": 46
+          "endFrame": 37
         },
         {
-          "text": "DROPPED IN TWO",
-          "startFrame": 46,
-          "endFrame": 76
+          "text": "BLITZED PAST MY",
+          "startFrame": 37,
+          "endFrame": 68
         },
         {
-          "text": "SECONDS.",
-          "startFrame": 76,
-          "endFrame": 93
+          "text": "VANGUARD AND BLASTED",
+          "startFrame": 68,
+          "endFrame": 109
+        },
+        {
+          "text": "MY WYVERN ACROSS",
+          "startFrame": 109,
+          "endFrame": 142
+        },
+        {
+          "text": "ROOFTOPS.",
+          "startFrame": 142,
+          "endFrame": 159
         }
       ],
       "beats": [
@@ -50,591 +60,475 @@
           "action": "knockback",
           "sfx": "shock",
           "shot": "wide",
-          "locationTag": "CAPITAL SQUARE \u00b7 LV 61",
-          "heroPose": "neutral",
-          "endHeroPose": "worried",
+          "locationTag": "PHASE TWO \u00b7 PALACE SPIRE",
           "companion": "wyvern_baby",
+          "heroPose": "scared",
           "heroProps": [
             "healer_staff",
             "necromancer_hood",
-            "glowing_purple_eye"
+            "crown"
           ],
-          "crowd": [
-            {
-              "tunicColor": "#B45309",
-              "pose": "knocked_out",
-              "props": [
-                "crown"
-              ],
-              "label": "S-RANK #4"
-            },
-            {
-              "tunicColor": "#1E293B",
-              "pose": "knocked_out",
-              "props": [
-                "sword"
-              ],
-              "label": "S-RANK #7"
-            },
-            {
-              "tunicColor": "#475569",
-              "pose": "knocked_out",
-              "props": [
-                "sword"
-              ],
-              "label": "S-RANK #9"
-            }
-          ],
+          "enemyKind": "demon_king",
+          "enemyPose": "angry",
+          "bossHud": {
+            "name": "VAELOR \u00b7 PHASE 2",
+            "hpPercent": 100
+          },
           "startFrame": 0,
-          "endFrame": 93
-        }
-      ],
-      "audio": "audio/scene_1.mp3",
-      "durationInFrames": 93
-    },
-    {
-      "id": "scene_2",
-      "theme": "town_street",
-      "tunicColor": "#4C1D95",
-      "narration": "One mysterious demon seal shattered above the street.",
-      "captions": [
-        {
-          "text": "ONE MYSTERIOUS DEMON",
-          "startFrame": 0,
-          "endFrame": 44
-        },
-        {
-          "text": "SEAL SHATTERED ABOVE",
-          "startFrame": 44,
-          "endFrame": 88
-        },
-        {
-          "text": "THE STREET.",
-          "startFrame": 88,
-          "endFrame": 111
-        }
-      ],
-      "beats": [
-        {
-          "action": "stat_popup",
-          "sfx": "pop",
-          "shot": "item_focus",
-          "popItem": "scroll",
-          "popMystery": true,
-          "callout": "EXTINCTION SEAL",
-          "calloutTone": "danger",
-          "startFrame": 0,
-          "endFrame": 55
+          "endFrame": 79
         },
         {
           "action": "camera_zoom",
           "sfx": null,
-          "shot": "item_focus",
-          "popMystery": true,
-          "callout": "EXTINCTION SEAL",
+          "shot": "wide",
+          "locationTag": "PHASE TWO \u00b7 PALACE SPIRE",
+          "companion": "wyvern_baby",
+          "heroPose": "scared",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "crown"
+          ],
+          "enemyKind": "demon_king",
+          "enemyPose": "angry",
+          "bossHud": {
+            "name": "VAELOR \u00b7 PHASE 2",
+            "hpPercent": 100
+          },
+          "startFrame": 79,
+          "endFrame": 159
+        }
+      ],
+      "audio": "audio/scene_1.mp3",
+      "durationInFrames": 159
+    },
+    {
+      "id": "scene_2",
+      "theme": "capital",
+      "tunicColor": "#4C1D95",
+      "narration": "An abyssal spear pinned my shoulder, dropping my health bar to one HP.",
+      "captions": [
+        {
+          "text": "AN ABYSSAL SPEAR",
+          "startFrame": 0,
+          "endFrame": 32
+        },
+        {
+          "text": "PINNED MY SHOULDER,",
+          "startFrame": 32,
+          "endFrame": 70
+        },
+        {
+          "text": "DROPPING MY HEALTH",
+          "startFrame": 70,
+          "endFrame": 106
+        },
+        {
+          "text": "BAR TO ONE",
+          "startFrame": 106,
+          "endFrame": 126
+        },
+        {
+          "text": "HP.",
+          "startFrame": 126,
+          "endFrame": 131
+        }
+      ],
+      "beats": [
+        {
+          "action": "knockback",
+          "sfx": "hit",
+          "shot": "closeup",
+          "callout": "HP: 1 / 64,000",
           "calloutTone": "danger",
-          "startFrame": 55,
-          "endFrame": 111,
-          "popItem": "scroll"
+          "companion": "wyvern_baby",
+          "heroPose": "scared",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "crown"
+          ],
+          "startFrame": 0,
+          "endFrame": 65
+        },
+        {
+          "action": "camera_zoom",
+          "sfx": null,
+          "shot": "closeup",
+          "callout": "HP: 1 / 64,000",
+          "calloutTone": "danger",
+          "companion": "wyvern_baby",
+          "heroPose": "scared",
+          "endHeroPose": "worried",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "crown"
+          ],
+          "startFrame": 65,
+          "endFrame": 131
         }
       ],
       "audio": "audio/scene_2.mp3",
-      "durationInFrames": 111
+      "durationInFrames": 131
     },
     {
       "id": "scene_3",
       "theme": "capital",
       "tunicColor": "#4C1D95",
-      "narration": "A captain screamed in my face while Malgar laughed.",
+      "narration": "Vaelor sneered at the fragile bag-carrier trying to play sovereign.",
       "captions": [
         {
-          "text": "A CAPTAIN SCREAMED",
-          "startFrame": 0,
-          "endFrame": 37
-        },
-        {
-          "text": "IN MY FACE",
-          "startFrame": 37,
-          "endFrame": 58
-        },
-        {
-          "text": "WHILE MALGAR LAUGHED.",
-          "startFrame": 58,
-          "endFrame": 102
-        }
-      ],
-      "beats": [
-        {
-          "action": "idle_bob",
-          "sfx": "pop",
-          "shot": "wide",
-          "speechBubble": "\"RUN, HEALER! WE'RE DEAD!\"",
-          "heroPose": "neutral",
-          "companion": "wyvern_baby",
-          "heroProps": [
-            "healer_staff",
-            "necromancer_hood",
-            "glowing_purple_eye"
-          ],
-          "crowd": [
-            {
-              "tunicColor": "#1E293B",
-              "pose": "scared",
-              "endPose": "surprised",
-              "props": [
-                "sword"
-              ],
-              "label": "CAPTAIN"
-            }
-          ],
-          "startFrame": 0,
-          "endFrame": 51
-        },
-        {
-          "action": "camera_zoom",
-          "sfx": "pop",
-          "shot": "wide",
-          "speechBubble": "\"RUN, HEALER! WE'RE DEAD!\"",
-          "heroPose": "neutral",
-          "endHeroPose": "cocky",
-          "companion": "wyvern_baby",
-          "heroProps": [
-            "healer_staff",
-            "necromancer_hood",
-            "glowing_purple_eye"
-          ],
-          "crowd": [
-            {
-              "tunicColor": "#1E293B",
-              "pose": "scared",
-              "endPose": "surprised",
-              "props": [
-                "sword"
-              ],
-              "label": "CAPTAIN"
-            }
-          ],
-          "endCrowdPose": "surprised",
-          "startFrame": 51,
-          "endFrame": 102
-        }
-      ],
-      "audio": "audio/scene_3.mp3",
-      "durationInFrames": 102
-    },
-    {
-      "id": "scene_4",
-      "theme": "capital",
-      "tunicColor": "#4C1D95",
-      "narration": "Malgar mocked humanity's best from his obsidian warship.",
-      "captions": [
-        {
-          "text": "MALGAR MOCKED HUMANITY'S",
-          "startFrame": 0,
-          "endFrame": 54
-        },
-        {
-          "text": "BEST FROM HIS",
-          "startFrame": 54,
-          "endFrame": 83
-        },
-        {
-          "text": "OBSIDIAN WARSHIP.",
-          "startFrame": 83,
-          "endFrame": 121
-        }
-      ],
-      "beats": [
-        {
-          "action": "camera_zoom",
-          "sfx": "roar",
-          "shot": "wide",
-          "speechBubble": "\"THAT WAS YOUR BEST?!\"",
-          "companion": "wyvern_baby",
-          "heroPose": "neutral",
-          "heroProps": [
-            "healer_staff",
-            "necromancer_hood",
-            "glowing_purple_eye"
-          ],
-          "enemyKind": "demon_king",
-          "enemyPose": "smug",
-          "bossHud": {
-            "name": "DEMON GENERAL MALGAR",
-            "hpPercent": 100
-          },
-          "startFrame": 0,
-          "endFrame": 60
-        },
-        {
-          "action": "idle_bob",
-          "sfx": "pop",
-          "shot": "wide",
-          "speechBubble": "\"THAT WAS YOUR BEST?!\"",
-          "companion": "wyvern_baby",
-          "heroPose": "neutral",
-          "heroProps": [
-            "healer_staff",
-            "necromancer_hood",
-            "glowing_purple_eye"
-          ],
-          "enemyKind": "demon_king",
-          "enemyPose": "smug",
-          "bossHud": {
-            "name": "DEMON GENERAL MALGAR",
-            "hpPercent": 100
-          },
-          "startFrame": 60,
-          "endFrame": 121
-        }
-      ],
-      "audio": "audio/scene_4.mp3",
-      "durationInFrames": 121
-    },
-    {
-      "id": "scene_5",
-      "theme": "capital",
-      "tunicColor": "#4C1D95",
-      "narration": "I stepped out alone and tapped the stone once.",
-      "captions": [
-        {
-          "text": "I STEPPED OUT",
-          "startFrame": 0,
-          "endFrame": 27
-        },
-        {
-          "text": "ALONE AND TAPPED",
-          "startFrame": 27,
-          "endFrame": 60
-        },
-        {
-          "text": "THE STONE ONCE.",
-          "startFrame": 60,
-          "endFrame": 91
-        }
-      ],
-      "beats": [
-        {
-          "action": "stat_popup",
-          "sfx": "hit",
-          "shot": "closeup",
-          "callout": "SOVEREIGN DOMAIN",
-          "calloutTone": "mana",
-          "companion": "wyvern_baby",
-          "heroPose": "neutral",
-          "endHeroPose": "cocky",
-          "heroProps": [
-            "healer_staff",
-            "necromancer_hood",
-            "crown",
-            "glowing_purple_eye",
-            "glowing_aura"
-          ],
-          "startFrame": 0,
-          "endFrame": 91
-        }
-      ],
-      "audio": "audio/scene_5.mp3",
-      "durationInFrames": 91
-    },
-    {
-      "id": "scene_6",
-      "theme": "cavern_glow",
-      "tunicColor": "#4C1D95",
-      "narration": "Violet lightning ripped straight through six ancient catacombs.",
-      "captions": [
-        {
-          "text": "VIOLET LIGHTNING RIPPED",
-          "startFrame": 0,
-          "endFrame": 50
-        },
-        {
-          "text": "STRAIGHT THROUGH SIX",
-          "startFrame": 50,
-          "endFrame": 93
-        },
-        {
-          "text": "ANCIENT CATACOMBS.",
-          "startFrame": 93,
-          "endFrame": 132
-        }
-      ],
-      "beats": [
-        {
-          "action": "camera_zoom",
-          "sfx": "sparkle",
-          "shot": "item_focus",
-          "popItem": "core",
-          "popMystery": false,
-          "locationTag": "ROYAL CATACOMBS \u00b7 DEEP",
-          "startFrame": 0,
-          "endFrame": 66
-        },
-        {
-          "action": "idle_bob",
-          "sfx": null,
-          "shot": "item_focus",
-          "popMystery": false,
-          "locationTag": "ROYAL CATACOMBS \u00b7 DEEP",
-          "startFrame": 66,
-          "endFrame": 132,
-          "popItem": "core"
-        }
-      ],
-      "audio": "audio/scene_6.mp3",
-      "durationInFrames": 132
-    },
-    {
-      "id": "scene_7",
-      "theme": "graveyard",
-      "tunicColor": "#4C1D95",
-      "narration": "Five hundred Royal Knights tore out of the earth.",
-      "captions": [
-        {
-          "text": "FIVE HUNDRED ROYAL",
-          "startFrame": 0,
-          "endFrame": 33
-        },
-        {
-          "text": "KNIGHTS TORE OUT",
-          "startFrame": 33,
-          "endFrame": 62
-        },
-        {
-          "text": "OF THE EARTH.",
-          "startFrame": 62,
-          "endFrame": 86
-        }
-      ],
-      "beats": [
-        {
-          "action": "walk_waddle",
-          "sfx": "levelup",
-          "shot": "wide",
-          "topLeftTag": "ARMY: 536",
-          "levelTag": "Lv65",
-          "companion": "wyvern_baby",
-          "heroPose": "cocky",
-          "heroProps": [
-            "healer_staff",
-            "necromancer_hood",
-            "crown",
-            "glowing_purple_eye"
-          ],
-          "crowd": [
-            {
-              "tunicColor": "#1E1B4B",
-              "pose": "angry",
-              "props": [
-                "sword"
-              ],
-              "label": "KNIGHT"
-            },
-            {
-              "tunicColor": "#312E81",
-              "pose": "angry",
-              "props": [
-                "sword"
-              ],
-              "label": "KNIGHT"
-            },
-            {
-              "tunicColor": "#1E1B4B",
-              "pose": "angry",
-              "props": [
-                "sword"
-              ],
-              "label": "KNIGHT"
-            }
-          ],
-          "startFrame": 0,
-          "endFrame": 86
-        }
-      ],
-      "audio": "audio/scene_7.mp3",
-      "durationInFrames": 86
-    },
-    {
-      "id": "scene_8",
-      "theme": "graveyard",
-      "tunicColor": "#4C1D95",
-      "narration": "My Combat Power jumped past one hundred forty-five thousand.",
-      "captions": [
-        {
-          "text": "MY COMBAT POWER",
-          "startFrame": 0,
-          "endFrame": 30
-        },
-        {
-          "text": "JUMPED PAST ONE",
-          "startFrame": 30,
-          "endFrame": 60
-        },
-        {
-          "text": "HUNDRED FORTY-FIVE THOUSAND.",
-          "startFrame": 60,
-          "endFrame": 117
-        }
-      ],
-      "beats": [
-        {
-          "action": "stat_popup",
-          "sfx": "ding",
-          "shot": "spotlight",
-          "statCompare": {
-            "leftTitle": "3 S-RANK HEROES",
-            "leftValue": "KO IN 2 SEC",
-            "rightTitle": "KAEL \u00b7 LV 65",
-            "rightValue": "CP 145,000",
-            "leftTone": "danger",
-            "rightTone": "gold"
-          },
-          "companion": "wyvern_baby",
-          "heroPose": "smug",
-          "heroProps": [
-            "healer_staff",
-            "necromancer_hood",
-            "crown",
-            "glowing_purple_eye",
-            "glowing_aura"
-          ],
-          "startFrame": 0,
-          "endFrame": 58
-        },
-        {
-          "action": "camera_zoom",
-          "sfx": null,
-          "shot": "spotlight",
-          "statCompare": {
-            "leftTitle": "3 S-RANK HEROES",
-            "leftValue": "KO IN 2 SEC",
-            "rightTitle": "KAEL \u00b7 LV 65",
-            "rightValue": "CP 145,000",
-            "leftTone": "danger",
-            "rightTone": "gold"
-          },
-          "companion": "wyvern_baby",
-          "heroPose": "smug",
-          "endHeroPose": "cocky",
-          "heroProps": [
-            "healer_staff",
-            "necromancer_hood",
-            "crown",
-            "glowing_purple_eye",
-            "glowing_aura"
-          ],
-          "startFrame": 58,
-          "endFrame": 117
-        }
-      ],
-      "audio": "audio/scene_8.mp3",
-      "durationInFrames": 117
-    },
-    {
-      "id": "scene_9",
-      "theme": "capital",
-      "tunicColor": "#4C1D95",
-      "narration": "Malgar's grin froze dead off his face.",
-      "captions": [
-        {
-          "text": "MALGAR'S GRIN FROZE",
-          "startFrame": 0,
-          "endFrame": 44
-        },
-        {
-          "text": "DEAD OFF HIS",
-          "startFrame": 44,
-          "endFrame": 72
-        },
-        {
-          "text": "FACE.",
-          "startFrame": 72,
-          "endFrame": 84
-        }
-      ],
-      "beats": [
-        {
-          "action": "idle_bob",
-          "sfx": "shock",
-          "shot": "wide",
-          "speechBubble": "\"WHAT KIND OF HEALER IS THAT?!\"",
-          "companion": "wyvern_baby",
-          "heroPose": "cocky",
-          "heroProps": [
-            "healer_staff",
-            "necromancer_hood",
-            "crown",
-            "glowing_purple_eye"
-          ],
-          "enemyKind": "demon_king",
-          "enemyPose": "surprised",
-          "bossHud": {
-            "name": "DEMON GENERAL MALGAR",
-            "hpPercent": 100
-          },
-          "startFrame": 0,
-          "endFrame": 84
-        }
-      ],
-      "audio": "audio/scene_9.mp3",
-      "durationInFrames": 84
-    },
-    {
-      "id": "scene_10",
-      "theme": "blackout",
-      "tunicColor": "#4C1D95",
-      "narration": "So he whistled two thousand Demon Hounds out of the sky rift. Subscribe.",
-      "captions": [
-        {
-          "text": "SO HE WHISTLED",
+          "text": "VAELOR SNEERED AT",
           "startFrame": 0,
           "endFrame": 29
         },
         {
-          "text": "TWO THOUSAND DEMON",
+          "text": "THE FRAGILE BAG-CARRIER",
           "startFrame": 29,
-          "endFrame": 66
+          "endFrame": 68
         },
         {
-          "text": "HOUNDS OUT OF",
-          "startFrame": 66,
-          "endFrame": 93
+          "text": "TRYING TO PLAY",
+          "startFrame": 68,
+          "endFrame": 92
         },
         {
-          "text": "THE SKY RIFT.",
-          "startFrame": 93,
-          "endFrame": 120
+          "text": "SOVEREIGN.",
+          "startFrame": 92,
+          "endFrame": 109
+        }
+      ],
+      "beats": [
+        {
+          "action": "idle_bob",
+          "sfx": "pop",
+          "shot": "wide",
+          "speechBubble": "\"STILL A LEVEL 1 BAG-CARRIER!\"",
+          "companion": "wyvern_baby",
+          "heroPose": "worried",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "crown"
+          ],
+          "enemyKind": "demon_king",
+          "enemyPose": "smug",
+          "startFrame": 0,
+          "endFrame": 54
         },
         {
-          "text": "SUBSCRIBE.",
-          "startFrame": 120,
-          "endFrame": 141
+          "action": "camera_zoom",
+          "sfx": "pop",
+          "shot": "wide",
+          "speechBubble": "\"STILL A LEVEL 1 BAG-CARRIER!\"",
+          "companion": "wyvern_baby",
+          "heroPose": "worried",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "crown"
+          ],
+          "enemyKind": "demon_king",
+          "enemyPose": "smug",
+          "startFrame": 54,
+          "endFrame": 109
+        }
+      ],
+      "audio": "audio/scene_3.mp3",
+      "durationInFrames": 109
+    },
+    {
+      "id": "scene_4",
+      "theme": "town_street",
+      "tunicColor": "#4C1D95",
+      "narration": "Instead of fleeing, every wounded knight and citizen below roared my name.",
+      "captions": [
+        {
+          "text": "INSTEAD OF FLEEING,",
+          "startFrame": 0,
+          "endFrame": 34
+        },
+        {
+          "text": "EVERY WOUNDED KNIGHT",
+          "startFrame": 34,
+          "endFrame": 70
+        },
+        {
+          "text": "AND CITIZEN BELOW",
+          "startFrame": 70,
+          "endFrame": 100
+        },
+        {
+          "text": "ROARED MY NAME.",
+          "startFrame": 100,
+          "endFrame": 127
+        }
+      ],
+      "beats": [
+        {
+          "action": "idle_bob",
+          "sfx": "pop",
+          "shot": "wide",
+          "speechBubble": "\"GET BACK UP, SOVEREIGN!\"",
+          "crowd": [
+            {
+              "tunicColor": "#B45309",
+              "pose": "worried",
+              "endPose": "angry",
+              "label": "S-RANKS"
+            },
+            {
+              "tunicColor": "#64748B",
+              "pose": "worried",
+              "label": "CITIZENS"
+            }
+          ],
+          "companion": "wyvern_baby",
+          "heroPose": "worried",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "crown",
+            "glowing_purple_eye"
+          ],
+          "startFrame": 0,
+          "endFrame": 63
+        },
+        {
+          "action": "camera_zoom",
+          "sfx": "pop",
+          "shot": "wide",
+          "speechBubble": "\"GET BACK UP, SOVEREIGN!\"",
+          "crowd": [
+            {
+              "tunicColor": "#B45309",
+              "pose": "worried",
+              "endPose": "angry",
+              "label": "S-RANKS"
+            },
+            {
+              "tunicColor": "#64748B",
+              "pose": "worried",
+              "label": "CITIZENS"
+            }
+          ],
+          "endCrowdPose": "angry",
+          "companion": "wyvern_baby",
+          "heroPose": "worried",
+          "endHeroPose": "angry",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "crown",
+            "glowing_purple_eye"
+          ],
+          "startFrame": 63,
+          "endFrame": 127
+        }
+      ],
+      "audio": "audio/scene_4.mp3",
+      "durationInFrames": 127
+    },
+    {
+      "id": "scene_5",
+      "theme": "cavern_glow",
+      "tunicColor": "#4C1D95",
+      "narration": "My cracked healer badge fused with Vaelor's blood into Sovereign Oath.",
+      "captions": [
+        {
+          "text": "MY CRACKED HEALER",
+          "startFrame": 0,
+          "endFrame": 28
+        },
+        {
+          "text": "BADGE FUSED WITH",
+          "startFrame": 28,
+          "endFrame": 55
+        },
+        {
+          "text": "VAELOR'S BLOOD INTO",
+          "startFrame": 55,
+          "endFrame": 87
+        },
+        {
+          "text": "SOVEREIGN OATH.",
+          "startFrame": 87,
+          "endFrame": 112
+        }
+      ],
+      "beats": [
+        {
+          "action": "stat_popup",
+          "sfx": "sparkle",
+          "shot": "item_focus",
+          "popItem": "crown",
+          "popMystery": true,
+          "callout": "SOVEREIGN OATH",
+          "startFrame": 0,
+          "endFrame": 56
+        },
+        {
+          "action": "camera_zoom",
+          "sfx": "pop",
+          "shot": "item_focus",
+          "popItem": "crown",
+          "popMystery": true,
+          "callout": "SOVEREIGN OATH",
+          "startFrame": 56,
+          "endFrame": 112
+        }
+      ],
+      "audio": "audio/scene_5.mp3",
+      "durationInFrames": 112
+    },
+    {
+      "id": "scene_6",
+      "theme": "capital",
+      "tunicColor": "#4C1D95",
+      "narration": "Gold-violet waves exploded across the stones\u2014and every fallen hero snapped awake.",
+      "captions": [
+        {
+          "text": "GOLD-VIOLET WAVES EXPLODED",
+          "startFrame": 0,
+          "endFrame": 48
+        },
+        {
+          "text": "ACROSS THE STONES\u2014AND",
+          "startFrame": 48,
+          "endFrame": 87
+        },
+        {
+          "text": "EVERY FALLEN HERO",
+          "startFrame": 87,
+          "endFrame": 119
+        },
+        {
+          "text": "SNAPPED AWAKE.",
+          "startFrame": 119,
+          "endFrame": 145
+        }
+      ],
+      "beats": [
+        {
+          "action": "stat_popup",
+          "sfx": "levelup",
+          "shot": "spotlight",
+          "topLeftTag": "CP: 640,000",
+          "levelTag": "Lv89",
+          "callout": "FULL PARTY REVIVE!",
+          "calloutTone": "gold",
+          "companion": "wyvern_baby",
+          "heroPose": "neutral",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "crown",
+            "glowing_purple_eye",
+            "glowing_aura"
+          ],
+          "crowd": [
+            {
+              "tunicColor": "#B45309",
+              "pose": "knocked_out",
+              "label": "HEROES"
+            },
+            {
+              "tunicColor": "#1E293B",
+              "pose": "knocked_out",
+              "label": "KNIGHTS"
+            }
+          ],
+          "startFrame": 0,
+          "endFrame": 72
+        },
+        {
+          "action": "camera_zoom",
+          "sfx": null,
+          "shot": "spotlight",
+          "topLeftTag": "CP: 640,000",
+          "levelTag": "Lv89",
+          "callout": "FULL PARTY REVIVE!",
+          "calloutTone": "gold",
+          "companion": "wyvern_baby",
+          "heroPose": "neutral",
+          "endHeroPose": "cocky",
+          "heroProps": [
+            "healer_staff",
+            "necromancer_hood",
+            "crown",
+            "glowing_purple_eye",
+            "glowing_aura"
+          ],
+          "crowd": [
+            {
+              "tunicColor": "#B45309",
+              "pose": "knocked_out",
+              "label": "HEROES"
+            },
+            {
+              "tunicColor": "#1E293B",
+              "pose": "knocked_out",
+              "label": "KNIGHTS"
+            }
+          ],
+          "endCrowdPose": "angry",
+          "startFrame": 72,
+          "endFrame": 145
+        }
+      ],
+      "audio": "audio/scene_6.mp3",
+      "durationInFrames": 145
+    },
+    {
+      "id": "scene_7",
+      "theme": "blackout",
+      "tunicColor": "#4C1D95",
+      "narration": "Both the living and the dead stepped forward as one army. Subscribe.",
+      "captions": [
+        {
+          "text": "BOTH THE LIVING",
+          "startFrame": 0,
+          "endFrame": 28
+        },
+        {
+          "text": "AND THE DEAD",
+          "startFrame": 28,
+          "endFrame": 51
+        },
+        {
+          "text": "STEPPED FORWARD AS",
+          "startFrame": 51,
+          "endFrame": 85
+        },
+        {
+          "text": "ONE ARMY. SUBSCRIBE.",
+          "startFrame": 85,
+          "endFrame": 122
         }
       ],
       "beats": [
         {
           "action": "camera_zoom",
           "sfx": "bell",
-          "locationTag": "SKY RIFT OPENING",
-          "callout": "2,000 DEMON HOUNDS",
-          "calloutTone": "danger",
-          "blackoutEyesColor": "gold",
+          "callout": "FULL HP REVIVE",
+          "calloutTone": "mana",
+          "blackoutEyesColor": "purple",
           "startFrame": 0,
-          "endFrame": 70
+          "endFrame": 61
         },
         {
           "action": "idle_bob",
           "sfx": null,
-          "locationTag": "SKY RIFT OPENING",
-          "callout": "2,000 DEMON HOUNDS",
-          "calloutTone": "danger",
-          "blackoutEyesColor": "gold",
-          "startFrame": 70,
-          "endFrame": 141
+          "callout": "FULL HP REVIVE",
+          "calloutTone": "mana",
+          "blackoutEyesColor": "purple",
+          "startFrame": 61,
+          "endFrame": 122
         }
       ],
-      "audio": "audio/scene_10.mp3",
-      "durationInFrames": 141
+      "audio": "audio/scene_7.mp3",
+      "durationInFrames": 122
     }
   ]
 }
